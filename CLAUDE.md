@@ -1,0 +1,45 @@
+# Quran App (مصحف المدينة)
+
+Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.4.5**. Reply to Ali in the language he writes in (mostly Arabic). The app's interface is in Arabic, right to left.
+
+## Rules that never bend
+1. **The Quran text is sacred. Never type, edit, "fix", normalise or regenerate it.** It comes only from `source/hafs-3.0.zip` (King Fahd Complex, KFGQPC Hafs v3.0, sent by Ali), through `app/data/pages.json`. No other site, package or AI output may supply Quran text.
+2. Never change `app/data/` or `source/`. If a task seems to need it, stop and ask Ali.
+3. Pages and line breaks follow the official file. Some other apps differ on 25 pages by one ayah: that is expected (for example page 121 starts at 5:78).
+4. quran.com is a reference for interface and layout only.
+5. Do not modify or sell the fonts. The printed-mushaf fonts (QCF V4) must not be redistributed without the Complex's permission: keep any repository **private**, and ask Ali before anything is shared or published.
+
+## Files
+- `app/index.html`: the whole app (HTML, CSS, plain JavaScript, no build step). `app/search.js`: search in everyday spelling
+- `app/data/pages.json`: 604 pages; each page is a list of lines `[kind, text]`, kind `s` = surah title, `b` = basmala, `t` = text
+- `app/data/kfgqpc-hafs-v30.ttf`: "خط حفص", the default font. Use the text only with this font
+- `app/data/qcf4.json` + `app/data/qcf4/01–47.woff2`: "المصحف المطبوع" (QCF V4, Madinah mushaf 1441 AH), optional font for mushaf pages. One code = one drawn word. Copy, search and labels always use the official text
+- `source/hafs-3.0.zip`: the official file. `tests/`: see below
+
+## Run
+`python -m http.server 8000 --directory app` then open http://localhost:8000 (`python3` on Mac/Linux). Opening `index.html` directly does not work, because the page loads its data files.
+
+## Test after every change
+- `python tests/test_text.py`: text and font identical to the official file
+- `python tests/test_app.py`: real browser, all 604 pages in both fonts, flip mode, tapping, search (needs `pip install playwright` and `playwright install chromium`)
+Tests do not see everything: also look at screenshots of the pages you changed, in light and night colours. Reversed word order was once caught only by looking.
+
+## Traps already met
+- QCF codes are left-to-right characters by default. `.gl` forces right-to-left; without it the words show reversed
+- QCF's long basmala (U+F8D6) shows streaks on Ali's computer, so surahs use the short one (U+F8DD). Surahs 95 and 97 keep the Hafs font because their ba has a shadda in the official text
+- Switch the page mode before measuring page width: the vertical scrollbar takes room and the error adds up over hundreds of pages
+- Each mushaf line must stay one line; it is fitted by scaling and word gaps
+
+## Behaviour Ali chose
+- One tap = light highlight, tap again removes it. Long press (or right click) = bookmark / copy
+- Navigation panel under the top bar with four tabs: surah, ayah, juz, page
+- Saved data: `localStorage` key `mushaf`, one entry per key as `{v, at}`. `pos` page, `apos` ayah, `p#`/`a#` bookmarks, `set-*` settings. Keep these keys, or old bookmarks are lost
+
+## The live copy
+The version Ali uses is a private Claude artifact: https://claude.ai/artifact/VvDBRmKvNQwnnvd1vAAUMD. Sync between devices (`window.claude`) works only there; run locally, data stays in the browser. The live copy may have been changed elsewhere, so compare it with `app/index.html` before replacing it, and replace it only when Ali asks. It has several files (`index.html`, `search.js`, `data/`): update only `index.html` or `search.js`, and never publish `index.html` alone in a way that drops `data/`. If your tool cannot do that, tell Ali and stop. Raise the version number in the settings panel with each release.
+
+## Open
+- Ali wants the text to look like the King Fahd Complex mushaf used in the Haram in Makkah (font and layout only, no decorated frame)
+- Ali has not confirmed that the basmala streaks are gone
+- Not tested: Ali's phone, and sync between two devices
+- Ideas: Android app that works offline, khatma plan, recitation audio, tafsir (sources to be chosen by Ali)
