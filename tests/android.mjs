@@ -1,6 +1,6 @@
 // Runs on the emulator in .github/workflows/test-android.yml: updates inside the app, then a new APK over the old one.
 import { execSync } from 'node:child_process'; import fs from 'node:fs'; import http from 'node:http';
-const ID = 'com.ali.quran', sh = c => execSync(c, { encoding: 'utf8', maxBuffer: 1e8 }).trim(), wait = ms => new Promise(r => setTimeout(r, ms));
+const ID = 'com.ali.quran', sh = c => execSync(c, { encoding: 'utf8', maxBuffer: 1e8, timeout: 180000 }).trim(), wait = ms => new Promise(r => setTimeout(r, ms));
 fs.mkdirSync('shots', { recursive: true }); const lines = [];
 const log = m => { console.log(m); lines.push(m); };
 let offer = 'good';
