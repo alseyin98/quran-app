@@ -35,7 +35,7 @@ const shot = n => execSync(`adb exec-out screencap -p > shots/${n}.png`), stop =
 const click = i => ev(`document.getElementById('${i}').click();1`), READY = "!!window.AppShell&&!!document.getElementById('wait')?.hidden&&document.querySelectorAll('#book .l').length>5";
 const V = 'window.AppShell&&AppShell.v', MARK = "JSON.parse(localStorage.mushaf).p9?.v", BAR = "document.getElementById('u-bar').hidden";
 try {
-  sh('adb reverse tcp:8099 tcp:8099'); sh('adb install -r old.apk'); await wait(60000); start();
+  sh('adb shell settings put global hide_error_dialogs 1'); sh('adb reverse tcp:8099 tcp:8099'); sh('adb install -r old.apk'); await wait(60000); start();
   await until(READY, true, 120); await until(V, '9.0.0'); await wait(2000); shot('1-start'); log('PASS starts, browser ' + (await ev('navigator.userAgent')).match(/Chrome.(\d+)/)[1]);
   await ev("{const m=JSON.parse(localStorage.mushaf||'{}');m.p9={v:1,at:1};localStorage.mushaf=JSON.stringify(m)};1");
   await click('b-set'); await until("document.getElementById('u-key').hidden", false); await wait(700); shot('2-settings');
