@@ -159,7 +159,7 @@ body{padding:var(--st) env(safe-area-inset-right,0px) var(--sb) env(safe-area-in
 <div class="set" id="upd" hidden><b>التحديثات</b><p class="note" id="u-msg" role="status"></p>
 <div class="set" id="u-key" hidden><input type="text" id="u-tok" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" aria-label="كود التحديث"><button class="btn main" id="u-save">حفظ الكود</button></div>
 <button class="btn" id="u-go">التحقق من وجود تحديث</button></div>
-<p class="note">النص والخط: مجمع الملك فهد لطباعة المصحف الشريف، رواية حفص، الإصدار 3.0.<br>خط المصحف المطبوع: خطوط صفحات مصحف المدينة ١٤٤١هـ (QCF V4) من المجمع نفسه.<br>الإصدار التجريبي للتطبيق 0.5.1.</p></div></dialog>
+<p class="note">النص والخط: مجمع الملك فهد لطباعة المصحف الشريف، رواية حفص، الإصدار 3.0.<br>خط المصحف المطبوع: خطوط صفحات مصحف المدينة ١٤٤١هـ (QCF V4) من المجمع نفسه.<br>الإصدار التجريبي للتطبيق 0.5.2.</p></div></dialog>
 <dialog id="d-aya" class="sheet" aria-labelledby="h5"><div class="in"><header><h2 id="h5"></h2><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="end" style="padding:0"><button class="btn main" id="a-mark"></button><button class="btn" id="a-copy">نسخ الآية</button></div></div></dialog>
 <div id="toast" role="status" popover="manual" hidden></div>
 <script src="search.js"></script>
@@ -419,9 +419,16 @@ function marks(){
     w.append(item(y?'آية':'صفحة',y?ref(a):ar(n+1),y?'ص '+ar(a.p+1):name(a.s),false,()=>y?go(n,false,true):goPage(n)),d);return w}):[el('p','note','لا علامات بعد. اضغط رقم الصفحة في الأعلى لتعليمها، أو اضغط مطوّلًا على آية.')]));
 }
 show('b-marks','d-marks',marks);
+// Android: the phone's top and bottom bars take the page colour
+function bars(){
+  const P=window.Capacitor?.Plugins,p=val('set-paper','auto');
+  P?.SystemBars?.setStyle({style:p==='auto'?'DEFAULT':p==='night'?'DARK':'LIGHT'}).catch(()=>{});
+  P?.BarColor?.set({color:getComputedStyle(root).getPropertyValue('--bg').trim().replace(/^#(.)(.)(.)$/,'#$1$1$2$2$3$3')}).catch(()=>{});
+}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',bars);
 function settings(){
   const p=val('set-paper','auto');if(p==='auto')delete root.dataset.paper;else root.dataset.paper=p;
-  window.Capacitor?.Plugins?.SystemBars?.setStyle({style:p==='auto'?'DEFAULT':p==='night'?'DARK':'LIGHT'}).catch(()=>{});
+  bars();
   const on=(id,v)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v)};
   on('s-paper',p);on('s-font',qcf?'qcf':'hafs');$('n-font').textContent=qcf?'كلمات مرسومة كما في المصحف المطبوع. تُحمَّل خطوطها عند الحاجة، وتبقى الأسطر والصفحات كما هي.':'خط حفص الرقمي من مجمع الملك فهد، الإصدار 3.0: حروف واضحة ومسافات أوسع بين الكلمات.';on('s-move',flip?'flip':'scroll');on('view',view);$('fs').value=fs;
   if(S.length){$('prev').textContent=S[1].b;$('prev').style.fontSize=fs+'px'}

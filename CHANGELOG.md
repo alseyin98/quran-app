@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.2 (2026-12-25)
+- Android: the strips at the top and bottom of the screen take the page colour chosen in the app
+
 ## 0.5.1 (2026-12-25)
 - Android: panels and buttons are no longer see-through on phones with an older browser part
 

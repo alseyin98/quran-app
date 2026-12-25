@@ -33,6 +33,12 @@ async function ev(x) {
 async function until(x, want, s = 60) { let v; for (let i = 0; i < s; i++) { try { v = await ev(x); if (v === want) return; } catch (e) { v = e.message; } await wait(1000); } throw Error(`waited for ${x} = ${want}, got ${v}`); }
 const shot = n => execSync(`adb exec-out screencap -p > shots/${n}.png`), stop = () => sh(`sleep 8; adb shell am force-stop ${ID}`) /* the browser part saves to disk a few seconds late */, start = () => sh(`adb shell am start -n ${ID}/.MainActivity`);
 const click = i => ev(`document.getElementById('${i}').click();1`), READY = "!!window.AppShell&&!!document.getElementById('wait')?.hidden&&document.querySelectorAll('#book .l').length>5";
+// the screen's left edge, inside the phone's top and bottom bars, has the page colour
+function bars(what, want) {
+  const b = execSync('adb exec-out screencap', { maxBuffer: 1e8 }), w = b.readUInt32LE(0), h = b.readUInt32LE(4), o = b.length - w * h * 4;
+  const got = [8, h - 8].map(y => b.subarray(o + (y * w + 4) * 4).subarray(0, 3).toString('hex'));
+  if (got.some(c => c !== want)) throw Error(`${what}: bars ${got}, page ${want}`); log(`PASS bars match the page: ${what}`);
+}
 const V = 'window.AppShell&&AppShell.v', MARK = "JSON.parse(localStorage.mushaf).p9?.v", BAR = "document.getElementById('u-bar').hidden";
 try {
   sh('adb shell settings put global hide_error_dialogs 1'); sh('adb reverse tcp:8099 tcp:8099'); sh('adb install -r old.apk'); await wait(60000); start();
@@ -52,6 +58,13 @@ try {
   stop(); sh('adb install -r new.apk'); start(); await until(READY, true, 120); await until(V, '9.1.0'); await until(MARK, 1); await wait(1500); shot('5-new-apk'); log('PASS a new APK installs over the old one, bookmark kept');
   await click('b-set'); await wait(700); shot('6-settings'); sh('adb shell input keyevent 4');
   await ev("document.querySelector('#s-font [data-v=qcf]').click();document.querySelector('#s-paper [data-v=night]').click();1"); await wait(4000); shot('7-printed-night');
+  bars('night colour, light phone', '13181b');
+  await ev("document.querySelector('#s-paper [data-v=sepia]').click();1"); await wait(2000); shot('8-sepia'); bars('sepia colour', 'f9f0df');
+  sh('adb shell cmd uimode night yes'); await wait(4000); bars('sepia colour, dark phone', 'f9f0df');
+  await ev("document.querySelector('#s-paper [data-v=day]').click();1"); await wait(2000); shot('9-white-dark-phone'); bars('white, dark phone', 'ffffff');
+  await ev("document.querySelector('#s-paper [data-v=auto]').click();1"); await wait(2000); bars('automatic, dark phone', '13181b');
+  sh('adb shell cmd uimode night no'); await wait(4000); bars('automatic, light phone', 'ffffff');
+  await ev("document.querySelector('#s-paper [data-v=night]').click();1"); sh('adb shell settings put system accelerometer_rotation 0'); sh('adb shell settings put system user_rotation 1'); await wait(5000); shot('10-turned'); bars('night colour, phone turned', '13181b');
   log('ALL PASSED');
 } catch (e) { log('FAIL ' + e.message); try { shot('fail'); } catch {} process.exitCode = 1; }
 fs.writeFileSync('shots/result.txt', lines.join('\n') + '\n'); fs.writeFileSync('shots/logcat.txt', sh('adb logcat -d | grep -iE "com.ali.quran|AndroidRuntime|dying proc" | tail -200 || true')); process.exit();

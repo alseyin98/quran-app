@@ -1,6 +1,6 @@
 # Quran App (مصحف المدينة)
 
-Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.5.1**. Reply to Ali in the language he writes in (mostly Arabic). The app's interface is in Arabic, right to left.
+Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.5.2**. Reply to Ali in the language he writes in (mostly Arabic). The app's interface is in Arabic, right to left.
 
 ## Rules that never bend
 1. **The Quran text is sacred. Never type, edit, "fix", normalise or regenerate it.** It comes only from `source/hafs-3.0.zip` (King Fahd Complex, KFGQPC Hafs v3.0, sent by Ali), through `app/data/pages.json`. No other site, package or AI output may supply Quran text.
@@ -15,7 +15,7 @@ Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.5.1**. R
 - `app/data/kfgqpc-hafs-v30.ttf`: "خط حفص", the default font. Use the text only with this font
 - `app/data/qcf4.json` + `app/data/qcf4/01–47.woff2`: "المصحف المطبوع" (QCF V4, Madinah mushaf 1441 AH), optional font for mushaf pages. One code = one drawn word. Copy, search and labels always use the official text
 - `source/hafs-3.0.zip`: the official file. `tests/`: see below
-- `tools/build-android.mjs`: makes `www/` (goes into the APK) and `live/` (the update) from `app/`, without changing it. `native/res/`: the icon
+- `tools/build-android.mjs`: makes `www/` (goes into the APK) and `live/` (the update) from `app/`, without changing it. `native/res/`: the icon. `native/java/`: the only Android code of our own, `BarColor` (colour of the phone's top and bottom bars)
 
 ## Run
 `python -m http.server 8000 --directory app` then open http://localhost:8000 (`python3` on Mac/Linux). Opening `index.html` directly does not work, because the page loads its data files.
@@ -32,6 +32,7 @@ Tests do not see everything: also look at screenshots of the pages you changed, 
 - QCF codes are left-to-right characters by default. `.gl` forces right-to-left; without it the words show reversed
 - QCF's long basmala (U+F8D6) shows streaks on Ali's computer, so surahs use the short one (U+F8DD). Surahs 95 and 97 keep the Hafs font because their ba has a shadda in the official text
 - Switch the page mode before measuring page width: the vertical scrollbar takes room and the error adds up over hundreds of pages
+- Android browser part older than 140: the page does not reach behind the phone's bars, and Capacitor paints them after the phone's theme, not the app's. `bars()` in `index.html` sends the page colour to `BarColor`
 - Each mushaf line must stay one line; it is fitted by scaling and word gaps
 
 ## Behaviour Ali chose
