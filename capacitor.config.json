@@ -1,0 +1,7 @@
+{
+  "appId": "com.ali.quran",
+  "appName": "القرآن الكريم",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "plugins": { "SystemBars": { "initialViewportFitValueHint": "cover" } }
+}

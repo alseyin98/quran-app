@@ -2,3 +2,9 @@ __pycache__/
 node_modules/
 .DS_Store
 Thumbs.db
+www/
+live/
+android/
+*.apk
+*.keystore
+SIGNING_KEYSTORE*

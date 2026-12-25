@@ -133,8 +133,17 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 .note{color:var(--soft);margin:0;font-size:14px}
 .set{display:grid;gap:8px}.set b{font-weight:600}
 #prev{font-family:Hafs;text-align:center;line-height:1.9;margin:0;white-space:nowrap;overflow:hidden}
-#toast{border:0;position:fixed;inset:auto 0 28px;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 20px}
+#toast{border:0;position:fixed;inset:auto 0 calc(28px + var(--sb));margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 20px}
+/* room for the phone's own bars; zero in a browser */
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+body{padding:var(--st) env(safe-area-inset-right,0px) var(--sb) env(safe-area-inset-left,0px)}
+.side:not(#d-nav) .in{padding-top:calc(12px + var(--st))}.in{padding-bottom:calc(14px + var(--sb))}
+#u-bar{position:fixed;inset:auto 12px calc(16px + var(--sb));z-index:3;max-width:480px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 4px 18px #0003}
+#u-bar p{margin:0 0 8px}#u-bar div{display:flex;gap:10px}
+#u-bar .btn:not(.main){background:var(--bg)}
+.btn:disabled{opacity:.6}
 </style>
+<div id="u-bar" role="status" hidden><p id="u-new"></p><div><button class="btn main" id="u-now">تحديث</button><button class="btn" id="u-later">لاحقًا</button></div></div>
 <div id="scrim" hidden></div>
 <dialog id="d-nav" class="side" aria-label="التنقل"><div class="in"><header><div class="seg" id="tabs"><button data-t="s">السورة</button><button data-t="a">الآية</button><button data-t="j">الجزء</button><button data-t="p">الصفحة</button></div><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
 <div class="cols" id="cols"><div class="col"><input type="text" id="f1" autocomplete="off"><div class="list" id="l1"></div></div><div class="col" id="c2"><input type="text" id="f2" inputmode="numeric" autocomplete="off" aria-label="رقم الآية"><div class="list" id="l2"></div></div></div></div></dialog>
@@ -146,7 +155,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 <div class="set"><b>خط صفحات المصحف</b><div class="seg" id="s-font"><button data-v="hafs">خط حفص</button><button data-v="qcf">المصحف المطبوع</button></div><p class="note" id="n-font"></p></div>
 <div class="set"><b>حركة صفحات المصحف</b><div class="seg" id="s-move"><button data-v="scroll">تمرير لأسفل</button><button data-v="flip">تقليب جانبي</button></div></div>
 <div class="set"><label for="fs"><b>حجم الخط في عرض «آية آية»</b></label><p id="prev"></p><input id="fs" type="range" min="22" max="48" step="2"></div>
-<p class="note">النص والخط: مجمع الملك فهد لطباعة المصحف الشريف، رواية حفص، الإصدار 3.0.<br>خط المصحف المطبوع: خطوط صفحات مصحف المدينة ١٤٤١هـ (QCF V4) من المجمع نفسه.<br>الإصدار التجريبي للتطبيق 0.4.5.</p></div></dialog>
+<div class="set" id="upd" hidden><b>التحديثات</b><p class="note" id="u-msg" role="status"></p>
+<div class="set" id="u-key" hidden><input type="text" id="u-tok" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" aria-label="كود التحديث"><button class="btn main" id="u-save">حفظ الكود</button></div>
+<button class="btn" id="u-go">التحقق من وجود تحديث</button></div>
+<p class="note">النص والخط: مجمع الملك فهد لطباعة المصحف الشريف، رواية حفص، الإصدار 3.0.<br>خط المصحف المطبوع: خطوط صفحات مصحف المدينة ١٤٤١هـ (QCF V4) من المجمع نفسه.<br>الإصدار التجريبي للتطبيق 0.5.0.</p></div></dialog>
 <dialog id="d-aya" class="sheet" aria-labelledby="h5"><div class="in"><header><h2 id="h5"></h2><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="end" style="padding:0"><button class="btn main" id="a-mark"></button><button class="btn" id="a-copy">نسخ الآية</button></div></div></dialog>
 <div id="toast" role="status" popover="manual" hidden></div>
 <script src="search.js"></script>
@@ -382,7 +394,7 @@ const show=(b,d,f)=>$(b).onclick=()=>{if(!A.length)return;$('d-nav').close();$(d
 const shut=()=>$('d-nav').close();
 $('b-nav').onclick=()=>{
   if(!A.length)return;if($('d-nav').open)return shut();
-  root.style.setProperty('--top',$('bar').offsetHeight+'px');$('d-nav').show();$('scrim').hidden=false;$('b-nav').setAttribute('aria-expanded','true');
+  root.style.setProperty('--top',$('bar').getBoundingClientRect().bottom+'px');$('d-nav').show();$('scrim').hidden=false;$('b-nav').setAttribute('aria-expanded','true');
   pick=A[at].s;$('f1').value=$('f2').value='';nav();$('tabs').querySelector('[aria-pressed=true]').focus();
 };
 $('d-nav').addEventListener('close',()=>{$('scrim').hidden=true;$('b-nav').setAttribute('aria-expanded','false')});
@@ -408,6 +420,7 @@ function marks(){
 show('b-marks','d-marks',marks);
 function settings(){
   const p=val('set-paper','auto');if(p==='auto')delete root.dataset.paper;else root.dataset.paper=p;
+  window.Capacitor?.Plugins?.SystemBars?.setStyle({style:p==='auto'?'DEFAULT':p==='night'?'DARK':'LIGHT'}).catch(()=>{});
   const on=(id,v)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v)};
   on('s-paper',p);on('s-font',qcf?'qcf':'hafs');$('n-font').textContent=qcf?'كلمات مرسومة كما في المصحف المطبوع. تُحمَّل خطوطها عند الحاجة، وتبقى الأسطر والصفحات كما هي.':'خط حفص الرقمي من مجمع الملك فهد، الإصدار 3.0: حروف واضحة ومسافات أوسع بين الكلمات.';on('s-move',flip?'flip':'scroll');on('view',view);$('fs').value=fs;
   if(S.length){$('prev').textContent=S[1].b;$('prev').style.fontSize=fs+'px'}
@@ -429,6 +442,44 @@ async function sync(){
   $('sync').textContent='العلامات وآخر موضع محفوظة في حسابك على Claude.';
   if(!moved&&saved()!==at){at=saved();render(A[at].n===1);here(at,false)}pageMark();
 }
+/* Updates, in the Android app only (tools/shell.html sets AppShell). They bring new code, never the Quran text or fonts:
+   those stay as they are inside the installed app. The repository is private, so Ali's read-only code is needed. */
+function updates(){
+  const S=window.AppShell,KEY='update-key',REPO='https://api.github.com/repos/alseyin98/quran-app/',go=$('u-go'),now=$('u-now');
+  const nums=v=>v.split('.').map(Number),older=(a,b)=>{a=nums(a);b=nums(b);for(let i=0;i<3;i++)if(a[i]!==b[i])return a[i]<b[i];return false};
+  let next=null,busy=false;
+  const say=m=>{$('u-msg').textContent=m};
+  const askKey=m=>{$('u-key').hidden=false;go.hidden=true;say(m)};
+  const file=async n=>{
+    const r=await fetch(REPO+'contents/'+n+'?ref=live',{cache:'no-store',headers:{Authorization:'Bearer '+localStorage.getItem(KEY),Accept:'application/vnd.github.raw+json'}});
+    if(r.status===401||r.status===404)throw Error('key');if(!r.ok)throw Error('net');return r.text()};
+  const failed=e=>e.message==='key'?askKey('الكود غير صحيح أو انتهت صلاحيته. الصق كودًا جديدًا.'):say(e.message==='sum'?'لم يكتمل التنزيل. حاول مرة أخرى.':'تعذّر الاتصال. تحقق من الإنترنت ثم حاول مرة أخرى.');
+  async function check(byHand){
+    if(busy)return;if(!localStorage.getItem(KEY))return askKey('الإصدار '+S.v+'. الصق كود التحديث مرة واحدة ليصلك الجديد داخل التطبيق.');
+    busy=true;if(byHand)say('جارٍ التحقق…');
+    try{
+      const j=JSON.parse(await file('latest.json'));$('u-key').hidden=true;go.hidden=false;
+      next=/^\d+\.\d+\.\d+$/.test(j.v)&&older(S.v,j.v)?j:null;
+      go.textContent=next?'تحديث الآن':'التحقق من وجود تحديث';go.classList.toggle('main',!!next);
+      const apk=next&&older(S.native,j.min);
+      say(next?(j.v===S.bad?'لم يعمل الإصدار '+j.v+' من قبل، فعاد التطبيق إلى '+S.v+'. يمكنك المحاولة مرة أخرى.':'يوجد إصدار جديد: '+j.v)+(apk?'. هذا الإصدار يحتاج تثبيت ملف جديد فوق التطبيق، وتبقى علاماتك كما هي.':''):'لديك آخر إصدار: '+S.v);
+      $('u-new').textContent=next?'يوجد إصدار جديد: '+j.v:'';$('u-bar').hidden=!next||j.v===S.bad||byHand===true;
+    }catch(e){if(byHand||e.message==='key')failed(e)}busy=false}
+  async function install(){
+    if(!next||busy)return;
+    if(older(S.native,next.min)){location.href='https://github.com/alseyin98/quran-app/releases/latest';return}
+    busy=true;go.disabled=now.disabled=true;now.textContent='جارٍ التحديث…';say('جارٍ التحديث…');
+    try{
+      const html=await file('app.html'),h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(html));
+      if([...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')!==next.sum)throw Error('sum');
+      S.save(next.v,html);location.reload();return
+    }catch(e){failed(e);if(e.message!=='key')toast($('u-msg').textContent)}
+    busy=go.disabled=now.disabled=false;now.textContent='تحديث'}
+  $('upd').hidden=false;go.onclick=()=>next?install():check(true);now.onclick=install;$('u-later').onclick=()=>{$('u-bar').hidden=true};
+  $('u-save').onclick=()=>{const k=$('u-tok').value.trim();if(!k)return;if(!/^\w+$/.test(k))return askKey('هذا ليس كودًا صحيحًا. انسخه كاملًا والصقه مرة أخرى.');localStorage.setItem(KEY,k);$('u-tok').value='';check(true)};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+  say('الإصدار '+S.v);check();
+}
 async function load(){
   const r=await fetch('data/pages.json');if(!r.ok)throw Error(r.status);
   const rd=r.body.getReader(),parts=[];let n=0;
@@ -437,11 +488,14 @@ async function load(){
   const f=await document.fonts.load('100px Hafs','بسم');if(!f.length)throw Error('font');
   ctx.direction='rtl';ctx.font='100px Hafs';
   for(let i=0;i<604;i++)book.append(el('section','leaf'));
-  at=saved();$('wait').hidden=true;settings();render(A[at].n===1);here(at,false);
+  at=saved();$('wait').hidden=true;settings();render(A[at].n===1);here(at,false);window.AppShell?.ok();
   let box=()=>(view==='page'?book:vs),bw=box().clientWidth,bh=box().clientHeight;
   new ResizeObserver(()=>{const b=box(),w=b.clientWidth,h=b.clientHeight;if(w&&(bw!==w||flip&&bh!==h)){bw=w;bh=h;render()}}).observe(document.body);
   sync().catch(()=>{});
+  if(window.AppShell)setTimeout(updates,1500);
 }
+const native=window.Capacitor?.Plugins;
+native?.App?.addListener('backButton',()=>{const d=[...document.querySelectorAll('dialog[open]')].pop();d?d.close():native.App.minimizeApp()});
 load().catch(()=>{$('load').hidden=true;$('msg').textContent='تعذّر تحميل المصحف. تحقق من الاتصال ثم أعد فتح الصفحة.'});
 }
 </script>

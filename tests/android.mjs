@@ -1,0 +1,49 @@
+// Runs on the emulator in .github/workflows/test-android.yml: updates inside the app, then a new APK over the old one.
+import { execSync } from 'node:child_process'; import fs from 'node:fs'; import http from 'node:http';
+const ID = 'com.ali.quran', sh = c => execSync(c, { encoding: 'utf8', maxBuffer: 1e8 }).trim(), wait = ms => new Promise(r => setTimeout(r, ms));
+fs.mkdirSync('shots', { recursive: true }); const lines = [];
+const log = m => { console.log(m); lines.push(m); };
+let offer = 'good';
+http.createServer((q, r) => {
+  const h = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
+  if (q.method === 'OPTIONS') { r.writeHead(204, h); return r.end(); }
+  if (q.headers.authorization !== 'Bearer github_pat_test') { r.writeHead(401, h); return r.end('{}'); }
+  r.writeHead(200, h); r.end(fs.readFileSync(`updates/${offer}/${q.url.includes('latest.json') ? 'latest.json' : 'app.html'}`));
+}).listen(8099);
+async function ev(x) {
+  const pid = sh(`adb shell pidof ${ID} || true`); if (!pid) throw Error('not running');
+  sh(`adb forward tcp:9333 localabstract:webview_devtools_remote_${pid}`);
+  const t = (await (await fetch('http://127.0.0.1:9333/json')).json()).find(p => p.type === 'page');
+  const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+  try {
+    return await new Promise((r, j) => {
+      const k = setTimeout(() => j(Error('timeout')), 8000);
+      ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id === 1) { clearTimeout(k); d.result?.exceptionDetails ? j(Error(JSON.stringify(d.result.exceptionDetails).slice(0, 300))) : r(d.result?.result?.value); } };
+      ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression: x, awaitPromise: true, returnByValue: true } }));
+    });
+  } finally { ws.close(); }
+}
+async function until(x, want, s = 60) { let v; for (let i = 0; i < s; i++) { try { v = await ev(x); if (v === want) return; } catch (e) { v = e.message; } await wait(1000); } throw Error(`waited for ${x} = ${want}, got ${v}`); }
+const shot = n => execSync(`adb exec-out screencap -p > shots/${n}.png`), stop = () => sh(`adb shell am force-stop ${ID}`), start = () => sh(`adb shell am start -n ${ID}/.MainActivity`);
+const click = i => ev(`document.getElementById('${i}').click();1`), READY = "!!window.AppShell&&!!document.getElementById('wait')?.hidden&&document.querySelectorAll('#book .l').length>5";
+const V = 'window.AppShell&&AppShell.v', MARK = "JSON.parse(localStorage.mushaf).p9?.v", BAR = "document.getElementById('u-bar').hidden";
+try {
+  sh('adb reverse tcp:8099 tcp:8099'); sh('adb install -r old.apk'); await wait(20000); start();
+  await until(READY, true, 120); await until(V, '9.0.0'); await wait(2000); shot('1-start'); log('PASS starts');
+  await ev("{const m=JSON.parse(localStorage.mushaf||'{}');m.p9={v:1,at:1};localStorage.mushaf=JSON.stringify(m)};1");
+  await click('b-set'); await until("document.getElementById('u-key').hidden", false); await wait(700); shot('2-settings');
+  sh('adb shell input keyevent 4'); await until("document.querySelectorAll('dialog[open]').length", 0); log('PASS the back button closes a panel');
+  await ev("document.getElementById('u-tok').value='github_pat_test';document.getElementById('u-save').click();1");
+  await until("document.getElementById('u-msg').textContent.includes('9.0.1')", true); stop(); start(); await until(READY, true); await until(BAR, false); await wait(500); shot('3-notice'); log('PASS new version offered');
+  await click('u-now'); await until(V, '9.0.1'); await until(READY, true); await until(MARK, 1); log('PASS updated inside the app, bookmark kept');
+  stop(); start(); await until(READY, true); await until(V, '9.0.1'); shot('4-updated'); log('PASS stays after a restart');
+  sh('adb shell svc wifi disable'); sh('adb shell svc data disable'); sh('adb reverse --remove-all'); stop(); start(); await until(READY, true); await until(V, '9.0.1'); log('PASS works offline');
+  sh('adb shell svc wifi enable'); sh('adb shell svc data enable'); sh('adb reverse tcp:8099 tcp:8099');
+  offer = 'broken'; stop(); start(); await until(BAR, false); await click('u-now'); await until(V, '9.0.2'); await wait(3000);
+  stop(); start(); await wait(8000); stop(); start(); await until(READY, true); await until(V, '9.0.0'); await until(MARK, 1); log('PASS an update that does not start is dropped');
+  offer = 'good'; stop(); start(); await until(BAR, false); await click('u-now'); await until(V, '9.0.1'); await until(READY, true);
+  stop(); sh('adb install -r new.apk'); start(); await until(READY, true, 120); await until(V, '9.1.0'); await until(MARK, 1); await wait(1500); shot('5-new-apk'); log('PASS a new APK installs over the old one, bookmark kept');
+  await ev("document.querySelector('#s-font [data-v=qcf]').click();document.querySelector('#s-paper [data-v=night]').click();1"); await wait(4000); shot('6-printed-night');
+  log('ALL PASSED');
+} catch (e) { log('FAIL ' + e.message); try { shot('fail'); } catch {} process.exitCode = 1; }
+fs.writeFileSync('shots/result.txt', lines.join('\n') + '\n'); fs.writeFileSync('shots/logcat.txt', sh('adb logcat -d | grep -iE "capacitor|chromium|AndroidRuntime" | tail -200 || true')); process.exit();

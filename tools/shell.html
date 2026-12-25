@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quran App</title>
+<style>:root{color-scheme:light dark}</style>
+<script>
+/* The page the Android app opens first. It shows the code that came with the APK (app.html), or a newer one saved
+   by an update. Only code is ever replaced: data/ and the fonts are always the ones inside the APK.
+   An update that fails to start twice is dropped and the APK's own code is used again. */
+(async () => {
+  const native = '__VERSION__', KEY = 'app-update', BAD = 'app-update-bad';
+  const newer = (a, b) => { a = a.split('.').map(Number); b = b.split('.').map(Number); for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; };
+  let u = null;
+  try { u = JSON.parse(localStorage.getItem(KEY)); } catch {}
+  if (u && (!newer(u.v, native) || u.tries >= 2)) {
+    if (newer(u.v, native)) localStorage.setItem(BAD, u.v);
+    localStorage.removeItem(KEY); u = null;
+  }
+  if (u) { u.tries++; localStorage.setItem(KEY, JSON.stringify(u)); }
+  const html = u ? u.html : await (await fetch('app.html')).text();
+  window.AppShell = {
+    native, v: u ? u.v : native, bad: localStorage.getItem(BAD),
+    ok() { if (u) { u.tries = 0; localStorage.setItem(KEY, JSON.stringify(u)); } },
+    save(v, html) { localStorage.setItem(KEY, JSON.stringify({ v, html, tries: 0 })); localStorage.removeItem(BAD); }
+  };
+  document.open(); document.write(html); document.close();
+})();
+</script>
+</head>
+<body></body>
+</html>
