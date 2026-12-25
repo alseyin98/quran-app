@@ -10,8 +10,15 @@ http.createServer((q, r) => {
   if (q.headers.authorization !== 'Bearer github_pat_test') { r.writeHead(401, h); return r.end('{}'); }
   r.writeHead(200, h); r.end(fs.readFileSync(`updates/${offer}/${q.url.includes('latest.json') ? 'latest.json' : 'app.html'}`));
 }).listen(8099);
+// a fresh emulator updates Google services, which takes open apps down with them: only that cause is forgiven
+let gms = 0;
 async function ev(x) {
-  const pid = sh(`adb shell pidof ${ID} || true`); if (!pid) throw Error('not running');
+  const pid = sh(`adb shell pidof ${ID} || true`);
+  if (!pid) {
+    const n = +sh(`adb logcat -d | grep -c 'Killing.*${ID}.*in dying proc com.google.android.gms' || true`);
+    if (n > gms) { gms = n; log('NOTE Google services restarted and closed the app, opening it again'); start(); await wait(5000); }
+    throw Error('not running');
+  }
   sh(`adb forward tcp:9333 localabstract:webview_devtools_remote_${pid}`);
   const t = (await (await fetch('http://127.0.0.1:9333/json')).json()).find(p => p.type === 'page');
   const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
@@ -28,8 +35,8 @@ const shot = n => execSync(`adb exec-out screencap -p > shots/${n}.png`), stop =
 const click = i => ev(`document.getElementById('${i}').click();1`), READY = "!!window.AppShell&&!!document.getElementById('wait')?.hidden&&document.querySelectorAll('#book .l').length>5";
 const V = 'window.AppShell&&AppShell.v', MARK = "JSON.parse(localStorage.mushaf).p9?.v", BAR = "document.getElementById('u-bar').hidden";
 try {
-  sh('adb reverse tcp:8099 tcp:8099'); sh('adb install -r old.apk'); await wait(20000); start();
-  await until(READY, true, 120); await until(V, '9.0.0'); await wait(2000); shot('1-start'); log('PASS starts');
+  sh('adb reverse tcp:8099 tcp:8099'); sh('adb install -r old.apk'); await wait(60000); start();
+  await until(READY, true, 120); await until(V, '9.0.0'); await wait(2000); shot('1-start'); log('PASS starts, browser ' + (await ev('navigator.userAgent')).match(/Chrome.(\d+)/)[1]);
   await ev("{const m=JSON.parse(localStorage.mushaf||'{}');m.p9={v:1,at:1};localStorage.mushaf=JSON.stringify(m)};1");
   await click('b-set'); await until("document.getElementById('u-key').hidden", false); await wait(700); shot('2-settings');
   sh('adb shell input keyevent 4'); await until("document.querySelectorAll('dialog[open]').length", 0); log('PASS the back button closes a panel');
@@ -43,7 +50,8 @@ try {
   stop(); start(); await wait(8000); stop(); start(); await until(READY, true); await until(V, '9.0.0'); await until(MARK, 1); log('PASS an update that does not start is dropped');
   offer = 'good'; stop(); start(); await until(BAR, false); await click('u-now'); await until(V, '9.0.1'); await until(READY, true);
   stop(); sh('adb install -r new.apk'); start(); await until(READY, true, 120); await until(V, '9.1.0'); await until(MARK, 1); await wait(1500); shot('5-new-apk'); log('PASS a new APK installs over the old one, bookmark kept');
-  await ev("document.querySelector('#s-font [data-v=qcf]').click();document.querySelector('#s-paper [data-v=night]').click();1"); await wait(4000); shot('6-printed-night');
+  await click('b-set'); await wait(700); shot('6-settings'); sh('adb shell input keyevent 4');
+  await ev("document.querySelector('#s-font [data-v=qcf]').click();document.querySelector('#s-paper [data-v=night]').click();1"); await wait(4000); shot('7-printed-night');
   log('ALL PASSED');
 } catch (e) { log('FAIL ' + e.message); try { shot('fail'); } catch {} process.exitCode = 1; }
-fs.writeFileSync('shots/result.txt', lines.join('\n') + '\n'); fs.writeFileSync('shots/logcat.txt', sh('adb logcat -d | grep -iE "capacitor|chromium|AndroidRuntime" | tail -200 || true')); process.exit();
+fs.writeFileSync('shots/result.txt', lines.join('\n') + '\n'); fs.writeFileSync('shots/logcat.txt', sh('adb logcat -d | grep -iE "com.ali.quran|AndroidRuntime|dying proc" | tail -200 || true')); process.exit();

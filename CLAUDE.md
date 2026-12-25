@@ -1,6 +1,6 @@
 # Quran App (مصحف المدينة)
 
-Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.5.0**. Reply to Ali in the language he writes in (mostly Arabic). The app's interface is in Arabic, right to left.
+Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.5.1**. Reply to Ali in the language he writes in (mostly Arabic). The app's interface is in Arabic, right to left.
 
 ## Rules that never bend
 1. **The Quran text is sacred. Never type, edit, "fix", normalise or regenerate it.** It comes only from `source/hafs-3.0.zip` (King Fahd Complex, KFGQPC Hafs v3.0, sent by Ali), through `app/data/pages.json`. No other site, package or AI output may supply Quran text.
@@ -45,7 +45,7 @@ Tests do not see everything: also look at screenshots of the pages you changed, 
 - `minNative` in `package.json`: the oldest APK that can take an update inside the app. Raise it to the new version when anything outside `app/index.html` and `app/search.js` changes (plugins, shell, icon, `capacitor.config.json`, data); the app then sends Ali to the new APK
 - Signing key: repository secret `SIGNING_KEYSTORE`, Ali keeps a copy. Never commit it, never replace it: another key means uninstalling the app
 - The repository is private, so the app needs Ali's read-only GitHub code (fine-grained token, Contents: read, this repository only), pasted once in the app's settings. Never put it in the repository
-- App id `com.ali.quran`: never change it. Test on an emulator: push to the branch `android-test`, results land on `android-test-results`
+- App id `com.ali.quran`: never change it. Test on an emulator: push to the branch `android-test`, results land on `android-test-results-34` and `-36`
 
 ## The live copy
 The version Ali uses is a private Claude artifact: https://claude.ai/artifact/VvDBRmKvNQwnnvd1vAAUMD. Sync between devices (`window.claude`) works only there; run locally, data stays in the browser. The live copy may have been changed elsewhere, so compare it with the last released `app/index.html` before replacing it. Ali asked (2026-12-25) for it to be updated after every edit: publish the new version there, then send him the version number and the link so he can check it. It has several files (`index.html`, `search.js`, `data/`): update only `index.html` or `search.js`, and never publish `index.html` alone in a way that drops `data/`. If your tool cannot do that, tell Ali and stop. The version number goes up with every edit, not only with a release (see below).

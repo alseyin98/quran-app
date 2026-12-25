@@ -8,9 +8,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
 <style>
 @font-face{font-family:Hafs;src:url(data/kfgqpc-hafs-v30.ttf);font-display:block}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#13181b);--panel:light-dark(#f1f5f6,#273136);--ink:light-dark(#10242b,#e9ecea);--soft:light-dark(#56686e,#9dabb0);--line:light-dark(#e1e8ea,#2c363b);--acc:light-dark(#0b6477,#74c6d5);--on:light-dark(#fff,#0c1a1e);--sel:light-dark(#dcecef,#25424a);--mark:light-dark(#c2185b,#ff7aa8)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root[data-paper=day],:root[data-paper=sepia]{color-scheme:light}:root[data-paper=night]{color-scheme:dark}
+/* written out twice, not with light-dark(): older phone browsers do not know it and show see-through panels */
+:root{color-scheme:light;--bg:#fff;--panel:#f1f5f6;--ink:#10242b;--soft:#56686e;--line:#e1e8ea;--acc:#0b6477;--on:#fff;--sel:#dcecef;--mark:#c2185b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light],[data-paper=day],[data-paper=sepia]){color-scheme:dark;--bg:#13181b;--panel:#273136;--ink:#e9ecea;--soft:#9dabb0;--line:#2c363b;--acc:#74c6d5;--on:#0c1a1e;--sel:#25424a;--mark:#ff7aa8}}
+:root[data-theme=dark]:not([data-paper=day],[data-paper=sepia]),:root[data-paper=night]{color-scheme:dark;--bg:#13181b;--panel:#273136;--ink:#e9ecea;--soft:#9dabb0;--line:#2c363b;--acc:#74c6d5;--on:#0c1a1e;--sel:#25424a;--mark:#ff7aa8}
 :root[data-paper=sepia]{--bg:#f9f0df;--panel:#f0e4cb;--ink:#2b2017;--soft:#6d5846;--line:#e2d2b3;--acc:#7a4f2c;--sel:#ecd6b0}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -158,7 +159,7 @@ body{padding:var(--st) env(safe-area-inset-right,0px) var(--sb) env(safe-area-in
 <div class="set" id="upd" hidden><b>التحديثات</b><p class="note" id="u-msg" role="status"></p>
 <div class="set" id="u-key" hidden><input type="text" id="u-tok" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" aria-label="كود التحديث"><button class="btn main" id="u-save">حفظ الكود</button></div>
 <button class="btn" id="u-go">التحقق من وجود تحديث</button></div>
-<p class="note">النص والخط: مجمع الملك فهد لطباعة المصحف الشريف، رواية حفص، الإصدار 3.0.<br>خط المصحف المطبوع: خطوط صفحات مصحف المدينة ١٤٤١هـ (QCF V4) من المجمع نفسه.<br>الإصدار التجريبي للتطبيق 0.5.0.</p></div></dialog>
+<p class="note">النص والخط: مجمع الملك فهد لطباعة المصحف الشريف، رواية حفص، الإصدار 3.0.<br>خط المصحف المطبوع: خطوط صفحات مصحف المدينة ١٤٤١هـ (QCF V4) من المجمع نفسه.<br>الإصدار التجريبي للتطبيق 0.5.1.</p></div></dialog>
 <dialog id="d-aya" class="sheet" aria-labelledby="h5"><div class="in"><header><h2 id="h5"></h2><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="end" style="padding:0"><button class="btn main" id="a-mark"></button><button class="btn" id="a-copy">نسخ الآية</button></div></div></dialog>
 <div id="toast" role="status" popover="manual" hidden></div>
 <script src="search.js"></script>
