@@ -31,7 +31,7 @@ async function ev(x) {
   } finally { ws.close(); }
 }
 async function until(x, want, s = 60) { let v; for (let i = 0; i < s; i++) { try { v = await ev(x); if (v === want) return; } catch (e) { v = e.message; } await wait(1000); } throw Error(`waited for ${x} = ${want}, got ${v}`); }
-const shot = n => execSync(`adb exec-out screencap -p > shots/${n}.png`), stop = () => sh(`adb shell am force-stop ${ID}`), start = () => sh(`adb shell am start -n ${ID}/.MainActivity`);
+const shot = n => execSync(`adb exec-out screencap -p > shots/${n}.png`), stop = () => sh(`sleep 8; adb shell am force-stop ${ID}`) /* the browser part saves to disk a few seconds late */, start = () => sh(`adb shell am start -n ${ID}/.MainActivity`);
 const click = i => ev(`document.getElementById('${i}').click();1`), READY = "!!window.AppShell&&!!document.getElementById('wait')?.hidden&&document.querySelectorAll('#book .l').length>5";
 const V = 'window.AppShell&&AppShell.v', MARK = "JSON.parse(localStorage.mushaf).p9?.v", BAR = "document.getElementById('u-bar').hidden";
 try {
