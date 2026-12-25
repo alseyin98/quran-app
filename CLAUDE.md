@@ -19,6 +19,9 @@ Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.4.5**. R
 ## Run
 `python -m http.server 8000 --directory app` then open http://localhost:8000 (`python3` on Mac/Linux). Opening `index.html` directly does not work, because the page loads its data files.
 
+## Version: raise it with every edit
+Ali wants a new version number after each edit to the app. Run `python tools/bump.py "what changed"` (`--minor` for a new feature): it updates the settings panel, this file and `CHANGELOG.md`. Then commit the edit and the new number together, and tag the commit `vX.Y.Z`. Never change the number by hand.
+
 ## Test after every change
 - `python tests/test_text.py`: text and font identical to the official file
 - `python tests/test_app.py`: real browser, all 604 pages in both fonts, flip mode, tapping, search (needs `pip install playwright` and `playwright install chromium`)
@@ -36,7 +39,7 @@ Tests do not see everything: also look at screenshots of the pages you changed, 
 - Saved data: `localStorage` key `mushaf`, one entry per key as `{v, at}`. `pos` page, `apos` ayah, `p#`/`a#` bookmarks, `set-*` settings. Keep these keys, or old bookmarks are lost
 
 ## The live copy
-The version Ali uses is a private Claude artifact: https://claude.ai/artifact/VvDBRmKvNQwnnvd1vAAUMD. Sync between devices (`window.claude`) works only there; run locally, data stays in the browser. The live copy may have been changed elsewhere, so compare it with `app/index.html` before replacing it, and replace it only when Ali asks. It has several files (`index.html`, `search.js`, `data/`): update only `index.html` or `search.js`, and never publish `index.html` alone in a way that drops `data/`. If your tool cannot do that, tell Ali and stop. Raise the version number in the settings panel with each release.
+The version Ali uses is a private Claude artifact: https://claude.ai/artifact/VvDBRmKvNQwnnvd1vAAUMD. Sync between devices (`window.claude`) works only there; run locally, data stays in the browser. The live copy may have been changed elsewhere, so compare it with `app/index.html` before replacing it, and replace it only when Ali asks. It has several files (`index.html`, `search.js`, `data/`): update only `index.html` or `search.js`, and never publish `index.html` alone in a way that drops `data/`. If your tool cannot do that, tell Ali and stop. The version number goes up with every edit, not only with a release (see below).
 
 ## Open
 - Ali wants the text to look like the King Fahd Complex mushaf used in the Haram in Makkah (font and layout only, no decorated frame)
