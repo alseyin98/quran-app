@@ -52,6 +52,6 @@ The version Ali uses is a private Claude artifact: https://claude.ai/artifact/Vv
 
 ## Open
 - Ali wants the text to look like the King Fahd Complex mushaf used in the Haram in Makkah (font and layout only, no decorated frame)
-- Ali has not confirmed that the basmala streaks are gone
+- Before 1.0.0 (suggested to Ali): the Android app proven on his phone, the Haram mushaf look, a week of use without errors. The basmala streaks are gone (Ali, 2026-12-25)
 - Not tested: Ali's phone, and sync between two devices
 - Ideas: Android app that works offline, khatma plan, recitation audio, tafsir (sources to be chosen by Ali)
