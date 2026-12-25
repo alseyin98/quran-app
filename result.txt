@@ -1,0 +1,7 @@
+PASS starts
+PASS the back button closes a panel
+PASS new version offered
+PASS updated inside the app, bookmark kept
+PASS stays after a restart
+PASS works offline
+FAIL waited for window.AppShell&&AppShell.v = 9.0.2, got not running

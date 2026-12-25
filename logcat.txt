@@ -1,0 +1,50 @@
+12-25 10:03:58.199   337   337 D nativeloader: InitDefaultPublicLibraries for_preload=0: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libclang_rt.hwasan-aarch64-android.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 10:04:26.383   976   976 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 10:04:41.950   525   555 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-25 10:04:41.950   525   555 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-25 10:04:41.950   525   555 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-25 10:04:52.496   525   557 I ActivityManager: Start proc 2849:com.google.android.webview:webview_service/u0a133 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-25 10:04:53.452  1948  2845 W android.youtube: Long monitor contention with owner ThreadPoolForeg (2830) at void org.chromium.net.X509Util.ensureInitialized()(PG:7) waiters=0 in void org.chromium.net.X509Util.ensureInitialized() for 145ms
+12-25 10:04:54.736   525   557 I ActivityManager: Start proc 2950:com.android.chrome/u0a149 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-25 10:05:06.413   525   557 I ActivityManager: Start proc 3587:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.ali.quran/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 10:05:06.638  3499  3591 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 10:05:06.699  3587  3587 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 10:05:07.373  3499  3591 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.ali.quran/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 10:05:07.374  3499  3591 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 10:05:07.410  3499  3499 D Capacitor: Starting BridgeActivity
+12-25 10:05:07.748   525   557 I ActivityManager: Start proc 3712:com.google.android.webview:webview_apk/u0a133 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-25 10:05:10.789  3712  3780 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-25 10:05:13.693  2796  2850 W id.gms.unstable: Verification of void iv.<init>(java.lang.String, org.chromium.net.UrlRequest$Callback, java.util.concurrent.Executor, hn) took 113.858ms (518.19 bytecodes/s) (2744B approximate peak alloc)
+12-25 10:05:19.177  3360  4120 W .gms.persistent: Verification of void org.chromium.net.NetworkChangeNotifier.i(int, long) took 129.047ms (395.20 bytecodes/s) (2520B approximate peak alloc)
+12-25 10:05:19.326  3360  4120 W .gms.persistent: Verification of void org.chromium.net.NetworkChangeNotifier.setAutoDetectConnectivityState(boolean) took 148.635ms (74.01 bytecodes/s) (1464B approximate peak alloc)
+12-25 10:05:20.800   525   832 I ActivityManager: Killing 3587:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
+12-25 10:05:24.615  3360  3454 W .gms.persistent: Verification of ix org.chromium.net.impl.CronetUrlRequest.j(int, java.lang.String, java.lang.String[], boolean, java.lang.String, java.lang.String, long) took 1.238s (41.98 bytecodes/s) (2640B approximate peak alloc)
+12-25 10:05:26.017   525   557 I ActivityManager: Start proc 4333:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.ali.quran/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 10:05:26.215  4218  4343 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 10:05:26.383  4218  4218 D Capacitor: Starting BridgeActivity
+12-25 10:05:26.397  4333  4333 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 10:05:36.026   525  1213 I ActivityManager: Killing 4333:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i1 (adj 0): isolated not needed
+12-25 10:05:38.312   525   557 I ActivityManager: Start proc 4704:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {com.ali.quran/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 10:05:38.392  4637  4700 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 10:05:38.972  4704  4704 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 10:05:39.099  4637  4637 D Capacitor: Starting BridgeActivity
+12-25 10:05:47.768  4704  4704 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 10:05:47.970   525  1856 I ActivityManager: Killing 4704:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i2 (adj 0): isolated not needed
+12-25 10:05:49.148  2796  3851 W id.gms.unstable: Verification of void ih.<init>(org.chromium.net.impl.CronetUrlRequest) took 112.711ms (53.23 bytecodes/s) (1384B approximate peak alloc)
+12-25 10:05:51.327  1948  1948 E GEL_DELAYED_EVENT_DEBUG: 	at org.chromium.net.impl.CronetUrlRequest.onError(PG:78)
+12-25 10:05:51.751  5056  5113 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 10:05:51.789  5056  5116 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 10:05:51.789  5056  5123 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 10:05:51.791   525   557 I ActivityManager: Start proc 5100:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {com.ali.quran/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 10:05:51.850  5100  5100 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 10:05:51.880  5056  5056 D Capacitor: Starting BridgeActivity
+12-25 10:05:57.547  4775  4941 W .gms.persistent: Verification of org.chromium.net.ExperimentalCronetEngine org.chromium.net.impl.NativeCronetEngineBuilderImpl.build() took 132.120ms (158.95 bytecodes/s) (1960B approximate peak alloc)
+12-25 10:05:58.124   525  2754 W ActivityManager: Exception when unbinding service com.ali.quran/org.chromium.content.app.SandboxedProcessService0:0
+12-25 10:05:58.134   525  2754 I ActivityManager: Killing 5100:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i3 (adj 900): isolated not needed
+12-25 10:06:02.866  5268  5375 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 10:06:03.103   525   557 I ActivityManager: Start proc 5373:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.ali.quran/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 10:06:03.140  5268  5268 D Capacitor: Starting BridgeActivity
+12-25 10:06:03.171  5373  5373 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 10:06:10.311   525  1975 W ActivityManager: Exception when unbinding service com.ali.quran/org.chromium.content.app.SandboxedProcessService0:0
+12-25 10:06:10.311   525  1975 I ActivityManager: Killing 5373:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i4 (adj 900): isolated not needed
+12-25 10:06:16.015  4671  5741 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@96ff4e
