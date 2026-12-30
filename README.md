@@ -6,7 +6,11 @@
 
 تطبيق غير ربحي لقراءة القرآن الكريم بالرسم العثماني، برواية حفص
 
-**[تنزيل التطبيق لأندرويد](https://github.com/alseyin98/quran-app/releases/latest/download/quran-app.apk)** · [سجل التغييرات](CHANGELOG.md) · [English](#english)
+### [تنزيل آخر إصدار لأندرويد](https://github.com/alseyin98/quran-app/releases/latest/download/quran-app.apk)
+
+هذا الرابط يعطي أحدث إصدار دائمًا
+
+[الإصدارات السابقة](https://github.com/alseyin98/quran-app/releases) · [سجل التغييرات](CHANGELOG.md) · [English](#english)
 
 <img src="docs/screenshots/page-white.png" width="200" alt="صفحة باللون الأبيض"> <img src="docs/screenshots/page-night.png" width="200" alt="صفحة باللون الليلي وخط المصحف المطبوع"> <img src="docs/screenshots/navigation.png" width="200" alt="لوحة التنقل"> <img src="docs/screenshots/settings.png" width="200" alt="الإعدادات">
 
@@ -52,7 +56,7 @@
 
 A non-profit Android app for reading the Quran in Uthmani script (Hafs). It works offline and is independent of, and not affiliated with, the King Fahd Glorious Quran Printing Complex.
 
-**[Download the latest APK](https://github.com/alseyin98/quran-app/releases/latest/download/quran-app.apk)**
+**[Download the latest APK](https://github.com/alseyin98/quran-app/releases/latest/download/quran-app.apk)** (this link always gives the newest version). Older versions are on the [Releases](https://github.com/alseyin98/quran-app/releases) page.
 
 ### Rights
 
