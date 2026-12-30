@@ -23,6 +23,9 @@ Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.5.3**. R
 ## Version: raise it with every edit
 Ali wants a new version number after each edit to the app. Run `python tools/bump.py "what changed"` (`--minor` for a new feature): it updates the settings panel, this file and `CHANGELOG.md`. Then commit the edit and the new number together, and tag the commit `vX.Y.Z`. Never change the number by hand.
 
+## Release only when Ali says so
+Ali (2026-12-30): when he asks for an edit, do not update the app itself until he tells you to. Make the edit, test it, show him the result, then wait. Without his word: no push to `main` (it releases at once to installed apps) and no update of the live copy. Several edits may go out together in one release. This replaces his earlier wish to update after every edit. A push to `android-test` releases nothing.
+
 ## Test after every change
 - `python tests/test_text.py`: text and font identical to the official file
 - `python tests/test_app.py`: real browser, all 604 pages in both fonts, flip mode, tapping, search (needs `pip install playwright` and `playwright install chromium`)
@@ -50,7 +53,7 @@ Tests do not see everything: also look at screenshots of the pages you changed, 
 - App id `com.ali.quran`: never change it. Test on an emulator: push to the branch `android-test`, results land on `android-test-results-34` and `-36`
 
 ## The live copy
-The version Ali uses is a private Claude artifact: https://claude.ai/artifact/VvDBRmKvNQwnnvd1vAAUMD. Sync between devices (`window.claude`) works only there; run locally, data stays in the browser. The live copy may have been changed elsewhere, so compare it with the last released `app/index.html` before replacing it. Ali asked (2026-12-25) for it to be updated after every edit: publish the new version there, then send him the version number and the link so he can check it. It has several files (`index.html`, `search.js`, `data/`): update only `index.html` or `search.js`, and never publish `index.html` alone in a way that drops `data/`. If your tool cannot do that, tell Ali and stop. The version number goes up with every edit, not only with a release (see below).
+The version Ali uses is a private Claude artifact: https://claude.ai/artifact/VvDBRmKvNQwnnvd1vAAUMD. Sync between devices (`window.claude`) works only there; run locally, data stays in the browser. The live copy may have been changed elsewhere, so compare it with the last released `app/index.html` before replacing it. Update it only when Ali says so (see above): publish the new version there, then send him the version number and the link so he can check it. It has several files (`index.html`, `search.js`, `data/`): update only `index.html` or `search.js`, and never publish `index.html` alone in a way that drops `data/`. If your tool cannot do that, tell Ali and stop. The version number goes up with every edit, not only with a release (see below).
 
 ## Open
 - Ali wants the text to look like the King Fahd Complex mushaf used in the Haram in Makkah (font and layout only, no decorated frame)
