@@ -159,7 +159,13 @@ body{padding:var(--st) env(safe-area-inset-right,0px) var(--sb) env(safe-area-in
 <div class="set" id="upd" hidden><b>التحديثات</b><p class="note" id="u-msg" role="status"></p>
 <div class="set" id="u-key" hidden><input type="text" id="u-tok" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" aria-label="كود التحديث"><button class="btn main" id="u-save">حفظ الكود</button></div>
 <button class="btn" id="u-go">التحقق من وجود تحديث</button></div>
-<p class="note">النص والخط: مجمع الملك فهد لطباعة المصحف الشريف، رواية حفص، الإصدار 3.0.<br>خط المصحف المطبوع: خطوط صفحات مصحف المدينة ١٤٤١هـ (QCF V4) من المجمع نفسه.<br>الإصدار التجريبي للتطبيق 0.5.3.</p></div></dialog>
+<button class="btn" id="b-about" style="flex:none">حول التطبيق والحقوق</button></div></dialog>
+<dialog id="d-about" class="side" aria-labelledby="h6"><div class="in" style="gap:20px;overflow-y:auto"><header><h2 id="h6">حول التطبيق</h2><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+<div class="set"><p class="note">تطبيق شخصي لقراءة القرآن الكريم، مجاني وبلا إعلانات ولا ربح مادي. ليس تطبيقًا رسميًا لمجمع الملك فهد.</p><p class="note">الإصدار التجريبي للتطبيق 0.6.0.</p></div>
+<div class="set"><b>نص القرآن الكريم</b><p class="note">برواية حفص، من الملف الرسمي «خط حفص، الإصدار 3.0» الصادر عن مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة، دون أي تعديل. الصفحات والأسطر كما في الملف نفسه.</p></div>
+<div class="set"><b>خط حفص</b><p class="note">حقوق الخط محفوظة لمجمع الملك فهد لطباعة المصحف الشريف © 2010. تسمح رخصته باستعماله ونسخه وتوزيعه مجانًا، ولا تسمح ببيعه ولا تعديله.</p></div>
+<div class="set" id="ab-qcf"><b>خط المصحف المطبوع</b><p class="note">خطوط صفحات مصحف المدينة ١٤٤١هـ (QCF V4). جميع الحقوق محفوظة لمجمع الملك فهد، ولا يُعاد نشرها دون إذنه.</p></div>
+<div class="set"><b>خط الواجهة</b><p class="note">IBM Plex Sans Arabic، حقوقه لشركة IBM © 2019، برخصة SIL Open Font License 1.1.</p></div></div></dialog>
 <dialog id="d-aya" class="sheet" aria-labelledby="h5"><div class="in"><header><h2 id="h5"></h2><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="end" style="padding:0"><button class="btn main" id="a-mark"></button><button class="btn" id="a-copy">نسخ الآية</button></div></div></dialog>
 <div id="toast" role="status" popover="manual" hidden></div>
 <script src="search.js"></script>
@@ -437,7 +443,7 @@ $('s-paper').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-paper',v);set
 $('s-font').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-font',v);qcf=v==='qcf';settings();if(view==='page')render(A[at]?.n===1&&sel<0)}};
 $('s-move').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-move',v);flip=v==='flip';settings();if(view==='page')render(A[at]?.n===1&&sel<0)}};
 $('fs').oninput=e=>{fs=+e.target.value;put('set-fs',fs);settings();if(view==='verse')render()};
-show('b-set','d-set',settings);settings();
+show('b-set','d-set',settings);settings();$('b-about').onclick=()=>$('d-about').showModal();
 document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.x').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})});
 
 const saved=()=>{const p=val('pos',0),i=val('apos',-1);return A[i]&&A[i].p===p?i:PA[p]??0};
@@ -453,17 +459,18 @@ async function sync(){
 /* Updates, in the Android app only (tools/shell.html sets AppShell). They bring new code, never the Quran text or fonts:
    those stay as they are inside the installed app. The repository is private, so Ali's read-only code is needed. */
 function updates(){
-  const S=window.AppShell,KEY='update-key',REPO='https://api.github.com/repos/alseyin98/quran-app/',go=$('u-go'),now=$('u-now');
+  const S=window.AppShell,KEY='update-key',REPO='https://api.github.com/repos/alseyin98/quran-app/',SHARE='',go=$('u-go'),now=$('u-now');
   const nums=v=>v.split('.').map(Number),older=(a,b)=>{a=nums(a);b=nums(b);for(let i=0;i<3;i++)if(a[i]!==b[i])return a[i]<b[i];return false};
   let next=null,busy=false;
   const say=m=>{$('u-msg').textContent=m};
   const askKey=m=>{$('u-key').hidden=false;go.hidden=true;say(m)};
   const file=async n=>{
+    if(SHARE){const r=await fetch(SHARE+n,{cache:'no-store'});if(!r.ok)throw Error('net');return r.text()}
     const r=await fetch(REPO+'contents/'+n+'?ref=live',{cache:'no-store',headers:{Authorization:'Bearer '+localStorage.getItem(KEY),Accept:'application/vnd.github.raw+json'}});
     if(r.status===401||r.status===404)throw Error('key');if(!r.ok)throw Error('net');return r.text()};
   const failed=e=>e.message==='key'?askKey('الكود غير صحيح أو انتهت صلاحيته. الصق كودًا جديدًا.'):say(e.message==='sum'?'لم يكتمل التنزيل. حاول مرة أخرى.':'تعذّر الاتصال. تحقق من الإنترنت ثم حاول مرة أخرى.');
   async function check(byHand){
-    if(busy)return;if(!localStorage.getItem(KEY))return askKey('الإصدار '+S.v+'. الصق كود التحديث مرة واحدة ليصلك الجديد داخل التطبيق.');
+    if(busy)return;if(!SHARE&&!localStorage.getItem(KEY))return askKey('الإصدار '+S.v+'. الصق كود التحديث مرة واحدة ليصلك الجديد داخل التطبيق.');
     busy=true;if(byHand)say('جارٍ التحقق…');
     try{
       const j=JSON.parse(await file('latest.json'));$('u-key').hidden=true;go.hidden=false;
@@ -475,7 +482,7 @@ function updates(){
     }catch(e){if(byHand||e.message==='key')failed(e)}busy=false}
   async function install(){
     if(!next||busy)return;
-    if(older(S.native,next.min)){location.href='https://github.com/alseyin98/quran-app/releases/latest';return}
+    if(older(S.native,next.min)){location.href=SHARE?'https://github.com/alseyin98/quran-app-download/releases/latest/download/quran-app.apk':'https://github.com/alseyin98/quran-app/releases/latest';return}
     busy=true;go.disabled=now.disabled=true;now.textContent='جارٍ التحديث…';say('جارٍ التحديث…');
     try{
       const html=await file('app.html'),h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(html));

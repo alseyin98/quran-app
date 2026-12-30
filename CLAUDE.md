@@ -1,6 +1,6 @@
 # Quran App (مصحف المدينة)
 
-Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.5.3**. Reply to Ali in the language he writes in (mostly Arabic). The app's interface is in Arabic, right to left.
+Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.6.0**. Reply to Ali in the language he writes in (mostly Arabic). The app's interface is in Arabic, right to left.
 
 ## Rules that never bend
 1. **The Quran text is sacred. Never type, edit, "fix", normalise or regenerate it.** It comes only from `source/hafs-3.0.zip` (King Fahd Complex, KFGQPC Hafs v3.0, sent by Ali), through `app/data/pages.json`. No other site, package or AI output may supply Quran text.
@@ -51,6 +51,14 @@ Tests do not see everything: also look at screenshots of the pages you changed, 
 - Signing key: repository secret `SIGNING_KEYSTORE`, Ali keeps a copy. Never commit it, never replace it: another key means uninstalling the app
 - The repository is private, so the app needs Ali's read-only GitHub code (fine-grained token, Contents: read, this repository only), pasted once in the app's settings. Never put it in the repository
 - App id `com.ali.quran`: never change it. Test on an emulator: push to the branch `android-test`, results land on `android-test-results-34` and `-36`
+
+## The copy for sharing
+Ali (2026-12-30) wants a link he can send to other people. They get a separate edition, `EDITION=share` in `tools/build-android.mjs`:
+- **Without the printed-mushaf font** (QCF V4: all rights reserved, naming the owner is not a permission). The Hafs font may be copied and distributed free of cost, not sold or modified: its licence is inside the font file
+- Its own app id `com.ali.quran.share`, same signing key; updates need no code. APK and `live` branch are in the **public** repository `quran-app-download`, which never gets the source, `qcf4` or any secret
+- Push to the branch `share-build` builds it (artifact `share`). Releasing it in the public repository (release `vX.Y.Z` with `quran-app.apk`, then branch `live`) is a separate step, only when Ali says so
+- Link for people: https://github.com/alseyin98/quran-app-download/releases/latest/download/quran-app.apk
+- The "حول التطبيق" page names the sources and rights. Keep it right when a font or source changes
 
 ## The live copy
 The version Ali uses is a private Claude artifact: https://claude.ai/artifact/VvDBRmKvNQwnnvd1vAAUMD. Sync between devices (`window.claude`) works only there; run locally, data stays in the browser. The live copy may have been changed elsewhere, so compare it with the last released `app/index.html` before replacing it. Update it only when Ali says so (see above): publish the new version there, then send him the version number and the link so he can check it. It has several files (`index.html`, `search.js`, `data/`): update only `index.html` or `search.js`, and never publish `index.html` alone in a way that drops `data/`. If your tool cannot do that, tell Ali and stop. The version number goes up with every edit, not only with a release (see below).

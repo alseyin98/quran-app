@@ -6,7 +6,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy: { fail-fast: false, matrix: { api: [34, 36] } } # 34: an old phone browser, 36: a recent one
+    strategy: { fail-fast: false, matrix: { api: [34, 36], edition: [own, share] } } # 34: an old phone browser, 36: a recent one
+    env: { EDITION: "${{ matrix.edition }}" }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -21,7 +22,8 @@ jobs:
           npm ci
           keytool -genkeypair -keystore t.keystore -storetype PKCS12 -storepass android -keypass android -alias androiddebugkey -keyalg RSA -validity 100 -dname CN=test
           sed -i "s#https://api.github.com/repos/alseyin98/quran-app/#http://localhost:8099/#" app/index.html
-          grep -c "localhost:8099" app/index.html
+          sed -i "s#https://raw.githubusercontent.com/alseyin98/quran-app-download/live/#http://localhost:8099/#" tools/build-android.mjs
+          grep -c "localhost:8099" app/index.html tools/build-android.mjs
           V() { sed -i -E "s/(الإصدار التجريبي للتطبيق )[0-9.]+[0-9]/\1$1/" app/index.html; node tools/build-android.mjs; }
           export TEST_BUILD=1; mkdir updates
           V 9.0.1; cp -r live updates/good
@@ -39,11 +41,11 @@ jobs:
         with: { api-level: "${{ matrix.api }}", arch: x86_64, target: google_apis, profile: pixel_6, disk-size: 6000M, script: node tests/android.mjs }
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: "shots-${{ matrix.api }}", path: shots }
+        with: { name: "shots-${{ matrix.edition }}-${{ matrix.api }}", path: shots }
       # results on a branch too, so they can be read without the Actions pages
       - if: always()
         run: |
-          mkdir -p shots && cd shots && date > run.txt && git init -q -b android-test-results-${{ matrix.api }} && git add . && git -c user.name=test -c user.email=test@example.com commit -qm results
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" android-test-results-${{ matrix.api }}
+          mkdir -p shots && cd shots && date > run.txt && git init -q -b android-test-results-${{ matrix.edition == 'share' && 'share-' || '' }}${{ matrix.api }} && git add . && git -c user.name=test -c user.email=test@example.com commit -qm results
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" android-test-results-${{ matrix.edition == 'share' && 'share-' || '' }}${{ matrix.api }}
     permissions:
       contents: write

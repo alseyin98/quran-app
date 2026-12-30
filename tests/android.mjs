@@ -1,13 +1,13 @@
 // Runs on the emulator in .github/workflows/test-android.yml: updates inside the app, then a new APK over the old one.
 import { execSync } from 'node:child_process'; import fs from 'node:fs'; import http from 'node:http';
-const ID = 'com.ali.quran', sh = c => execSync(c, { encoding: 'utf8', maxBuffer: 1e8, timeout: 180000 }).trim(), wait = ms => new Promise(r => setTimeout(r, ms));
+const share = process.env.EDITION === 'share', ID = share ? 'com.ali.quran.share' : 'com.ali.quran', sh = c => execSync(c, { encoding: 'utf8', maxBuffer: 1e8, timeout: 180000 }).trim(), wait = ms => new Promise(r => setTimeout(r, ms));
 fs.mkdirSync('shots', { recursive: true }); const lines = [];
 const log = m => { console.log(m); lines.push(m); };
 let offer = 'good';
 http.createServer((q, r) => {
   const h = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
   if (q.method === 'OPTIONS') { r.writeHead(204, h); return r.end(); }
-  if (q.headers.authorization !== 'Bearer github_pat_test') { r.writeHead(401, h); return r.end('{}'); }
+  if (!share && q.headers.authorization !== 'Bearer github_pat_test') { r.writeHead(401, h); return r.end('{}'); }
   r.writeHead(200, h); r.end(fs.readFileSync(`updates/${offer}/${q.url.includes('latest.json') ? 'latest.json' : 'app.html'}`));
 }).listen(8099);
 // a fresh emulator updates Google services, which takes open apps down with them: only that cause is forgiven
@@ -31,7 +31,7 @@ async function ev(x) {
   } finally { ws.close(); }
 }
 async function until(x, want, s = 60) { let v; for (let i = 0; i < s; i++) { try { v = await ev(x); if (v === want) return; } catch (e) { v = e.message; } await wait(1000); } throw Error(`waited for ${x} = ${want}, got ${v}`); }
-const shot = n => execSync(`adb exec-out screencap -p > shots/${n}.png`), stop = () => sh(`sleep 8; adb shell am force-stop ${ID}`) /* the browser part saves to disk a few seconds late */, start = () => sh(`adb shell am start -n ${ID}/.MainActivity`);
+const shot = n => execSync(`adb exec-out screencap -p > shots/${n}.png`), stop = () => sh(`sleep 8; adb shell am force-stop ${ID}`) /* the browser part saves to disk a few seconds late */, start = () => sh(`adb shell am start -n ${ID}/com.ali.quran.MainActivity`);
 const click = i => ev(`document.getElementById('${i}').click();1`), READY = "!!window.AppShell&&!!document.getElementById('wait')?.hidden&&document.querySelectorAll('#book .l').length>5";
 // the screen's left edge, inside the phone's top and bottom bars, has the page colour
 function bars(what, want) {
@@ -44,9 +44,11 @@ try {
   sh('adb shell settings put global hide_error_dialogs 1'); sh('adb reverse tcp:8099 tcp:8099'); sh('adb install -r old.apk'); await wait(60000); start();
   await until(READY, true, 120); await until(V, '9.0.0'); await wait(2000); shot('1-start'); log('PASS starts, browser ' + (await ev('navigator.userAgent')).match(/Chrome.(\d+)/)[1]);
   await ev("{const m=JSON.parse(localStorage.mushaf||'{}');m.p9={v:1,at:1};localStorage.mushaf=JSON.stringify(m)};1");
-  await click('b-set'); await until("document.getElementById('u-key').hidden", false); await wait(700); shot('2-settings');
+  await click('b-set'); await until("document.getElementById('u-key').hidden", share); await wait(700); shot('2-settings');
+  await click('b-about'); await wait(700); shot('2b-about'); sh('adb shell input keyevent 4'); await until("document.querySelectorAll('dialog[open]').length", 1); log('PASS about page opens, back closes it');
+  if (share && !await ev("document.getElementById('s-font').parentElement.hidden&&!document.getElementById('ab-qcf')&&fetch('data/qcf4.json').then(r=>!r.ok,()=>true)")) throw Error('the printed font is in the shared copy');
   sh('adb shell input keyevent 4'); await until("document.querySelectorAll('dialog[open]').length", 0); log('PASS the back button closes a panel');
-  await ev("document.getElementById('u-tok').value='github_pat_test';document.getElementById('u-save').click();1");
+  if (!share) await ev("document.getElementById('u-tok').value='github_pat_test';document.getElementById('u-save').click();1");
   await until("document.getElementById('u-msg').textContent.includes('9.0.1')", true); stop(); start(); await until(READY, true); await until(BAR, false); await wait(500); shot('3-notice'); log('PASS new version offered');
   await click('u-now'); await until(V, '9.0.1'); await until(READY, true); await until(MARK, 1); log('PASS updated inside the app, bookmark kept');
   stop(); start(); await until(READY, true); await until(V, '9.0.1'); shot('4-updated'); log('PASS stays after a restart');
@@ -57,7 +59,7 @@ try {
   offer = 'good'; stop(); start(); await until(BAR, false); await click('u-now'); await until(V, '9.0.1'); await until(READY, true);
   stop(); sh('adb install -r new.apk'); start(); await until(READY, true, 120); await until(V, '9.1.0'); await until(MARK, 1); await wait(1500); shot('5-new-apk'); log('PASS a new APK installs over the old one, bookmark kept');
   await click('b-set'); await wait(700); shot('6-settings'); sh('adb shell input keyevent 4');
-  await ev("document.querySelector('#s-font [data-v=qcf]').click();document.querySelector('#s-paper [data-v=night]').click();1"); await wait(4000); shot('7-printed-night');
+  await ev(`document.querySelector('#s-font [data-v=${share ? 'hafs' : 'qcf'}]').click();document.querySelector('#s-paper [data-v=night]').click();1`); await wait(4000); shot('7-printed-night');
   bars('night colour, light phone', '13181b');
   await ev("document.querySelector('#s-paper [data-v=sepia]').click();1"); await wait(2000); shot('8-sepia'); bars('sepia colour', 'f9f0df');
   sh('adb shell cmd uimode night yes'); await wait(4000); bars('sepia colour, dark phone', 'f9f0df');
