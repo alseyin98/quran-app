@@ -35,7 +35,8 @@ const shot = n => execSync(`adb exec-out screencap -p > shots/${n}.png`), stop =
 const click = i => ev(`document.getElementById('${i}').click();1`), READY = "!!window.AppShell&&!!document.getElementById('wait')?.hidden&&document.querySelectorAll('#book .l').length>5";
 // the screen's left edge, inside the phone's top and bottom bars, has the page colour
 function bars(what, want) {
-  const b = execSync('adb exec-out screencap', { maxBuffer: 1e8 }), w = b.readUInt32LE(0), h = b.readUInt32LE(4), o = b.length - w * h * 4;
+  let b; for (let i = 0; i < 5; i++) { b = execSync('adb exec-out screencap', { maxBuffer: 1e8 }); if (b.length > 1e6) break; execSync('sleep 3'); } // now and then the emulator returns an empty picture
+  const w = b.readUInt32LE(0), h = b.readUInt32LE(4), o = b.length - w * h * 4;
   const got = [8, h - 8].map(y => b.subarray(o + (y * w + 4) * 4).subarray(0, 3).toString('hex'));
   if (got.some(c => c !== want)) throw Error(`${what}: bars ${got}, page ${want}`); log(`PASS bars match the page: ${what}`);
 }

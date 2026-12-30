@@ -56,7 +56,7 @@ Tests do not see everything: also look at screenshots of the pages you changed, 
 Ali (2026-12-30) wants a link he can send to other people. They get a separate edition, `EDITION=share` in `tools/build-android.mjs`:
 - **Without the printed-mushaf font** (QCF V4: all rights reserved, naming the owner is not a permission). The Hafs font may be copied and distributed free of cost, not sold or modified: its licence is inside the font file
 - Its own app id `com.ali.quran.share`, same signing key; updates need no code. APK and `live` branch are in the **public** repository `quran-app-download`, which never gets the source, `qcf4` or any secret
-- Push to the branch `share-build` builds it (artifact `share`). Releasing it in the public repository (release `vX.Y.Z` with `quran-app.apk`, then branch `live`) is a separate step, only when Ali says so
+- Push to the branch `share-build` builds it (result on the branch `share-out`). Releasing it in the public repository (release `vX.Y.Z` with `quran-app.apk`, then branch `live`) is a separate step, only when Ali says so
 - Link for people: https://github.com/alseyin98/quran-app-download/releases/latest/download/quran-app.apk
 - The "حول التطبيق" page names the sources and rights. Keep it right when a font or source changes
 
