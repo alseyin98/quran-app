@@ -1,0 +1,18 @@
+PASS starts, browser 113
+PASS about page opens, back closes it
+PASS the back button closes a panel
+PASS new version offered
+PASS updated inside the app, bookmark kept
+PASS stays after a restart
+NOTE Google services restarted and closed the app, opening it again
+PASS works offline
+PASS an update that does not start is dropped
+PASS a new APK installs over the old one, bookmark kept
+PASS bars match the page: night colour, light phone
+PASS bars match the page: sepia colour
+PASS bars match the page: sepia colour, dark phone
+PASS bars match the page: white, dark phone
+PASS bars match the page: automatic, dark phone
+PASS bars match the page: automatic, light phone
+PASS bars match the page: night colour, phone turned
+ALL PASSED
