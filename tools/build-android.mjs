@@ -1,8 +1,6 @@
 // Makes the web part of the Android app from app/, without changing app/ itself.
 // www/  -> goes inside the APK: shell, app code in one file, Quran data and fonts
 // live/ -> what an installed app downloads as an update: app code only, no Quran text or fonts
-// EDITION=share: the copy Ali gives to other people. No printed-mushaf font (all rights reserved), and updates
-// from the public repository quran-app-download, without a code
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 const read = f => fs.readFileSync(f, 'utf8');
@@ -18,17 +16,8 @@ html = swap(html, '<link rel="stylesheet" href="https://fonts.googleapis.com/css
 html = swap(html, 'content="width=device-width,initial-scale=1"', 'content="width=device-width,initial-scale=1,viewport-fit=cover"');
 html = swap(html, '<script src="search.js"></script>', '<script>' + read('app/search.js') + '</script>');
 
-const share = process.env.EDITION === 'share';
-if (share) {
-  const cut = re => { const m = html.match(re) || []; if (m.length !== 1) throw Error('expected exactly once: ' + re); html = html.replace(re, ''); };
-  html = swap(html, "SHARE=''", "SHARE='https://raw.githubusercontent.com/alseyin98/quran-app-download/live/'");
-  html = swap(html, "qcf=val('set-font','hafs')==='qcf'", 'qcf=false');
-  html = swap(html, '<div class="set"><b>خط صفحات المصحف</b>', '<div class="set" hidden><b>خط صفحات المصحف</b>');
-  cut(/<div class="set" id="ab-qcf">.*<\/div>\n/g);
-}
-
 for (const d of ['www', 'live']) { fs.rmSync(d, { recursive: true, force: true }); fs.mkdirSync(d); }
-fs.cpSync('app/data', 'www/data', { recursive: true, filter: f => !share || !f.includes('qcf4') });
+fs.cpSync('app/data', 'www/data', { recursive: true });
 fs.mkdirSync('www/fonts');
 const F = 'node_modules/@fontsource/ibm-plex-sans-arabic/';
 for (const w of [400, 600]) for (const s of ['arabic', 'latin']) { const n = `ibm-plex-sans-arabic-${s}-${w}-normal.woff2`; fs.copyFileSync(F + 'files/' + n, 'www/fonts/' + n); }

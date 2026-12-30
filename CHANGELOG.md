@@ -1,7 +1,10 @@
 # Changelog
 
+## 0.6.1 (2026-12-30)
+- Updates inside the app without a code. Rights of the printed-mushaf font named in full
+
 ## 0.6.0 (2026-12-30)
-- About page: sources and rights of the text and fonts. A copy for sharing, without the printed-mushaf font
+- About page: sources and rights of the text and fonts
 
 ## 0.5.3 (2026-12-30)
 - Android: new icon, a closed mushaf with a star

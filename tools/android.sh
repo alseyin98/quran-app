@@ -6,9 +6,6 @@ NAME=$1 CODE=$2 KEY=$(realpath "$3") OUT=$4
 rm -rf android; npx cap add android
 cp -r native/res/. android/app/src/main/res/
 cp -r native/java/. android/app/src/main/java/
-if [ "${EDITION:-}" = share ]; then # its own app id, so it can sit beside Ali's own app
-  sed -i 's/applicationId "com.ali.quran"/applicationId "com.ali.quran.share"/' android/app/build.gradle; grep -q 'com.ali.quran.share' android/app/build.gradle
-fi
 sed -i "s/versionCode 1$/versionCode $CODE/; s/versionName \"1.0\"/versionName \"$NAME\"/" android/app/build.gradle
 grep -q "versionCode $CODE$" android/app/build.gradle && grep -q "versionName \"$NAME\"" android/app/build.gradle
 if [ -n "${TEST_BUILD:-}" ]; then # the test reads its updates from a local http server and looks inside the page

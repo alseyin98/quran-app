@@ -1,7 +1,7 @@
 {
   "name": "quran-app",
   "version": "0.0.0",
-  "minNative": "0.6.0",
+  "minNative": "0.6.1",
   "private": true,
   "description": "Quran reader, packaged for Android with Capacitor. The version is in app/index.html (tools/bump.py)",
   "dependencies": {
