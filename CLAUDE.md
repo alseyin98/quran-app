@@ -14,7 +14,7 @@ Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.6.2**. R
 - `app/data/pages.json`: 604 pages; each page is a list of lines `[kind, text]`, kind `s` = surah title, `b` = basmala, `t` = text
 - `app/data/kfgqpc-hafs-v30.ttf`: "خط حفص", the default font. Use the text only with this font
 - `app/data/qcf4.json` + `app/data/qcf4/01–47.woff2`: "المصحف المطبوع" (QCF V4, Madinah mushaf 1441 AH), optional font for mushaf pages. One code = one drawn word. Copy, search and labels always use the official text
-- `source/hafs-3.0.zip`: the official file. `tests/`: see below
+- `source/hafs-3.0.zip`: the official file. `tests/`: see below. `docs/`: icon and screenshots for `README.md`, which visitors read first
 - `tools/build-android.mjs`: makes `www/` (goes into the APK) and `live/` (the update) from `app/`, without changing it. `native/res/`: the icon (chosen by Ali 2026-12-30: closed mushaf with a star, colours of his app Ali'm; drawing in `native/icon.svg`). `native/java/`: the only Android code of our own, `BarColor` (colour of the phone's top and bottom bars)
 
 ## Run
@@ -48,7 +48,7 @@ Tests do not see everything: also look at screenshots of the pages you changed, 
 - `tools/shell.html` is the first page in the APK. It opens the APK's own code (`app.html`) or a newer one saved by an update, and goes back to its own if an update fails to start twice. Updates carry code only: Quran text and fonts always come from inside the APK
 - `minNative` in `package.json`: the oldest APK that can take an update inside the app. Raise it to the new version when anything outside `app/index.html` and `app/search.js` changes (plugins, shell, icon, `capacitor.config.json`, data); the app then sends Ali to the new APK
 - Fixed download link, always the newest APK: https://github.com/alseyin98/quran-app/releases/latest/download/quran-app.apk (works for everyone once the repository is public). Keep `quran-app.apk` attached to every release
-- Signing key: repository secret `SIGNING_KEYSTORE`, Ali keeps a copy. Never commit it, never replace it: another key means uninstalling the app
+- Signing key: repository secret `SIGNING_KEYSTORE`. Never commit it, never replace it: another key means uninstalling the app
 - Updates inside the app need no code since 0.6.1: they are read from the public branch `live`. Older versions ask for a read-only GitHub code
 - App id `com.ali.quran`: never change it. Test on an emulator: push to the branch `android-test`, results land on `android-test-results-34` and `-36`
 
@@ -65,4 +65,4 @@ The version Ali uses is a private Claude artifact: https://claude.ai/artifact/Vv
 - Ali wants the text to look like the King Fahd Complex mushaf used in the Haram in Makkah (font and layout only, no decorated frame)
 - Before 1.0.0 (suggested to Ali): the Android app proven on his phone, the Haram mushaf look, a week of use without errors. The basmala streaks are gone (Ali, 2026-12-25)
 - Not tested: Ali's phone, and sync between two devices
-- Ideas: Android app that works offline, khatma plan, recitation audio, tafsir (sources to be chosen by Ali)
+- Ideas: khatma plan, recitation audio, tafsir (sources to be chosen by Ali)
