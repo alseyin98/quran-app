@@ -1,6 +1,6 @@
 # Quran App (مصحف المدينة)
 
-Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.5.2**. Reply to Ali in the language he writes in (mostly Arabic). The app's interface is in Arabic, right to left.
+Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.5.3**. Reply to Ali in the language he writes in (mostly Arabic). The app's interface is in Arabic, right to left.
 
 ## Rules that never bend
 1. **The Quran text is sacred. Never type, edit, "fix", normalise or regenerate it.** It comes only from `source/hafs-3.0.zip` (King Fahd Complex, KFGQPC Hafs v3.0, sent by Ali), through `app/data/pages.json`. No other site, package or AI output may supply Quran text.
@@ -15,7 +15,7 @@ Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.5.2**. R
 - `app/data/kfgqpc-hafs-v30.ttf`: "خط حفص", the default font. Use the text only with this font
 - `app/data/qcf4.json` + `app/data/qcf4/01–47.woff2`: "المصحف المطبوع" (QCF V4, Madinah mushaf 1441 AH), optional font for mushaf pages. One code = one drawn word. Copy, search and labels always use the official text
 - `source/hafs-3.0.zip`: the official file. `tests/`: see below
-- `tools/build-android.mjs`: makes `www/` (goes into the APK) and `live/` (the update) from `app/`, without changing it. `native/res/`: the icon. `native/java/`: the only Android code of our own, `BarColor` (colour of the phone's top and bottom bars)
+- `tools/build-android.mjs`: makes `www/` (goes into the APK) and `live/` (the update) from `app/`, without changing it. `native/res/`: the icon (chosen by Ali 2026-12-30: closed mushaf with a star, colours of his app Ali'm; drawing in `native/icon.svg`). `native/java/`: the only Android code of our own, `BarColor` (colour of the phone's top and bottom bars)
 
 ## Run
 `python -m http.server 8000 --directory app` then open http://localhost:8000 (`python3` on Mac/Linux). Opening `index.html` directly does not work, because the page loads its data files.
@@ -44,6 +44,7 @@ Tests do not see everything: also look at screenshots of the pages you changed, 
 - Ali wants updates to happen inside the app, and a new APK to install over the old one. Every push to `main` builds a signed APK (a release `vX.Y.Z`) and puts the app's code on the branch `live`, which installed apps read
 - `tools/shell.html` is the first page in the APK. It opens the APK's own code (`app.html`) or a newer one saved by an update, and goes back to its own if an update fails to start twice. Updates carry code only: Quran text and fonts always come from inside the APK
 - `minNative` in `package.json`: the oldest APK that can take an update inside the app. Raise it to the new version when anything outside `app/index.html` and `app/search.js` changes (plugins, shell, icon, `capacitor.config.json`, data); the app then sends Ali to the new APK
+- Fixed download link, always the newest APK: https://github.com/alseyin98/quran-app/releases/latest/download/quran-app.apk (only when signed in to GitHub as Ali, the repository is private). Keep `quran-app.apk` attached to every release
 - Signing key: repository secret `SIGNING_KEYSTORE`, Ali keeps a copy. Never commit it, never replace it: another key means uninstalling the app
 - The repository is private, so the app needs Ali's read-only GitHub code (fine-grained token, Contents: read, this repository only), pasted once in the app's settings. Never put it in the repository
 - App id `com.ali.quran`: never change it. Test on an emulator: push to the branch `android-test`, results land on `android-test-results-34` and `-36`

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.3 (2026-12-30)
+- Android: new icon, a closed mushaf with a star
+
 ## 0.5.2 (2026-12-25)
 - Android: the strips at the top and bottom of the screen take the page colour chosen in the app
 
