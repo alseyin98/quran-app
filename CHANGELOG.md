@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.2 (2026-12-30)
+- About page: shorter wording
+
 ## 0.6.1 (2026-12-30)
 - Updates inside the app without a code. Rights of the printed-mushaf font named in full
 
