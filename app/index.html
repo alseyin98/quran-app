@@ -102,7 +102,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .end{display:flex;gap:10px;padding-top:24px}
 .btn{flex:1;border-radius:99px;background:var(--panel);padding:0 16px}
 .btn.main{background:var(--acc);color:var(--on);font-weight:600}
-#ends{flex:none;width:calc(100% - 20px);max-width:640px;margin:0 auto;padding:8px 0 28px}#book.h+#ends{padding:8px 0}
+#ends{flex:none;width:calc(100% - 20px);max-width:640px;margin:0 auto;padding:8px 0 28px}
 </style>
 <main id="verses" tabindex="0" aria-label="آيات السورة" hidden></main>
 <div id="wait" role="status"><b>مصحف المدينة</b><span id="msg">جارٍ تحميل المصحف…</span><progress id="load" max="100" value="0"></progress></div>
@@ -167,7 +167,7 @@ body{padding:var(--st) env(safe-area-inset-right,0px) var(--sb) env(safe-area-in
 <div class="set"><b>لون الصفحة</b><div class="seg" id="s-paper"><button data-v="auto">تلقائي</button><button data-v="day">أبيض</button><button data-v="sepia">ورقي</button><button data-v="night">ليلي</button></div></div>
 <div class="set"><b>خط صفحات المصحف</b><div class="seg" id="s-font"><button data-v="hafs">خط حفص</button><button data-v="qcf">المصحف المطبوع</button></div><p class="note" id="n-font"></p></div>
 <div class="set"><b>نطاق صفحات المصحف</b><div class="seg" id="s-mode"><button data-v="all">كامل</button><button data-v="s">سورة</button><button data-v="j">جزء</button><button data-v="p">صفحة</button></div><p class="note">الاختيار من قائمة التنقل يغيّر النطاق تلقائيًا. «كامل» يتابع إلى السورة التالية دون توقف.</p></div>
-<div class="set"><b>حركة صفحات المصحف</b><div class="seg" id="s-move"><button data-v="scroll">تمرير لأسفل</button><button data-v="flip">تقليب جانبي</button></div></div>
+<div class="set"><b>حركة صفحات المصحف</b><div class="seg" id="s-move"><button data-v="scroll">تمرير لأسفل</button><button data-v="flip">تقليب جانبي</button></div><p class="note">التقليب الجانبي للمصحف الكامل. السورة والجزء والصفحة تُقرأ دائمًا بالتمرير لأسفل.</p></div>
 <div class="set"><b>الشريط العلوي أثناء القراءة</b><div class="seg" id="s-hide"><button data-v="1">يختفي</button><button data-v="0">ثابت</button></div><p class="note">يختفي عند النزول، ويعود عند التمرير للأعلى قليلًا. في التقليب الجانبي يبقى ثابتًا.</p></div>
 <div class="set"><b>إبقاء الشاشة مضاءة</b><div class="seg" id="s-wake"><button data-v="1">نعم</button><button data-v="0">لا</button></div><p class="note">تنام الشاشة كالمعتاد بعد ١٠ دقائق دون لمس.</p></div>
 <div class="set"><label for="fs"><b>حجم الخط في عرض «آية آية»</b></label><p id="prev"></p><input id="fs" type="range" min="22" max="48" step="2"></div>
@@ -176,7 +176,7 @@ body{padding:var(--st) env(safe-area-inset-right,0px) var(--sb) env(safe-area-in
 <button class="btn" id="u-back" hidden></button></div>
 <button class="btn" id="b-about" style="flex:none">حول التطبيق والحقوق</button></div></dialog>
 <dialog id="d-about" class="side" aria-labelledby="h6"><div class="in" style="gap:20px;overflow-y:auto"><header><h2 id="h6">حول التطبيق</h2><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
-<div class="set"><p class="note">تطبيق غير ربحي لقراءة القرآن الكريم، مستقل وغير تابع لمجمع الملك فهد لطباعة المصحف الشريف.</p><p class="note">الإصدار التجريبي للتطبيق 0.8.0.</p></div>
+<div class="set"><p class="note">تطبيق غير ربحي لقراءة القرآن الكريم، مستقل وغير تابع لمجمع الملك فهد لطباعة المصحف الشريف.</p><p class="note">الإصدار التجريبي للتطبيق 0.8.1.</p></div>
 <div class="set"><b>نص القرآن الكريم</b><p class="note">برواية حفص، من الملف الرسمي «خط حفص، الإصدار 3.0» الصادر عن مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة، دون أي تعديل. الصفحات والأسطر كما في الملف نفسه.</p></div>
 <div class="set"><b>خط حفص</b><p class="note">حقوق الخط محفوظة لمجمع الملك فهد لطباعة المصحف الشريف © 2010. تسمح رخصته باستعماله ونسخه وتوزيعه مجانًا، ولا تسمح ببيعه ولا تعديله.</p></div>
 <div class="set" id="ab-qcf"><b>خط المصحف المطبوع</b><p class="note">خطوط صفحات مصحف المدينة ١٤٤١هـ (QCF V4). جميع حقوقها محفوظة لمجمع الملك فهد لطباعة المصحف الشريف، بخط الخطاط عثمان طه. جهّز ملفات الخط <bdi>Ahmad ElGharib</bdi>، من حزمة <bdi>quran-qcf4</bdi>.</p></div>
@@ -204,7 +204,7 @@ function put(k,v,wait=0){store[k]={v,at:Date.now()};keep();if(remote&&!k.startsW
 const push=k=>remote.doc(k).set(store[k]).catch(()=>{$('sync').textContent='تعذّرت المزامنة الآن. علاماتك محفوظة على هذا الجهاز.'});
 
 let P=[],A=[],S=[],PA=[],W=new Map,at=0,idx=0,sel=-1,moved=false;
-let view=val('set-view','page')==='page'?'page':'verse',flip=val('set-move','scroll')==='flip',qcf=val('set-font','hafs')==='qcf',fs=val('set-fs',30),shown=0;
+let view=val('set-view','page')==='page'?'page':'verse',side=val('set-move','scroll')==='flip',flip=side&&val('set-scope','all')==='all',qcf=val('set-font','hafs')==='qcf',fs=val('set-fs',30),shown=0;
 const cls=(c,i)=>c+(i===sel?' on':'')+(val('a'+i,0)?' mk':'');
 const ctx=document.createElement('canvas').getContext('2d');
 const width=t=>{if(!W.has(t))W.set(t,ctx.measureText(t).width/100);return W.get(t)};
@@ -264,7 +264,8 @@ function glyphLine(l,p,li,t,w){
 let g={},tops=[],barH=0,drawn=new Set,quiet=-1;
 // what the pages show: the whole mushaf, or only the surah, juz or page that holds the current ayah.
 // p0/l0 to p1/l1 = first and last line, a to b = first and last ayah, k = its number
-let mode=val('set-scope','all'),sc={};const ends=el('div','end');ends.id='ends';
+// A surah, juz or page is always read by scrolling down, as on quran.com; sideways flip is for the whole mushaf
+let mode=val('set-scope','all'),sc={};const setMode=m=>{mode=m;put('set-scope',m);flip=side&&m==='all'};const ends=el('div','end');ends.id='ends';
 function scope(){
   const c=A[at],end=P[603].length-1;
   if(mode==='p')return{k:c.p+1,max:604,p0:c.p,l0:0,p1:c.p,l1:P[c.p].length-1,a:PA[c.p],b:c.p<603?PA[c.p+1]-1:6235};
@@ -286,7 +287,7 @@ function setEnds(){
   const s=mode==='s',t=n=>s?name(n):(mode==='j'?'الجزء ':'صفحة ')+ar(n),r=[];
   if(sc.k>1){const b=el('button','btn',(s?'السابقة: ':'السابق: ')+t(sc.k-1));b.onclick=()=>step(-1);r.push(b)}
   if(sc.k<sc.max){const b=el('button','btn main',(s?'التالية: ':'التالي: ')+t(sc.k+1));b.onclick=()=>step(1);r.push(b)}
-  ends.replaceChildren(...r);if(flip)book.after(ends);else book.append(ends);
+  ends.replaceChildren(...r);book.append(ends);
 }
 function measure(){
   const cw=flip?book.children[sc.p0].getBoundingClientRect().width:book.clientWidth,ch=book.clientHeight,w=Math.min(cw-20,640);
@@ -407,7 +408,7 @@ function render(title){
 function go(i,title=false,hit=false,m=mode,home=false){
   $('back').hidden=true;if(home)jumped=0;
   if(!home&&Math.abs(A[i].p-A[at].p)>2){if(Date.now()-jumped>15e3||!jumped){put('pos',A[at].p);put('apos',at);was=mode}jumped=Date.now();const o=saved();if(o&&Math.abs(A[o].p-A[i].p)>2)offer(o)}
-  if(m!==mode){mode=m;put('set-scope',m)}
+  if(m!==mode)setMode(m)
   document.querySelectorAll('dialog[open]').forEach(d=>d.close());
   sel=hit?i:-1;at=i;moved=true;render(title);here(i);
 }
@@ -579,13 +580,13 @@ function settings(){
   const p=val('set-paper','auto');if(p==='auto')delete root.dataset.paper;else root.dataset.paper=p;
   bars();
   const on=(id,v)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v)};
-  on('s-paper',p);on('s-font',qcf?'qcf':'hafs');$('n-font').textContent=qcf?'كلمات مرسومة كما في المصحف المطبوع. تُحمَّل خطوطها عند الحاجة، وتبقى الأسطر والصفحات كما هي.':'خط حفص الرقمي من مجمع الملك فهد، الإصدار 3.0: حروف واضحة ومسافات أوسع بين الكلمات.';on('s-move',flip?'flip':'scroll');on('s-mode',mode);on('s-hide',String(val('set-hide',1)));on('s-wake',String(val('set-wake',1)));on('view',view);$('fs').value=fs;
+  on('s-paper',p);on('s-font',qcf?'qcf':'hafs');$('n-font').textContent=qcf?'كلمات مرسومة كما في المصحف المطبوع. تُحمَّل خطوطها عند الحاجة، وتبقى الأسطر والصفحات كما هي.':'خط حفص الرقمي من مجمع الملك فهد، الإصدار 3.0: حروف واضحة ومسافات أوسع بين الكلمات.';on('s-move',side?'flip':'scroll');on('s-mode',mode);on('s-hide',String(val('set-hide',1)));on('s-wake',String(val('set-wake',1)));on('view',view);$('fs').value=fs;
   if(S.length){$('prev').textContent=S[1].b;$('prev').style.fontSize=fs+'px'}
 }
 $('s-paper').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-paper',v);settings()}};
 $('s-font').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-font',v);qcf=v==='qcf';settings();if(view==='page')render(A[at]?.n===1&&sel<0)}};
-$('s-mode').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-scope',v);mode=v;settings();if(view==='page')render(A[at]?.n===1&&sel<0)}};
-$('s-move').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-move',v);flip=v==='flip';settings();if(view==='page')render(A[at]?.n===1&&sel<0)}};
+$('s-mode').onclick=e=>{const v=e.target.dataset.v;if(v){setMode(v);settings();if(view==='page')render(A[at]?.n===1&&sel<0)}};
+$('s-move').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-move',v);side=v==='flip';setMode(side?'all':mode);settings();if(view==='page')render(A[at]?.n===1&&sel<0)}};
 $('s-hide').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-hide',+v);settings();if(A.length)render(A[at].n===1&&sel<0)}};
 $('s-wake').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-wake',+v);settings();+v?awake():dim()}};
 $('fs').oninput=e=>{fs=+e.target.value;put('set-fs',fs);settings();if(view==='verse')render()};

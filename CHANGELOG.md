@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.1 (2026-12-31)
+- A surah, juz or page is always read by scrolling down and the scrolling ends with it, as on quran.com; sideways flip is for the whole mushaf
+
 ## 0.8.0 (2026-12-31)
 - Range of the mushaf pages: whole, surah, juz or page, with buttons to the one before and after (made by Ali inside the web page, joined with 0.7.0)
 

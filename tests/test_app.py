@@ -99,6 +99,13 @@ with sync_playwright() as p:
     g.locator("#ends button").first.click(); g.wait_for_timeout(300); check("the button leads to the surah before", "١١٣" in g.inner_text("#t-sura"), g.inner_text("#t-sura"))
     page(g, 50, False); one = text(g); check("a chosen page shows that page only", one == "".join(nz(l[1]) for l in PAGES[49] if l[0] == "t"))
     setting(g, "s-mode", "all"); check("whole mushaf again", g.evaluate("[...document.querySelectorAll('#book .leaf')].every(e=>!e.hidden)&&!document.getElementById('ends')"))
+    setting(g, "s-move", "flip"); bar(g); g.click("#b-nav"); g.click("#tabs [data-t=j]"); g.fill("#f1", "12"); g.press("#f1", "Enter"); g.wait_for_timeout(400)
+    down = lambda: g.evaluate("!document.getElementById('book').classList.contains('h')")
+    check("a juz scrolls down even with sideways flip chosen", down() and "٢٢٢" in g.inner_text("#t-page"), g.inner_text("#t-page"))
+    g.evaluate("{const b=document.getElementById('book');b.scrollTop=b.scrollHeight}"); g.wait_for_timeout(500)
+    check("the scrolling ends with the juz, then the buttons", g.locator("#ends button").all_inner_texts() == ["السابق: الجزء ١١", "التالي: الجزء ١٣"], g.locator("#ends button").all_inner_texts())
+    last = g.evaluate("[...document.querySelectorAll('#book .leaf')].filter(e=>!e.hidden).length"); check("and holds the pages of that juz only", 19 <= last <= 22, last)
+    setting(g, "s-mode", "all"); check("the whole mushaf flips sideways again", not down()); setting(g, "s-move", "scroll")
     check("no script errors with ranges", not g.errs, g.errs)
 
     # the bar, the khatma and the way back
