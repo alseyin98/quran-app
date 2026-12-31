@@ -7,7 +7,7 @@ const read = f => fs.readFileSync(f, 'utf8');
 const swap = (t, a, b) => { if (t.split(a).length !== 2) throw Error('expected exactly once: ' + a); return t.replace(a, () => b); };
 
 let html = read('app/index.html');
-const version = /الإصدار التجريبي للتطبيق (\d+\.\d+\.\d+)/.exec(html)[1];
+const version = /id="ver">الإصدار (\d+\.\d+\.\d+)/.exec(html)[1];
 const min = JSON.parse(read('package.json')).minNative;
 html = swap(html, 'content="width=device-width,initial-scale=1"', 'content="width=device-width,initial-scale=1,viewport-fit=cover"');
 html = swap(html, '<script src="search.js"></script>', '<script>' + read('app/search.js') + '</script>');

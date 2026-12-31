@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.1 (2026-12-31)
+- The page "عن التطبيق" says who made the app, with links to GitHub, and has a privacy note. Same format as in Ali's other apps
+
 ## 0.9.0 (2026-12-31)
 - Same look and way of use as Ali's other apps: navy and gold, home screen, bottom bar (menu, home, saved) and a side menu that follows the finger
 - Settings as one page in the agreed order; both bars hide together while reading

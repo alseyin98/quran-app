@@ -1,6 +1,6 @@
 # Quran App (مصحف المدينة)
 
-Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.9.0**. Reply to Ali in the language he writes in (mostly Arabic). The app's interface is in Arabic, right to left.
+Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.9.1**. Reply to Ali in the language he writes in (mostly Arabic). The app's interface is in Arabic, right to left.
 
 ## Rules that never bend
 1. **The Quran text is sacred. Never type, edit, "fix", normalise or regenerate it.** It comes only from `source/hafs-3.0.zip` (King Fahd Complex, KFGQPC Hafs v3.0, sent by Ali), through `app/data/pages.json`. No other site, package or AI output may supply Quran text.
@@ -64,7 +64,8 @@ Tests do not see everything: also look at screenshots of the pages you changed, 
 
 ## Public repository
 Ali decided (2026-12-30) to make this repository public, with the rights named, so that he can send people one download link. The Complex's terms (https://dm.qurancomplex.gov.sa/copyright-2/) allow free use of its digital mushaf, TrueType fonts included, in websites and software; they do not speak of passing on the font files themselves. The QCF V4 files were prepared by Ahmad ElGharib (package `quran-qcf4`, whose note asks for permission to redistribute)
-- `README.md` and the page "حول التطبيق" name the sources and rights: keep both right when a font or source changes
+- The page "عن التطبيق" follows one format in all of Ali's apps (Ali, 2026-12-31): name with version and date, about, sources and rights, made by (Ali, GitHub, repository, link for remarks), privacy. Keep the privacy text true when the app stores or sends something new
+- `README.md` and that page name the sources and rights: keep both right when a font or source changes
 - Everything pushed here is public: no secrets, no private notes about Ali
 - An earlier plan, a separate copy without the printed font in a second repository, was dropped
 

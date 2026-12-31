@@ -195,6 +195,9 @@ with sync_playwright() as p:
     g2.goto(URL); g2.wait_for_selector("#wait", state="hidden"); g2.click("#h-go"); g2.wait_for_timeout(300)
     r = g2.evaluate("[document.getElementById('bar').getBoundingClientRect().bottom,document.querySelector('#book .l').getBoundingClientRect().top,document.getElementById('bb').getBoundingClientRect().top]")
     check("with a notch: the page starts below the bar, the bottom bar has its room", r[0] == 96 and 96 <= r[1] < 110 and 705 <= r[2] <= 710, r); g2.close()
+    links = g.evaluate("[...document.querySelectorAll('#v-about a')].map(a=>a.getAttribute('href')+' '+a.target)"); r = "https://github.com/alseyin98"
+    check("about: maker, repository and remarks, opened outside the app", links == [r + x + " _blank" for x in ("", "/quran-app", "/quran-app/issues")] and "Ali" in g.inner_text("#v-about") if g.click("#bb-menu") is None and g.click("#side [data-go=about]") is None else False, links)
+    heads = g.evaluate("[...document.querySelectorAll('#v-about .hh')].map(e=>e.textContent)"); check("about: the shared order", heads == ["نبذة", "المصادر والحقوق", "الإعداد", "الخصوصية"], heads)
     check("no script errors in the new screens", not g.errs, g.errs)
     b.close()
 print("\nALL PASSED" if not fails else f"\n{len(fails)} FAILED"); sys.exit(bool(fails))
