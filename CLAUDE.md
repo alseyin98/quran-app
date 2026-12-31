@@ -36,7 +36,7 @@ Tests do not see everything: also look at screenshots of the pages you changed, 
 - QCF codes are left-to-right characters by default. `.gl` forces right-to-left; without it the words show reversed
 - QCF's long basmala (U+F8D6) shows streaks on Ali's computer, so surahs use the short one (U+F8DD). Surahs 95 and 97 keep the Hafs font because their ba has a shadda in the official text
 - Switch the page mode before measuring page width: the vertical scrollbar takes room and the error adds up over hundreds of pages
-- Android browser part older than 140: the page does not reach behind the phone's bars, and Capacitor paints them after the phone's theme, not the app's. `bars()` in `index.html` sends the colours of the app's bars, or the page colour while they are hidden, to `BarColor`
+- Android browser part older than 140: the page does not reach behind the phone's bars, and Capacitor paints them after the phone's theme, not the app's. `bars()` in `index.html` sends the colours of the app's bars, or the page colour while they are hidden, to `BarColor`. Never set the window's background from a plugin: Android then drops the padding that keeps the page clear of the clock
 - Each mushaf line must stay one line; it is fitted by scaling and word gaps
 
 ## Behaviour Ali chose

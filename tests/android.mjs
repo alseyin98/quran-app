@@ -49,12 +49,18 @@ function bars(what, top, bottom = top) {
   const got = [8, h - 8].map(y => b.subarray(o + (y * w + 4) * 4).subarray(0, 3).toString('hex'));
   if (got[0] !== top || got[1] !== bottom) throw Error(`${what}: bars ${got}, wanted ${top},${bottom}`); log(`PASS the phone's bars: ${what}`);
 }
+// the page may not lie under the phone's clock: either it starts below it, or it keeps room for it itself
+async function room(what) {
+  const [h, st] = JSON.parse(await ev("JSON.stringify([innerHeight*devicePixelRatio,document.querySelector('#v-home .hd,#bar').offsetHeight||document.getElementById('bar').offsetHeight])"));
+  const full = Math.max(.../(\d+)x(\d+)/.exec(sh('adb shell wm size')).slice(1).map(Number));
+  if (h > full - 60 && st < 70) throw Error(`${what}: the page lies under the phone's top bar (${h} of ${full}, bar ${st})`); log(`PASS the page keeps clear of the phone's clock: ${what}`);
+}
 const V = 'window.AppShell&&AppShell.v', MARK = "JSON.parse(localStorage.mushaf).p9?.v", BAR = "document.getElementById('u-bar').hidden";
 try {
   sh('adb shell settings put global hide_error_dialogs 1'); sh('adb reverse tcp:8099 tcp:8099'); sh('adb install -r old.apk'); await wait(60000); start();
-  await until(READY, true, 120); await until(V, '9.0.0'); await wait(2000); shot('1-start'); log('PASS starts, browser ' + (await ev('navigator.userAgent')).match(/Chrome.(\d+)/)[1]);
+  await until(READY, true, 120); await until(V, '9.0.0'); await wait(2000); shot('1-start'); await room('first start'); log('PASS starts, browser ' + (await ev('navigator.userAgent')).match(/Chrome.(\d+)/)[1]);
   await ev("{const m=JSON.parse(localStorage.mushaf||'{}');m.p9={v:1,at:1};localStorage.mushaf=JSON.stringify(m);setTimeout(()=>location.reload(),100)};1"); await wait(3000); await until(READY, true); await until(MARK, 1);
-  await go('set'); await wait(1500); shot('2-settings');
+  await go('set'); await wait(1500); shot('2-settings'); await room('after a reload');
   await go('about'); await wait(700); shot('2b-about'); back(); await until(seen, 'v-set'); back(); await until(seen, 'v-home'); await read(); await until(seen, ''); await click('bb-menu'); await wait(700); shot('2c-menu');
   back(); await until("document.documentElement.classList.contains('menu')", false); await until(seen, ''); back(); await until(seen, 'v-home'); log('PASS back closes the menu and screens, then goes home');
   const front = () => sh("adb shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' || true").includes(ID);
@@ -73,7 +79,7 @@ try {
   await until("document.getElementById('u-msg').textContent.includes('9.0.1')", true); await click('u-go'); await until(V, '9.0.1'); await until(READY, true); log('PASS and forward again by hand');
   stop(); sh('adb install -r new.apk'); start(); await until(READY, true, 120); await until(V, '9.1.0'); await until(MARK, 1); await wait(1500); shot('5-new-apk'); log('PASS a new APK installs over the old one, bookmark kept');
   // backup: saved and read again through the phone's own file screens
-  await go('set'); await wait(700); shot('6-settings'); await click('b-save'); await wait(4000); shot('6b-save'); await tap(/^save$/i); await until("!!JSON.parse(localStorage.mushaf)['set-bak']?.v", true, 20);
+  await go('set'); await wait(700); shot('6-settings'); await room('new APK'); await click('b-save'); await wait(4000); shot('6b-save'); await tap(/^save$/i); await until("!!JSON.parse(localStorage.mushaf)['set-bak']?.v", true, 20);
   await ev("{const m=JSON.parse(localStorage.mushaf);m.p9={v:0,at:2};localStorage.mushaf=JSON.stringify(m);setTimeout(()=>location.reload(),100)};1"); await wait(3000); await until(READY, true); await until(MARK, 0); await go('set'); await wait(500);
   await ev("document.getElementById('b-load').scrollIntoView({block:'center'});1"); await wait(500);
   const at = JSON.parse(await ev("{const r=document.getElementById('b-load').getBoundingClientRect();JSON.stringify([(r.left+r.width/2)*devicePixelRatio,(r.top+r.height/2)*devicePixelRatio,innerHeight*devicePixelRatio])}")), full = +/x(\d+)/.exec(sh('adb shell wm size'))[1];
@@ -86,12 +92,12 @@ try {
   sh('adb shell cmd uimode night yes'); await wait(4000); bars('sepia, dark phone', '1e3560', 'f9f0df');
   await ev("document.querySelector('#s-paper [data-v=day]').click();1"); await wait(2000); shot('9-white-dark-phone'); bars('white, dark phone', '1e3560', 'ffffff');
   await ev("document.querySelector('#s-paper [data-v=auto]').click();1"); await wait(2000); bars('automatic, dark phone', '1a2c4e', '1b2226');
-  sh('adb shell cmd uimode night no'); await wait(4000); bars('automatic, light phone', '1e3560', 'ffffff');
+  sh('adb shell cmd uimode night no'); await wait(4000); bars('automatic, light phone', '1e3560', 'ffffff'); await room('after the theme changed');
   await ev("document.querySelector('#s-paper [data-v=night]').click();1"); sh('adb shell settings put system accelerometer_rotation 0'); sh('adb shell settings put system user_rotation 1'); await wait(5000); shot('10-turned'); bars('night, phone turned', '1a2c4e', '1b2226');
   // the screen: on while reading; the control with the setting off shows that this phone would sleep
   sh('adb shell settings put system user_rotation 0'); sh('adb shell svc power stayon false'); sh('adb shell settings put system screen_off_timeout 15000'); await wait(3000);
   const awake = () => /mWakefulness=Awake/.test(sh('adb shell dumpsys power'));
-  await wait(2000); sh('adb shell input swipe 500 1500 500 900 300'); await wait(2500); shot('11-bar-hidden'); bars('hidden while reading: page colour', '13181b'); await wait(42000); const kept = awake();
+  await wait(2000); sh('adb shell input swipe 500 1500 500 900 300'); await wait(2500); shot('11-bar-hidden'); await room('after turning the phone back'); bars('hidden while reading: page colour', '13181b'); await wait(42000); const kept = awake();
   await click('s-wake'); sh('adb shell input swipe 500 1500 500 1300 300'); await wait(45000); const slept = !awake();
   if (slept && !kept) throw Error('the screen went off while reading'); log(slept ? 'PASS the screen stays on while reading, and sleeps with the setting off' : 'NOTE this phone never sleeps, the screen setting could not be tested');
   log('ALL PASSED');
