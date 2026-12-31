@@ -1,6 +1,6 @@
 # Quran App (مصحف المدينة)
 
-Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.7.0**. Reply to Ali in the language he writes in (mostly Arabic). The app's interface is in Arabic, right to left.
+Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.8.0**. Reply to Ali in the language he writes in (mostly Arabic). The app's interface is in Arabic, right to left.
 
 ## Rules that never bend
 1. **The Quran text is sacred. Never type, edit, "fix", normalise or regenerate it.** It comes only from `source/hafs-3.0.zip` (King Fahd Complex, KFGQPC Hafs v3.0, sent by Ali), through `app/data/pages.json`. No other site, package or AI output may supply Quran text.
@@ -42,6 +42,8 @@ Tests do not see everything: also look at screenshots of the pages you changed, 
 - One tap = light highlight, tap again removes it. Long press (or right click) = bookmark / copy
 - Navigation panel under the top bar with four tabs: surah, ayah, juz, page
 - Since 0.7.0 (asked for by Ali, from Dala'il): gold highlight, bookmarked ayahs lightly gold in both views; top bar hides while reading down (not in sideways flip); screen stays on; khatma (`k*` keys, page counts, default 30 days) opened from the middle of the top line; a jump offers the way back and a look under 15 seconds does not replace the place
+- Range of the mushaf pages (`set-scope`: all, s, j, p; Ali made it himself in the web page, 2026-12-31): choosing in the navigation panel narrows the pages to that surah, juz or page, with buttons at the end; search, bookmarks and khatma go back to the whole mushaf
+- Ali also edits the web page from inside it: always compare it with the last released file (`list_files` gives the hash) and join his changes, never overwrite them
 - Saved data: `localStorage` key `mushaf`, one entry per key as `{v, at}`. `pos` page, `apos` ayah, `p#`/`a#` bookmarks, `set-*` settings. Keep these keys, or old bookmarks are lost
 
 ## Android app and its updates

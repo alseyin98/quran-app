@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.0 (2026-12-31)
+- Range of the mushaf pages: whole, surah, juz or page, with buttons to the one before and after (made by Ali inside the web page, joined with 0.7.0)
+
 ## 0.7.0 (2026-12-31)
 - Khatma and daily wird: pages shared out over the days, done button with undo, count of finished khatmas
 - Highlight in gold; bookmarked ayahs stay lightly coloured on the page

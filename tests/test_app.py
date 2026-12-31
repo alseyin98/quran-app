@@ -41,11 +41,12 @@ with sync_playwright() as p:
         g.on("pageerror", lambda e: g.errs.append(str(e)))
         g.goto(URL); g.wait_for_selector("#wait", state="hidden"); return g
     # the top bar slides away while reading down; a reader brings it back by scrolling up a little
-    def bar(g): g.evaluate("document.documentElement.classList.remove('nobar')"); g.wait_for_timeout(300)
+    def bar(g): g.wait_for_timeout(250); g.evaluate("document.documentElement.classList.remove('nobar')"); g.wait_for_timeout(300)
     def setting(g, box, v):
         bar(g); g.click("#b-set"); g.click(f"#{box} [data-v='{v}']"); g.click("#d-set .x"); g.wait_for_timeout(300)
-    def page(g, n):
+    def page(g, n, whole=True):
         bar(g); g.click("#b-nav"); g.click("#tabs [data-t=p]"); g.fill("#f1", str(n)); g.press("#f1", "Enter"); g.wait_for_timeout(300)
+        if whole: setting(g, "s-mode", "all")  # choosing in the panel narrows the pages to what was chosen
     def ayah(g, s, n):
         bar(g); g.click("#b-nav"); g.click("#tabs [data-t=a]"); g.fill("#f1", str(s)); g.click("#l1 .it:first-child")
         g.fill("#f2", str(n)); g.press("#f2", "Enter"); g.wait_for_timeout(500)
@@ -88,6 +89,18 @@ with sync_playwright() as p:
     page(g, 2); check("a bookmarked ayah stays coloured on the page", marked())
     g.click("#b-marks"); g.click("#ml .del"); g.click("#d-marks .x"); check("and loses the colour with its bookmark", not marked())
 
+    # the range shown: whole mushaf, surah, juz or page
+    text = lambda g: "".join(nz(x) for x in g.evaluate("""async()=>{const b=document.getElementById('book'),o=[];for(const L of [...b.children].filter(e=>e.className.includes('leaf')&&!e.hidden)){b.scrollTop=L.offsetTop;for(let k=0;k<300&&!L.firstChild;k++)await new Promise(r=>setTimeout(r,10));o.push(...[...L.querySelectorAll('.l.t')].map(l=>l.textContent))}return o}"""))
+    allt = "".join(nz(l[1]) for q in PAGES for l in q if l[0] == "t"); parts = []
+    g = new(viewport={"width": 390, "height": 800})
+    for s in (1, 2, 36, 113, 114):
+        bar(g); g.click("#b-nav"); g.click("#tabs [data-t=s]"); g.fill("#f1", str(s)); g.press("#f1", "Enter"); g.wait_for_timeout(300); parts.append(text(g))
+    check("a chosen surah shows that surah only", allt.startswith(parts[0] + parts[1]) and allt.endswith(parts[3] + parts[4]) and parts[2] in allt and all(parts), [len(x) for x in parts])
+    g.locator("#ends button").first.click(); g.wait_for_timeout(300); check("the button leads to the surah before", "١١٣" in g.inner_text("#t-sura"), g.inner_text("#t-sura"))
+    page(g, 50, False); one = text(g); check("a chosen page shows that page only", one == "".join(nz(l[1]) for l in PAGES[49] if l[0] == "t"))
+    setting(g, "s-mode", "all"); check("whole mushaf again", g.evaluate("[...document.querySelectorAll('#book .leaf')].every(e=>!e.hidden)&&!document.getElementById('ends')"))
+    check("no script errors with ranges", not g.errs, g.errs)
+
     # the bar, the khatma and the way back
     c = b.new_context(viewport={"width": 390, "height": 800}, has_touch=True); c.clock.install(time="2027-01-10T09:00:00"); g = c.new_page(); g.errs = []
     g.on("pageerror", lambda e: g.errs.append(str(e))); g.goto(URL); g.wait_for_selector("#wait", state="hidden")
@@ -111,9 +124,9 @@ with sync_playwright() as p:
     check("the khatma ends at page 604 and is counted once", tot[1:] == [604, 1] and tot[0] == 29, tot); g.click("#d-kh .x")
 
     page(g, 100); wait(20); g.evaluate("document.getElementById('book').scrollTop+=60"); g.wait_for_timeout(200); wait(20); here = st("pos")
-    page(g, 400); check("a jump offers the way back", g.is_visible("#back") and "١٠٠" in g.inner_text("#back"), g.inner_text("#back"))
+    page(g, 400, False); check("a jump offers the way back", g.is_visible("#back") and "١٠٠" in g.inner_text("#back"), g.inner_text("#back"))
     wait(5); check("a short look does not replace the place", st("pos") == here == 99, (st("pos"), here))
-    g.click("#back"); check("the way back works", "١٠٠" in g.inner_text("#t-page"), g.inner_text("#t-page"))
+    g.click("#back"); check("and the range is the whole mushaf again", st("set-scope") == "all", st("set-scope")); check("the way back works", "١٠٠" in g.inner_text("#t-page"), g.inner_text("#t-page"))
     page(g, 400); wait(16); check("after 15 seconds the new place is kept", st("pos") == 399, st("pos"))
     g.click("#view [data-v=verse]"); wheel(700); check("ayah view: the bar hides too", y() <= 0, y()); bar(g); setting(g, "s-hide", "0"); wheel(700); check("a fixed bar stays", y() > 50, y())
     check("no script errors in the new parts", not g.errs, g.errs)
