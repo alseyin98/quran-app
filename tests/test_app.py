@@ -190,6 +190,11 @@ with sync_playwright() as p:
     check("and back again", [st(k) for k in ("kpage", "kplan", "pos", "set-paper")] == [10, 60, 300, "day"])
     bad = json.loads(text); bad["data"].update({"p700": {"v": 1, "at": 1}, "a5": {"v": "<b>", "at": 1}, "kpage": {"v": 9999, "at": 1}, "__proto__x": {"v": 1, "at": 1}, "set-fs": {"v": 999, "at": 1}}); load(json.dumps(bad)); g.click("#r-ok")
     check("wrong values in a file are left out", st("p700") is None and st("a5") is None and st("kpage") == 10 and st("p9") == 1)
+    # a phone whose browser part reaches behind the status bar and the gesture bar
+    c = b.new_context(viewport={"width": 390, "height": 800}); g2 = c.new_page(); c.new_cdp_session(g2).send("Emulation.setSafeAreaInsetsOverride", {"insets": {"top": 40, "bottom": 34, "left": 0, "right": 0}})
+    g2.goto(URL); g2.wait_for_selector("#wait", state="hidden"); g2.click("#h-go"); g2.wait_for_timeout(300)
+    r = g2.evaluate("[document.getElementById('bar').getBoundingClientRect().bottom,document.querySelector('#book .l').getBoundingClientRect().top,document.getElementById('bb').getBoundingClientRect().top]")
+    check("with a notch: the page starts below the bar, the bottom bar has its room", r[0] == 96 and 96 <= r[1] < 110 and 705 <= r[2] <= 710, r); g2.close()
     check("no script errors in the new screens", not g.errs, g.errs)
     b.close()
 print("\nALL PASSED" if not fails else f"\n{len(fails)} FAILED"); sys.exit(bool(fails))
