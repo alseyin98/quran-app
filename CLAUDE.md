@@ -1,6 +1,6 @@
 # Quran App (مصحف المدينة)
 
-Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.6.2**. Reply to Ali in the language he writes in (mostly Arabic). The app's interface is in Arabic, right to left.
+Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.7.0**. Reply to Ali in the language he writes in (mostly Arabic). The app's interface is in Arabic, right to left.
 
 ## Rules that never bend
 1. **The Quran text is sacred. Never type, edit, "fix", normalise or regenerate it.** It comes only from `source/hafs-3.0.zip` (King Fahd Complex, KFGQPC Hafs v3.0, sent by Ali), through `app/data/pages.json`. No other site, package or AI output may supply Quran text.
@@ -41,11 +41,13 @@ Tests do not see everything: also look at screenshots of the pages you changed, 
 ## Behaviour Ali chose
 - One tap = light highlight, tap again removes it. Long press (or right click) = bookmark / copy
 - Navigation panel under the top bar with four tabs: surah, ayah, juz, page
+- Since 0.7.0 (asked for by Ali, from Dala'il): gold highlight, bookmarked ayahs lightly gold in both views; top bar hides while reading down (not in sideways flip); screen stays on; khatma (`k*` keys, page counts, default 30 days) opened from the middle of the top line; a jump offers the way back and a look under 15 seconds does not replace the place
 - Saved data: `localStorage` key `mushaf`, one entry per key as `{v, at}`. `pos` page, `apos` ayah, `p#`/`a#` bookmarks, `set-*` settings. Keep these keys, or old bookmarks are lost
 
 ## Android app and its updates
 - Ali wants updates to happen inside the app, and a new APK to install over the old one. Every push to `main` builds a signed APK (a release `vX.Y.Z`) and puts the app's code on the branch `live`, which installed apps read
 - `tools/shell.html` is the first page in the APK. It opens the APK's own code (`app.html`) or a newer one saved by an update, and goes back to its own if an update fails to start twice. Updates carry code only: Quran text and fonts always come from inside the APK
+- Going back: an update keeps the version it replaces (`app-prev`), and the settings offer it, or the APK's own code. It cannot go below the APK. `update-skip` is the version not to announce again. All of this is in `updates()`, not in the shell
 - `minNative` in `package.json`: the oldest APK that can take an update inside the app. Raise it to the new version when anything outside `app/index.html` and `app/search.js` changes (plugins, shell, icon, `capacitor.config.json`, data); the app then sends Ali to the new APK
 - Fixed download link, always the newest APK: https://github.com/alseyin98/quran-app/releases/latest/download/quran-app.apk (works for everyone once the repository is public). Keep `quran-app.apk` attached to every release
 - Signing key: repository secret `SIGNING_KEYSTORE`. Never commit it, never replace it: another key means uninstalling the app
@@ -65,4 +67,4 @@ The version Ali uses is a private Claude artifact: https://claude.ai/artifact/Vv
 - Ali wants the text to look like the King Fahd Complex mushaf used in the Haram in Makkah (font and layout only, no decorated frame)
 - Before 1.0.0 (suggested to Ali): the Android app proven on his phone, the Haram mushaf look, a week of use without errors. The basmala streaks are gone (Ali, 2026-12-25)
 - Not tested: Ali's phone, and sync between two devices
-- Ideas: khatma plan, recitation audio, tafsir (sources to be chosen by Ali)
+- Ideas: recitation audio, tafsir (sources to be chosen by Ali)

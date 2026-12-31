@@ -40,12 +40,14 @@ with sync_playwright() as p:
         c = b.new_context(**k); g = c.new_page(); g.errs = []
         g.on("pageerror", lambda e: g.errs.append(str(e)))
         g.goto(URL); g.wait_for_selector("#wait", state="hidden"); return g
+    # the top bar slides away while reading down; a reader brings it back by scrolling up a little
+    def bar(g): g.evaluate("document.documentElement.classList.remove('nobar')"); g.wait_for_timeout(300)
     def setting(g, box, v):
-        g.click("#b-set"); g.click(f"#{box} [data-v={v}]"); g.click("#d-set .x"); g.wait_for_timeout(300)
+        bar(g); g.click("#b-set"); g.click(f"#{box} [data-v='{v}']"); g.click("#d-set .x"); g.wait_for_timeout(300)
     def page(g, n):
-        g.click("#b-nav"); g.click("#tabs [data-t=p]"); g.fill("#f1", str(n)); g.press("#f1", "Enter"); g.wait_for_timeout(300)
+        bar(g); g.click("#b-nav"); g.click("#tabs [data-t=p]"); g.fill("#f1", str(n)); g.press("#f1", "Enter"); g.wait_for_timeout(300)
     def ayah(g, s, n):
-        g.click("#b-nav"); g.click("#tabs [data-t=a]"); g.fill("#f1", str(s)); g.click("#l1 .it:first-child")
+        bar(g); g.click("#b-nav"); g.click("#tabs [data-t=a]"); g.fill("#f1", str(s)); g.click("#l1 .it:first-child")
         g.fill("#f2", str(n)); g.press("#f2", "Enter"); g.wait_for_timeout(500)
 
     want = [[nz(l[1]) for l in q] for q in PAGES]
@@ -82,5 +84,38 @@ with sync_playwright() as p:
     check("the ayah is in the bookmarks", "البقرة" in g.inner_text("#ml")); g.click("#d-marks .x")
     g.click("#b-search"); g.fill("#q", "وسع كرسيه"); g.wait_for_timeout(500)
     check("search finds 2:255", "البقرة ٢٥٥" in g.inner_text("#qr")); check("no script errors", not g.errs, g.errs)
+    g.click("#d-search .x"); marked = lambda: g.locator("#book .a.mk").count() > 0
+    page(g, 2); check("a bookmarked ayah stays coloured on the page", marked())
+    g.click("#b-marks"); g.click("#ml .del"); g.click("#d-marks .x"); check("and loses the colour with its bookmark", not marked())
+
+    # the bar, the khatma and the way back
+    c = b.new_context(viewport={"width": 390, "height": 800}, has_touch=True); c.clock.install(time="2027-01-10T09:00:00"); g = c.new_page(); g.errs = []
+    g.on("pageerror", lambda e: g.errs.append(str(e))); g.goto(URL); g.wait_for_selector("#wait", state="hidden")
+    y = lambda: g.evaluate("document.getElementById('bar').getBoundingClientRect().bottom"); wait = lambda s=1: g.clock.run_for(int(s * 1000))
+    st = lambda k: g.evaluate(f"JSON.parse(localStorage.mushaf)['{k}']?.v")
+    def wheel(d):
+        g.mouse.move(200, 500); g.mouse.wheel(0, d); g.wait_for_timeout(250); wait(); g.wait_for_timeout(350)
+    wheel(600); check("the bar hides while reading down", y() <= 0, y()); wheel(-80); check("and returns on scrolling up", y() > 50, y())
+    check("the page starts below the bar", g.evaluate("(document.getElementById('book').scrollTop=0,document.querySelector('#book .l').getBoundingClientRect().top>=document.getElementById('bar').offsetHeight)"))
+    chip = lambda: g.inner_text("#b-kh")
+    g.click("#b-kh"); g.click("#kb .btn.main"); check("30 days: about 20 pages a day", "١ إلى ٢٠" in g.inner_text("#kb") and chip() == "الورد ١–٢٠", chip())
+    g.click("#kb .btn.main"); page(g, 20); check("the last page of the day offers the button", g.locator("#book .pn button").count() == 1)
+    g.locator("#book .pn button").click(); check("done for today", chip() == "الورد ✓" and st("kpage") == 20 and not g.locator("#book .pn button").count(), chip())
+    g.click("#b-kh"); g.click("#kb >> text=تراجع عن آخر"); check("undo", st("kpage") == 0 and chip() == "الورد ١–٢٠", chip())
+    g.click("#kb >> text=أتممت ورد اليوم"); g.click("#d-kh .x"); g.clock.fast_forward("24:00:00"); g.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    check("the next day has the next pages", chip() == "الورد ٢١–٤٠", chip())
+    g.clock.fast_forward("48:00:00"); g.click("#b-kh"); check("missed days are added", "٢١ إلى ٨١" in g.inner_text("#kb"), g.inner_text("#kb"))
+    g.click("#kb >> text=عُد إلى المقدار"); check("and can be spread out again", chip() == "الورد ٢١–٤٠", chip()); g.click("#d-kh .x")
+    tot = g.evaluate("""()=>{const B=t=>[...document.querySelectorAll('#kb button')].find(b=>b.textContent.startsWith(t));document.getElementById('b-kh').click();let n=0;
+      for(;n<99;n++){const b=B('أتممت');if(!b)break;b.click()}const s=JSON.parse(localStorage.mushaf);return [n,s.kpage.v,s.kcount.v]}""")
+    check("the khatma ends at page 604 and is counted once", tot[1:] == [604, 1] and tot[0] == 29, tot); g.click("#d-kh .x")
+
+    page(g, 100); wait(20); g.evaluate("document.getElementById('book').scrollTop+=60"); g.wait_for_timeout(200); wait(20); here = st("pos")
+    page(g, 400); check("a jump offers the way back", g.is_visible("#back") and "١٠٠" in g.inner_text("#back"), g.inner_text("#back"))
+    wait(5); check("a short look does not replace the place", st("pos") == here == 99, (st("pos"), here))
+    g.click("#back"); check("the way back works", "١٠٠" in g.inner_text("#t-page"), g.inner_text("#t-page"))
+    page(g, 400); wait(16); check("after 15 seconds the new place is kept", st("pos") == 399, st("pos"))
+    g.click("#view [data-v=verse]"); wheel(700); check("ayah view: the bar hides too", y() <= 0, y()); bar(g); setting(g, "s-hide", "0"); wheel(700); check("a fixed bar stays", y() > 50, y())
+    check("no script errors in the new parts", not g.errs, g.errs)
     b.close()
 print("\nALL PASSED" if not fails else f"\n{len(fails)} FAILED"); sys.exit(bool(fails))

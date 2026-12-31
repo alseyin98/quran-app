@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 (2026-12-31)
+- Khatma and daily wird: pages shared out over the days, done button with undo, count of finished khatmas
+- Highlight in gold; bookmarked ayahs stay lightly coloured on the page
+- The top bar slides away while reading down (can be fixed in the settings)
+- The screen stays on while reading, until 10 minutes without a touch (can be turned off)
+- A jump offers the way back, and a look shorter than 15 seconds does not replace the place
+- Android: go back to the previous version, and hide the notice of one version
+
 ## 0.6.2 (2026-12-30)
 - About page: shorter wording
 

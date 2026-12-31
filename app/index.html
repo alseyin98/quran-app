@@ -9,10 +9,10 @@
 <style>
 @font-face{font-family:Hafs;src:url(data/kfgqpc-hafs-v30.ttf);font-display:block}
 /* written out twice, not with light-dark(): older phone browsers do not know it and show see-through panels */
-:root{color-scheme:light;--bg:#fff;--panel:#f1f5f6;--ink:#10242b;--soft:#56686e;--line:#e1e8ea;--acc:#0b6477;--on:#fff;--sel:#dcecef;--mark:#c2185b}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light],[data-paper=day],[data-paper=sepia]){color-scheme:dark;--bg:#13181b;--panel:#273136;--ink:#e9ecea;--soft:#9dabb0;--line:#2c363b;--acc:#74c6d5;--on:#0c1a1e;--sel:#25424a;--mark:#ff7aa8}}
-:root[data-theme=dark]:not([data-paper=day],[data-paper=sepia]),:root[data-paper=night]{color-scheme:dark;--bg:#13181b;--panel:#273136;--ink:#e9ecea;--soft:#9dabb0;--line:#2c363b;--acc:#74c6d5;--on:#0c1a1e;--sel:#25424a;--mark:#ff7aa8}
-:root[data-paper=sepia]{--bg:#f9f0df;--panel:#f0e4cb;--ink:#2b2017;--soft:#6d5846;--line:#e2d2b3;--acc:#7a4f2c;--sel:#ecd6b0}
+:root{color-scheme:light;--bg:#fff;--panel:#f1f5f6;--ink:#10242b;--soft:#56686e;--line:#e1e8ea;--acc:#0b6477;--on:#fff;--sel:#f6dfa6;--keep:#fbf0d3;--gold:#80600f;--mark:#c2185b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light],[data-paper=day],[data-paper=sepia]){color-scheme:dark;--bg:#13181b;--panel:#273136;--ink:#e9ecea;--soft:#9dabb0;--line:#2c363b;--acc:#74c6d5;--on:#0c1a1e;--sel:#5b4719;--keep:#352c17;--gold:#e6b85c;--mark:#ff7aa8}}
+:root[data-theme=dark]:not([data-paper=day],[data-paper=sepia]),:root[data-paper=night]{color-scheme:dark;--bg:#13181b;--panel:#273136;--ink:#e9ecea;--soft:#9dabb0;--line:#2c363b;--acc:#74c6d5;--on:#0c1a1e;--sel:#5b4719;--keep:#352c17;--gold:#e6b85c;--mark:#ff7aa8}
+:root[data-paper=sepia]{--bg:#f9f0df;--panel:#f0e4cb;--ink:#2b2017;--soft:#6d5846;--line:#e2d2b3;--acc:#7a4f2c;--sel:#eac47c;--keep:#f3ddb0;--gold:#76500f}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif;display:flex;flex-direction:column;overflow:hidden}
@@ -40,10 +40,13 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .seg button{border-radius:99px;flex:1;color:var(--soft);min-height:40px;padding:0 10px}
 .seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 3px #0003}
 #view{margin-inline-end:4px}#view button{width:44px;min-height:36px;padding:0;display:grid;place-items:center}#view button[aria-pressed=true]{color:var(--acc)}
+#b-kh{min-height:36px;color:var(--gold);font-weight:600;padding:0 10px;white-space:nowrap}
+.over #bar{position:absolute;top:var(--st);left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px);z-index:2;background:var(--bg);transition:transform .22s ease-out}
+.over.nobar #bar{transform:translateY(calc(-100% - var(--st) - 4px))}
 #prog{position:absolute;bottom:-2px;inset-inline-start:0;height:3px;background:var(--acc);width:0}
 </style>
 <header id="bar">
-<div class="r r1"><button id="mark" aria-pressed="false" aria-label="علّم الصفحة"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg><span id="t-page">صفحة ١</span></button><span id="t-juz">الجزء ١</span></div>
+<div class="r r1"><button id="mark" aria-pressed="false" aria-label="علّم الصفحة"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg><span id="t-page">صفحة ١</span></button><button id="b-kh" aria-haspopup="dialog">الختمة</button><span id="t-juz">الجزء ١</span></div>
 <div class="r"><button id="b-nav" aria-haspopup="dialog" aria-expanded="false"><span id="t-sura">الفاتحة</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
 <div class="tools"><div class="seg" id="view"><button data-v="page" aria-label="عرض صفحات المصحف" title="المصحف"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/></svg></button><button data-v="verse" aria-label="عرض آية آية" title="آية آية"><svg viewBox="0 0 24 24"><path d="M4 6h16M8 10h12M4 15h16M8 19h12"/></svg></button></div>
 <button class="ic" id="b-search" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button>
@@ -67,16 +70,18 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .a,.v{cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .a{border-radius:6px;transition:background .15s}
 .gl b{font-weight:400;margin-inline-start:var(--g)}
+.a.mk{background:var(--keep)}.gl .a.mk{background:linear-gradient(var(--keep) 0 0) center/100% 90% no-repeat}
 .gl .a.on{background:linear-gradient(color-mix(in srgb,var(--sel) 75%,transparent) 0 0) center/100% 90% no-repeat}
 /* the highlight never hides the letters of the line above it */
 :root{--blend:multiply}:root[data-theme=dark],:root[data-paper=night]{--blend:lighten}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--blend:lighten}}
 :root[data-paper=day],:root[data-paper=sepia]{--blend:multiply}
-.l:has(.on){mix-blend-mode:var(--blend)}
+.l:has(.on,.mk){mix-blend-mode:var(--blend)}
 .gl{direction:rtl;unicode-bidi:bidi-override}/* glyph codes are left-to-right characters by default */
 .q4 .text{opacity:1;transition:opacity .15s}.q4.busy .text{opacity:.12}
-.a.on{background:color-mix(in srgb,var(--sel) 75%,transparent)}
+.a.on{background:color-mix(in srgb,var(--sel) 85%,transparent)}
 .pn{display:flex;align-items:center;gap:14px;color:var(--soft);font-size:15px;height:44px;margin:auto}
+.pn button{color:var(--gold);font-weight:600;min-height:40px;padding:0 14px;border-radius:99px;background:var(--keep)}
 .pn::before,.pn::after{content:"";flex:1;border-top:1px solid var(--line)}
 #wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:var(--bg);gap:12px;padding:24px}
 #wait progress{width:220px;accent-color:var(--acc)}
@@ -89,7 +94,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .card b{font:400 32px/1.8 Hafs}.card span{color:var(--soft);font-size:15px;text-align:left}
 .bas{font-family:Hafs;text-align:center;padding:14px 0 4px;line-height:2}
 .v{border-bottom:1px solid var(--line);padding:10px 0 18px}
-.v{transition:background .15s;margin-inline:-12px;padding-inline:12px}#verses>.v{max-width:784px}@media(min-width:813px){#verses>.v{margin-inline:auto}}.v.on{background:color-mix(in srgb,var(--sel) 75%,transparent)}
+.v{transition:background .15s;margin-inline:-12px;padding-inline:12px}#verses>.v{max-width:784px}@media(min-width:813px){#verses>.v{margin-inline:auto}}.v.mk{background:var(--keep)}.v.on{background:color-mix(in srgb,var(--sel) 75%,transparent)}
 .v p,.bas{font-size:var(--fs)}.v p{margin:0;font-family:Hafs;line-height:2.05}
 .vh{display:flex;align-items:center;color:var(--soft);font-size:15px}
 .vh span{background:var(--panel);border-radius:99px;padding:2px 12px;margin-inline-end:auto}
@@ -135,6 +140,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 .set{display:grid;gap:8px}.set b{font-weight:600}
 #prev{font-family:Hafs;text-align:center;line-height:1.9;margin:0;white-space:nowrap;overflow:hidden}
 #toast{border:0;position:fixed;inset:auto 0 calc(28px + var(--sb));margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 20px}
+#back{position:fixed;inset:auto 0 calc(20px + var(--sb));z-index:3;margin:auto;width:max-content;max-width:90%;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:0 20px;box-shadow:0 4px 18px #0003;font-weight:600}
+#kb{display:grid;gap:16px;align-content:start}#kb .btn{flex:none;min-height:48px}#kb h3{margin:0;font-size:22px;font-weight:600}#kb .w{background:var(--keep);border-radius:18px;padding:16px 18px;display:grid;gap:4px}
+#kb progress{width:100%;height:8px;accent-color:var(--gold)}#kb .seg button{padding:0 4px}#kb input{text-align:center}
+.lnk{color:var(--soft);text-decoration:underline;text-underline-offset:4px}
 /* room for the phone's own bars; zero in a browser */
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 body{padding:var(--st) env(safe-area-inset-right,0px) var(--sb) env(safe-area-inset-left,0px)}
@@ -144,23 +153,28 @@ body{padding:var(--st) env(safe-area-inset-right,0px) var(--sb) env(safe-area-in
 #u-bar .btn:not(.main){background:var(--bg)}
 .btn:disabled{opacity:.6}
 </style>
-<div id="u-bar" role="status" hidden><p id="u-new"></p><div><button class="btn main" id="u-now">تحديث</button><button class="btn" id="u-later">لاحقًا</button></div></div>
+<div id="u-bar" role="status" hidden><p id="u-new"></p><div><button class="btn main" id="u-now">تحديث</button><button class="btn" id="u-later">لاحقًا</button></div><button class="lnk" id="u-skip">لا تُظهر هذا الإصدار مرة أخرى</button></div>
+<button id="back" hidden></button>
 <div id="scrim" hidden></div>
 <dialog id="d-nav" class="side" aria-label="التنقل"><div class="in"><header><div class="seg" id="tabs"><button data-t="s">السورة</button><button data-t="a">الآية</button><button data-t="j">الجزء</button><button data-t="p">الصفحة</button></div><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
 <div class="cols" id="cols"><div class="col"><input type="text" id="f1" autocomplete="off"><div class="list" id="l1"></div></div><div class="col" id="c2"><input type="text" id="f2" inputmode="numeric" autocomplete="off" aria-label="رقم الآية"><div class="list" id="l2"></div></div></div></div></dialog>
 <dialog id="d-search" class="side" aria-labelledby="h2"><div class="in"><header><h2 id="h2">بحث في المصحف</h2><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
 <input id="q" type="search" placeholder="كلمة من آية، أو 2:255" aria-label="نص البحث" autocomplete="off"><p class="note" id="qn" role="status">اكتب بالإملاء المعتاد، دون تشكيل.</p><div class="list" id="qr"></div></div></dialog>
 <dialog id="d-marks" class="side" aria-labelledby="h3"><div class="in"><header><h2 id="h3">علاماتي</h2><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="list" id="ml"></div><p class="note" id="sync"></p></div></dialog>
+<dialog id="d-kh" class="side" aria-labelledby="h7"><div class="in" style="overflow-y:auto"><header><h2 id="h7">الختمة والورد</h2><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div id="kb"></div></div></dialog>
 <dialog id="d-set" class="side" aria-labelledby="h4"><div class="in" style="gap:20px;overflow-y:auto"><header><h2 id="h4">إعدادات العرض</h2><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
 <div class="set"><b>لون الصفحة</b><div class="seg" id="s-paper"><button data-v="auto">تلقائي</button><button data-v="day">أبيض</button><button data-v="sepia">ورقي</button><button data-v="night">ليلي</button></div></div>
 <div class="set"><b>خط صفحات المصحف</b><div class="seg" id="s-font"><button data-v="hafs">خط حفص</button><button data-v="qcf">المصحف المطبوع</button></div><p class="note" id="n-font"></p></div>
 <div class="set"><b>حركة صفحات المصحف</b><div class="seg" id="s-move"><button data-v="scroll">تمرير لأسفل</button><button data-v="flip">تقليب جانبي</button></div></div>
+<div class="set"><b>الشريط العلوي أثناء القراءة</b><div class="seg" id="s-hide"><button data-v="1">يختفي</button><button data-v="0">ثابت</button></div><p class="note">يختفي عند النزول، ويعود عند التمرير للأعلى قليلًا. في التقليب الجانبي يبقى ثابتًا.</p></div>
+<div class="set"><b>إبقاء الشاشة مضاءة</b><div class="seg" id="s-wake"><button data-v="1">نعم</button><button data-v="0">لا</button></div><p class="note">تنام الشاشة كالمعتاد بعد ١٠ دقائق دون لمس.</p></div>
 <div class="set"><label for="fs"><b>حجم الخط في عرض «آية آية»</b></label><p id="prev"></p><input id="fs" type="range" min="22" max="48" step="2"></div>
 <div class="set" id="upd" hidden><b>التحديثات</b><p class="note" id="u-msg" role="status"></p>
-<button class="btn" id="u-go">التحقق من وجود تحديث</button></div>
+<button class="btn" id="u-go">التحقق من وجود تحديث</button>
+<button class="btn" id="u-back" hidden></button></div>
 <button class="btn" id="b-about" style="flex:none">حول التطبيق والحقوق</button></div></dialog>
 <dialog id="d-about" class="side" aria-labelledby="h6"><div class="in" style="gap:20px;overflow-y:auto"><header><h2 id="h6">حول التطبيق</h2><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
-<div class="set"><p class="note">تطبيق غير ربحي لقراءة القرآن الكريم، مستقل وغير تابع لمجمع الملك فهد لطباعة المصحف الشريف.</p><p class="note">الإصدار التجريبي للتطبيق 0.6.2.</p></div>
+<div class="set"><p class="note">تطبيق غير ربحي لقراءة القرآن الكريم، مستقل وغير تابع لمجمع الملك فهد لطباعة المصحف الشريف.</p><p class="note">الإصدار التجريبي للتطبيق 0.7.0.</p></div>
 <div class="set"><b>نص القرآن الكريم</b><p class="note">برواية حفص، من الملف الرسمي «خط حفص، الإصدار 3.0» الصادر عن مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة، دون أي تعديل. الصفحات والأسطر كما في الملف نفسه.</p></div>
 <div class="set"><b>خط حفص</b><p class="note">حقوق الخط محفوظة لمجمع الملك فهد لطباعة المصحف الشريف © 2010. تسمح رخصته باستعماله ونسخه وتوزيعه مجانًا، ولا تسمح ببيعه ولا تعديله.</p></div>
 <div class="set" id="ab-qcf"><b>خط المصحف المطبوع</b><p class="note">خطوط صفحات مصحف المدينة ١٤٤١هـ (QCF V4). جميع حقوقها محفوظة لمجمع الملك فهد لطباعة المصحف الشريف، بخط الخطاط عثمان طه. جهّز ملفات الخط <bdi>Ahmad ElGharib</bdi>، من حزمة <bdi>quran-qcf4</bdi>.</p></div>
@@ -179,7 +193,7 @@ const I={mark:'M6 3h12v18l-6-5-6 5z',copy:'M9 9h11v12H9zM15 9V3H4v12h5'};
 const icon=d=>{const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),p=document.createElementNS(n,'path');s.setAttribute('viewBox','0 0 24 24');p.setAttribute('d',d);s.append(p);return s};
 
 // store: every key holds {v,at}; the newest wins, here and in the synced copy.
-// pos = page index, apos = ayah index, p# / a# = bookmarks, set-* = this device only
+// pos = page index, apos = ayah index, p# / a# = bookmarks, k* = khatma, set-* = this device only
 let store={};try{store=JSON.parse(localStorage.getItem('mushaf')||'{}')}catch{}
 let remote=null;const timers={};
 const keep=()=>{try{localStorage.setItem('mushaf',JSON.stringify(store))}catch{}};
@@ -189,6 +203,7 @@ const push=k=>remote.doc(k).set(store[k]).catch(()=>{$('sync').textContent='تع
 
 let P=[],A=[],S=[],PA=[],W=new Map,at=0,idx=0,sel=-1,moved=false;
 let view=val('set-view','page')==='page'?'page':'verse',flip=val('set-move','scroll')==='flip',qcf=val('set-font','hafs')==='qcf',fs=val('set-fs',30),shown=0;
+const cls=(c,i)=>c+(i===sel?' on':'')+(val('a'+i,0)?' mk':'');
 const ctx=document.createElement('canvas').getContext('2d');
 const width=t=>{if(!W.has(t))W.set(t,ctx.measureText(t).width/100);return W.get(t)};
 const name=s=>S[s-1].name.normalize('NFC').replace(/^سُورَةُ /,'').replace(/[\u0640\u064b-\u0670\u06d6-\u06ed]/g,'');
@@ -237,19 +252,19 @@ function glyphLine(l,p,li,t,w){
   if(l.k==='b'){t.textContent=BAS;t.className='gl';t.style.fontFamily='Q1';t.style.fontSize=(w-4)/QEM*1.12+'px';t.setAttribute('role','img');t.setAttribute('aria-label',l.t);return}
   const [str,wd]=Q[p][1][li],full=w-4,f=full/QEM,n=wd/2500*f,c=str.replaceAll('|','').length;
   t.className='gl';t.style.fontFamily='Q'+Q[p][0];t.style.fontSize=f+'px';
-  str.split('|').filter(Boolean).forEach((x,k)=>{const [i,txt]=l.parts[k],e=el('span','a'+(i===sel?' on':''));e.append(...[...x].map(c=>el('b','',c)));e.dataset.i=i;e.setAttribute('role','img');e.setAttribute('aria-label',txt);t.append(e)});
+  str.split('|').filter(Boolean).forEach((x,k)=>{const [i,txt]=l.parts[k],e=el('span',cls('a',i));e.append(...[...x].map(c=>el('b','',c)));e.dataset.i=i;e.setAttribute('role','img');e.setAttribute('aria-label',txt);t.append(e)});
   const short=p<2||n/full<.8,gap=short?f*.16:Math.max(f*.07,(full-n)/(c-1)),x=Math.min(1,full/(n+gap*(c-1)));
   t.style.setProperty('--g',gap+'px');t.querySelector('b').style.margin=0;
   if(x<1){t.style.transform='scaleX('+x+')';t.style.marginInline=(full-n-gap*(c-1))/2+'px'}
 }
 
 /* ---- mushaf pages: every printed line stays one line ---- */
-let g={},tops=[],drawn=new Set,quiet=-1;
+let g={},tops=[],barH=0,drawn=new Set,quiet=-1;
 function measure(){
   const cw=flip?book.children[0].getBoundingClientRect().width:book.clientWidth,ch=book.clientHeight,w=Math.min(cw-20,640);
   let f=w/18.2;
   if(flip){f=Math.min(f,(ch-56)/15/1.72);if(f<w/26)f=w/18.2;g={w:Math.min(w,f*18.2),f,lh:Math.max(f*1.72,Math.min((ch-56)/15,f*2.5)),cw,ch}}
-  else{g={w,f,lh:f*(qcf?QLEAD:2.05),cw,ch};let y=6;tops=P.map(l=>{const t=y;y+=l.length*g.lh+44;return t})}
+  else{g={w,f,lh:f*(qcf?QLEAD:2.05),cw,ch};let y=6+barH;tops=P.map(l=>{const t=y;y+=l.length*g.lh+44;return t})}
 }
 function draw(p){
   if(drawn.has(p)||p<0||p>603)return;drawn.add(p);
@@ -260,36 +275,41 @@ function draw(p){
     const d=el('div','l '+l.k),t=el('span');d.style.height=lh+'px';d.append(t);box.append(d);
     if(gl&&(l.k==='t'||glyphBas(l))){glyphLine(l,p,li,t,full);continue}
     if(l.k!=='t'){t.textContent=l.t;if(l.k==='s'){t.style.lineHeight=lh*.84+'px';t.style.margin=lh*.08+'px 2px'}else if(gl)t.style.fontSize='1.22em';continue}
-    for(const[i,x]of l.parts){const e=el('span','a'+(i===sel?' on':''),x);e.dataset.i=i;t.append(e)}
+    for(const[i,x]of l.parts){const e=el('span',cls('a',i),x);e.dataset.i=i;t.append(e)}
     const e=width(l.t),n=e*f;if(p<2||e<9.5)continue;
     const x=Math.min(1.1,full/n),gaps=(l.t.trim().match(/[ \u00a0]/g)||[]).length;
     t.style.transform='scaleX('+x+')';
     if(gaps&&full/x>n)t.style.wordSpacing=(full/x-n)/gaps+'px';
     if(x<1)t.style.marginInline=(full-n)/2+'px';
   }
-  const n=el('div','pn',ar(p+1));n.style.width=w+'px';leaf.append(box,n);
+  leaf.append(box,foot(p));
+}
+function foot(p){
+  const n=el('div','pn',ar(p+1)),k=plan();n.style.width=g.w+'px';
+  if(k&&!k.fin&&p===k.to-1){const b=el('button','','أتممت ورد اليوم');b.onclick=finish;n.append(b)}
+  return n;
 }
 function near(){for(const p of drawn)if(Math.abs(p-idx)>4){book.children[p].replaceChildren();drawn.delete(p)}for(let p=idx-1;p<=idx+2;p++)draw(p);if(!flip)for(let p=idx+3;p<604&&tops[p]<book.scrollTop+g.ch*1.5;p++)draw(p)}
 function layout(){
   // switch the mode first: the vertical scrollbar takes room, so measuring before it goes puts every page off by its width
   book.className=flip?'h':'';for(const e of flip?book.children:[])e.style.height='';measure();for(const p of drawn)book.children[p].replaceChildren();drawn.clear();
-  P.forEach((l,p)=>{book.children[p].style.height=flip?'':l.length*g.lh+44+'px'});book.style.paddingTop=flip?'':'6px';
+  P.forEach((l,p)=>{book.children[p].style.height=flip?'':l.length*g.lh+44+'px'});book.style.paddingTop=flip?'':6+barH+'px';
 }
 // go to an ayah (or the title line of a surah when title is true)
 function showPage(i,title){
   const a=A[i],p=title?S[a.s-1].p:a.p,li=title?S[a.s-1].li:a.li;idx=p;
   if(flip)book.scrollTo({left:-p*g.cw,behavior:'instant'});
-  else book.scrollTo({top:tops[p]+li*g.lh-6,behavior:'instant'});
+  else book.scrollTo({top:tops[p]+li*g.lh-6-barH,behavior:'instant'});
   quiet=flip?book.scrollLeft:book.scrollTop;near();
   if(flip)book.children[p].querySelector('.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 book.addEventListener('scroll',()=>{
-  if(view!=='page'||!A.length)return;
+  if(view!=='page'||!A.length)return;slide(book);
   if(Math.abs((flip?book.scrollLeft:book.scrollTop)-quiet)<4){return}quiet=-9;
   let p,i;
   if(flip){p=Math.max(0,Math.min(603,Math.round(-book.scrollLeft/g.cw)));if(p===idx)return;i=PA[p]}
   else{
-    const y=book.scrollTop+g.lh*.6;p=0;let hi=603;while(p<hi){const m=(p+hi+1)>>1;if(tops[m]<=y)p=m;else hi=m-1}
+    const y=book.scrollTop+g.lh*.6+barH;p=0;let hi=603;while(p<hi){const m=(p+hi+1)>>1;if(tops[m]<=y)p=m;else hi=m-1}
     let li=Math.min(P[p].length-1,Math.max(0,Math.floor((y-tops[p])/g.lh)));while(li<P[p].length-1&&!P[p][li].parts)li++;
     i=P[p][li].parts?P[p][li].parts[0][0]:PA[p];
   }
@@ -298,39 +318,65 @@ book.addEventListener('scroll',()=>{
 
 /* ---- verse by verse: one surah at a time ---- */
 function verseRow(a){
-  const r=el('article','v'+(a.i===sel?' on':'')),h=el('div','vh');r.dataset.i=a.i;
+  const r=el('article',cls('v',a.i)),h=el('div','vh');r.dataset.i=a.i;
   h.append(el('span','',ar(a.s)+':'+ar(a.n)));if(val('a'+a.i,0))h.append(icon(I.mark));
   r.append(h,el('p','',a.t.trim()));return r;
 }
 function showVerse(i,title){
-  const a=A[i],s=S[a.s-1];idx=a.p;vs.style.setProperty('--fs',fs+'px');
+  const a=A[i],s=S[a.s-1];idx=a.p;vs.style.setProperty('--fs',fs+'px');vs.style.paddingTop=12+barH+'px';
   shown=a.s;const last=A[s.a+s.n-1],c=el('div','card'),pp=s.p===last.p?'صفحة '+ar(s.p+1):'الصفحات '+ar(s.p+1)+'–'+ar(last.p+1);
   const info=el('span');info.append(ar(s.n)+' آية',el('br'),pp);c.append(el('b','',s.name),info);
   const rows=A.slice(s.a,s.a+s.n).map(verseRow),end=el('div','end');
   if(a.s<114){const b=el('button','btn main','التالية: '+name(a.s+1));b.onclick=()=>go(S[a.s].a,true);end.append(b)}
   if(a.s>1){const b=el('button','btn','السابقة: '+name(a.s-1));b.onclick=()=>go(S[a.s-2].a,true);end.append(b)}
   vs.replaceChildren(c,...(s.b?[el('div','bas',s.b)]:[]),...rows,end);
-  vs.scrollTop=title||a.n===1&&sel<0?0:rows[a.n-1].offsetTop-8;quiet=vs.scrollTop;
+  vs.scrollTop=title||a.n===1&&sel<0?0:rows[a.n-1].offsetTop-8-barH;quiet=vs.scrollTop;
 }
 vs.addEventListener('scroll',()=>{
+  if(view==='verse'&&shown)slide(vs);
   if(view!=='verse'||!shown||Math.abs(vs.scrollTop-quiet)<4)return;quiet=-9;moved=true;
-  const s=S[shown-1],off=s.b?2:1,y=vs.scrollTop+40;let lo=0,hi=s.n-1;while(lo<hi){const m=(lo+hi+1)>>1;if(vs.children[m+off].offsetTop<=y)lo=m;else hi=m-1}
+  const s=S[shown-1],off=s.b?2:1,y=vs.scrollTop+40+barH;let lo=0,hi=s.n-1;while(lo<hi){const m=(lo+hi+1)>>1;if(vs.children[m+off].offsetTop<=y)lo=m;else hi=m-1}
   const i=s.a+lo;if(i!==at){idx=A[i].p;here(i)}
 },{passive:true});
 
 /* ---- shared ---- */
+// The top bar lies over the page and slides away while reading down; a little scrolling up brings it back.
+// Not in sideways flip, where the page is fitted to the room under the bar.
+let lastY=0,run=0;
+function bar(on){root.classList.toggle('nobar',!on);run=0}
+function slide(box){
+  const y=box.scrollTop,d=y-lastY;lastY=y;if(!barH||Math.abs(y-quiet)<4)return;
+  run=d*run<0?d:run+d;if(y<barH||run<-24)bar(true);else if(run>48&&!$('d-nav').open)bar(false);
+}
+$('bar').addEventListener('focusin',()=>bar(true));
 function here(i,save=true){
   at=i;const a=A[i],s=S[a.s-1];
   $('t-sura').textContent=ar(a.s)+'. '+name(a.s);$('t-page').textContent='صفحة '+ar(idx+1);$('t-juz').textContent='الجزء '+ar(a.j);
   $('prog').style.width=a.n/s.n*100+'%';pageMark();
-  if(save){put('pos',idx,1500);put('apos',i,1500)}
+  if(save)place();
+}
+// A look elsewhere shorter than 15 seconds does not replace the place where the reader stopped
+let jumped=0,settle=0;
+function place(){
+  clearTimeout(settle);const left=jumped+15e3-Date.now();if(left>0){settle=setTimeout(place,left);return}
+  put('pos',idx,1500);put('apos',at,1500);
+  const k=plan();if(k&&idx>=k.done&&idx<k.to)put('kpos',at,1500);
+}
+let bt=0;
+function offer(i){
+  clearTimeout(bt);const b=$('back');b.hidden=false;b.textContent='العودة إلى '+ref(A[i])+' · ص '+ar(A[i].p+1);
+  b.onclick=()=>{jumped=0;b.hidden=true;go(i,A[i].n===1,false,true)};bt=setTimeout(()=>{b.hidden=true},1e4);
 }
 function pageMark(){const on=!!val('p'+idx,0);$('mark').classList.toggle('on',on);$('mark').setAttribute('aria-pressed',on)}
 function render(title){
   const v=view==='verse';book.hidden=v;vs.hidden=!v;
+  const over=!!val('set-hide',1)&&(v||!flip);root.classList.toggle('over',over);barH=over?$('bar').offsetHeight:0;bar(true);
   if(v)showVerse(at,title);else{layout();showPage(at,title)}
+  lastY=(v?vs:book).scrollTop;
 }
-function go(i,title=false,hit=false){
+function go(i,title=false,hit=false,home=false){
+  $('back').hidden=true;if(home)jumped=0;
+  if(!home&&Math.abs(A[i].p-A[at].p)>2){if(Date.now()-jumped>15e3||!jumped){put('pos',A[at].p);put('apos',at)}jumped=Date.now();const o=saved();if(o&&Math.abs(A[o].p-A[i].p)>2)offer(o)}
   document.querySelectorAll('dialog[open]').forEach(d=>d.close());
   sel=hit?i:-1;at=i;moved=true;render(title);here(i);
 }
@@ -344,10 +390,10 @@ addEventListener('keydown',e=>{
 });
 
 let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;try{t.hidePopover();t.showPopover()}catch{}clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},1800)};
-function toggle(i){const on=!val('a'+i,0);put('a'+i,on?1:0);toast(on?'عُلّمت الآية':'أزيلت العلامة')}
+function toggle(i){const on=!val('a'+i,0);put('a'+i,on?1:0);hl();toast(on?'عُلّمت الآية':'أزيلت العلامة')}
 async function copy(a){try{await navigator.clipboard.writeText('﴿'+a.t.trim()+'﴾ ['+ref(a)+']');toast('نُسخت الآية')}catch{toast('تعذّر النسخ')}}
 $('mark').onclick=()=>{if(!A.length)return;const on=!val('p'+idx,0);put('p'+idx,on?1:0);pageMark();toast(on?'عُلّمت الصفحة':'أزيلت العلامة')};
-const hl=()=>{for(const s of [...book.querySelectorAll('.a'),...vs.querySelectorAll('.v')])s.classList.toggle('on',+s.dataset.i===sel)};
+const hl=()=>{for(const s of [...book.querySelectorAll('.a'),...vs.querySelectorAll('.v')]){const i=+s.dataset.i;s.classList.toggle('on',i===sel);s.classList.toggle('mk',!!val('a'+i,0))}};
 let hold=0,held=false,px=0,py=0,before=-1;
 function options(i){
   if($('d-aya').open)return;held=true;before=sel;sel=i;hl();try{navigator.vibrate?.(15)}catch{}
@@ -372,6 +418,72 @@ addEventListener('pointerdown',()=>{held=false},true);
 $('d-aya').addEventListener('close',()=>{sel=before;hl()});
 $('a-mark').onclick=()=>{const i=sel;$('d-aya').close();toggle(i);if(view==='verse'){const o=vs.querySelector('[data-i="'+i+'"]');o?.replaceWith(verseRow(A[i]))}};
 $('a-copy').onclick=async()=>{const a=A[sel];await copy(a);$('d-aya').close()};
+
+/* ---- khatma: the pages left are shared out over the days. All values are whole numbers and are synced:
+   kplan days asked for, kdays / kstart / kbase the present sharing-out (days, first day, pages read before it),
+   kpage pages read, kprev the value before the last "done" (-1: nothing to undo), kfin its day, kcount khatmas, kpos ayah ---- */
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+function plan(){
+  const n=val('kdays',0);if(!n)return null;
+  const done=val('kpage',0),base=val('kbase',0),d=Math.max(1,today()-val('kstart',0)+1),aim=x=>base+Math.round((604-base)*Math.min(x,n)/n);
+  let x=Math.min(d,n);while(x<n&&aim(x)<=done)x++;
+  return{n,d,done,to:Math.max(done,aim(x)),fin:done>=aim(d),late:d>1&&done<aim(d-1),over:done>=604};
+}
+function start(days,base){
+  days=Math.max(1,Math.min(days,604-base));
+  for(const [k,v] of Object.entries({kplan:days,kdays:days,kstart:today(),kbase:base,kpage:base,kprev:-1,kpos:-1}))put(k,v);
+  chip();
+}
+function finish(){
+  const k=plan();if(!k||k.over)return;
+  put('kprev',k.done);put('kpage',k.to);put('kfin',today());if(k.to===604)put('kcount',val('kcount',0)+1);
+  chip();if($('d-kh').open)khatma();toast(k.to===604?'الحمد لله، أتممت الختمة':k.fin?'أتممت الورد التالي أيضًا':'أتممت ورد اليوم');
+}
+function undo(){if(val('kpage',0)===604)put('kcount',Math.max(0,val('kcount',0)-1));put('kpage',val('kprev',0));put('kprev',-1);chip();khatma()}
+function spread(){const p=val('kpage',0);put('kdays',Math.max(1,Math.round((604-p)/(604/val('kplan',30)))));put('kstart',today());put('kbase',p);put('kprev',-1);chip();khatma()}
+function chip(){
+  const k=plan();$('b-kh').textContent=!k?'الختمة':k.over?'الختمة ✓':k.fin?'الورد ✓':'الورد '+ar(k.done+1)+(k.to>k.done+1?'–'+ar(k.to):'');
+  if(view==='page')for(const p of drawn)book.children[p].lastChild?.replaceWith(foot(p));
+}
+let days=30,from=0;
+function khatma(){
+  const k=plan(),out=[],btn=(c,x,f)=>{const b=el('button',c,x);b.onclick=f;return b},note=x=>el('p','note',x);
+  const seg=(list,v,f)=>{const s=el('div','seg');for(const [n,x] of list){const b=btn('',x,()=>{f(n);khatma()});b.setAttribute('aria-pressed',n===v);s.append(b)}return s};
+  const twice=(b,x,f)=>{const o=b.textContent;b.onclick=()=>{if(b.dataset.sure)return f();b.dataset.sure=1;b.textContent=x;setTimeout(()=>{delete b.dataset.sure;b.textContent=o},4000)};return b};
+  if(!k||k.over){
+    if(k)out.push(el('h3','','الحمد لله، أتممت الختمة'));
+    const base=from?idx:0,left=604-base,n=Math.min(days,left),i=el('input');
+    i.type='text';i.inputMode='numeric';i.value=ar(days);i.setAttribute('aria-label','عدد الأيام');
+    i.onchange=()=>{const v=parseInt(en(i.value));if(v>0)days=Math.min(v,604);khatma()};
+    const a=el('div','set'),b=el('div','set');
+    a.append(el('b','','في كم يومًا تريد أن تختم؟'),seg([[7,'٧'],[15,'١٥'],[30,'٣٠'],[60,'٦٠']],days,v=>{days=v}),i,note('نحو '+ar(Math.max(1,Math.round(left/n)))+' صفحة في اليوم'));
+    b.append(el('b','','من أين تبدأ؟'),seg([[0,'أول المصحف'],[1,'صفحتي: '+ar(idx+1)]],from,v=>{from=v}));
+    out.push(a,b,btn('btn main',k?'ابدأ ختمة جديدة':'ابدأ الختمة',()=>{start(days,base);khatma()}));
+  }else{
+    const w=el('div','w'),a=A[PA[k.done]],pos=val('kpos',-1),mid=A[pos]&&A[pos].p>=k.done&&A[pos].p<k.to&&pos!==PA[k.done],bar=el('progress');bar.max=604;bar.value=k.done;bar.setAttribute('aria-label','ما قُرئ من الختمة');
+    w.append(el('span','note',k.fin?'أتممت ورد اليوم ✓ · الورد التالي':'ورد اليوم '+ar(Math.min(k.d,k.n))+' من '+ar(k.n)),
+      el('h3','',k.to===k.done+1?'صفحة '+ar(k.to):'من صفحة '+ar(k.done+1)+' إلى '+ar(k.to)),el('span','','يبدأ من '+ref(a)));
+    out.push(w,btn('btn main',mid?'تابع من '+ref(A[pos]):k.fin?'اقرأ الورد التالي':'ابدأ القراءة',()=>mid?go(pos,false,false,true):go(PA[k.done],S.some(s=>s.p===k.done&&s.li===0),false,true)),
+      btn('btn',k.fin?'أتممت الورد التالي أيضًا':'أتممت ورد اليوم',finish));
+    if(k.late)out.push(note('في الورد صفحات من أيام سابقة.'),btn('btn','عُد إلى المقدار اليومي المعتاد',spread));
+    out.push(bar,note('قرأت '+ar(k.done)+' من ٦٠٤ صفحات، وبقي '+ar(604-k.done)+'.'));
+  }
+  if(k&&val('kprev',-1)>=0&&val('kfin',0)===today())out.push(btn('btn','تراجع عن آخر «أتممت»',undo));
+  if(val('kcount',0))out.push(note('عدد الختمات المكتملة: '+ar(val('kcount',0))));
+  if(k&&!k.over)out.push(twice(btn('lnk','إلغاء هذه الختمة'),'اضغط مرة ثانية للإلغاء',()=>{put('kdays',0);chip();khatma()}));
+  $('kb').replaceChildren(...out);
+}
+
+/* ---- the screen stays on while reading, until 10 minutes pass without a touch ---- */
+let lock=null,asking=false,idle=0;
+const dim=()=>{lock?.release().catch(()=>{});lock=null};
+async function awake(){
+  clearTimeout(idle);idle=setTimeout(dim,6e5);
+  if(lock||asking||!val('set-wake',1)||document.visibilityState!=='visible')return;
+  asking=true;try{const l=await navigator.wakeLock.request('screen');lock=l;l.addEventListener('release',()=>{if(lock===l)lock=null});if(!val('set-wake',1))dim()}catch{}asking=false;
+}
+for(const n of ['pointerdown','keydown','wheel'])addEventListener(n,awake,{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&A.length){awake();chip()}});
 
 /* ---- navigation panel ---- */
 let tab='s',pick=1;
@@ -420,10 +532,10 @@ let ft;$('q').oninput=()=>{clearTimeout(ft);ft=setTimeout(find,150)};show('b-sea
 function marks(){
   const r=Object.entries(store).filter(([k,o])=>/^[pa]\d+$/.test(k)&&o.v).sort((a,b)=>b[1].at-a[1].at);
   $('ml').replaceChildren(...(r.length?r.map(([k])=>{const n=+k.slice(1),y=k[0]==='a',a=y?A[n]:A[PA[n]],w=el('div','bm'),d=el('button','del','حذف');
-    d.onclick=()=>{put(k,0);marks();pageMark();if(view==='verse')render()};
+    d.onclick=()=>{put(k,0);marks();pageMark();hl();if(view==='verse')render()};
     w.append(item(y?'آية':'صفحة',y?ref(a):ar(n+1),y?'ص '+ar(a.p+1):name(a.s),false,()=>y?go(n,false,true):goPage(n)),d);return w}):[el('p','note','لا علامات بعد. اضغط رقم الصفحة في الأعلى لتعليمها، أو اضغط مطوّلًا على آية.')]));
 }
-show('b-marks','d-marks',marks);
+show('b-marks','d-marks',marks);show('b-kh','d-kh',khatma);
 // Android: the phone's top and bottom bars take the page colour
 function bars(){
   const P=window.Capacitor?.Plugins,p=val('set-paper','auto');
@@ -435,12 +547,14 @@ function settings(){
   const p=val('set-paper','auto');if(p==='auto')delete root.dataset.paper;else root.dataset.paper=p;
   bars();
   const on=(id,v)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v)};
-  on('s-paper',p);on('s-font',qcf?'qcf':'hafs');$('n-font').textContent=qcf?'كلمات مرسومة كما في المصحف المطبوع. تُحمَّل خطوطها عند الحاجة، وتبقى الأسطر والصفحات كما هي.':'خط حفص الرقمي من مجمع الملك فهد، الإصدار 3.0: حروف واضحة ومسافات أوسع بين الكلمات.';on('s-move',flip?'flip':'scroll');on('view',view);$('fs').value=fs;
+  on('s-paper',p);on('s-font',qcf?'qcf':'hafs');$('n-font').textContent=qcf?'كلمات مرسومة كما في المصحف المطبوع. تُحمَّل خطوطها عند الحاجة، وتبقى الأسطر والصفحات كما هي.':'خط حفص الرقمي من مجمع الملك فهد، الإصدار 3.0: حروف واضحة ومسافات أوسع بين الكلمات.';on('s-move',flip?'flip':'scroll');on('s-hide',String(val('set-hide',1)));on('s-wake',String(val('set-wake',1)));on('view',view);$('fs').value=fs;
   if(S.length){$('prev').textContent=S[1].b;$('prev').style.fontSize=fs+'px'}
 }
 $('s-paper').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-paper',v);settings()}};
 $('s-font').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-font',v);qcf=v==='qcf';settings();if(view==='page')render(A[at]?.n===1&&sel<0)}};
 $('s-move').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-move',v);flip=v==='flip';settings();if(view==='page')render(A[at]?.n===1&&sel<0)}};
+$('s-hide').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-hide',+v);settings();if(A.length)render(A[at].n===1&&sel<0)}};
+$('s-wake').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-wake',+v);settings();+v?awake():dim()}};
 $('fs').oninput=e=>{fs=+e.target.value;put('set-fs',fs);settings();if(view==='verse')render()};
 show('b-set','d-set',settings);settings();$('b-about').onclick=()=>$('d-about').showModal();
 document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.x').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})});
@@ -450,13 +564,14 @@ async function sync(){
   const [db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);if(!db||!user)return;
   const id=await user.id();if(!id)return;
   const c=db.collection('data/users/'+id),q=await c.get();if(q.metadata?.fromCache)return;
-  const seen={};q.docs.forEach(s=>{const o=s.data();if(!/^(a?pos|[pa]\d+)$/.test(s.id)||!Number.isInteger(o.v))return;seen[s.id]=o.at;if(!store[s.id]||o.at>store[s.id].at){if(/pos$/.test(s.id)&&moved)return;store[s.id]={v:o.v,at:o.at}}});
+  const seen={};q.docs.forEach(s=>{const o=s.data();if(!/^(a?pos|[pa]\d+|k(plan|days|start|base|page|prev|fin|count|pos))$/.test(s.id)||!Number.isInteger(o.v))return;seen[s.id]=o.at;if(!store[s.id]||o.at>store[s.id].at){if(/pos$/.test(s.id)&&moved)return;store[s.id]={v:o.v,at:o.at}}});
   keep();remote=c;for(const k in store)if(!k.startsWith('set-')&&store[k].at>(seen[k]||0))push(k);
   $('sync').textContent='العلامات وآخر موضع محفوظة في حسابك على Claude.';
-  if(!moved&&saved()!==at){at=saved();render(A[at].n===1);here(at,false)}pageMark();
+  if(!moved&&saved()!==at){at=saved();render(A[at].n===1);here(at,false)}pageMark();hl();chip();
 }
 /* Updates, in the Android app only (tools/shell.html sets AppShell). They bring new code, never the Quran text or fonts:
-   those stay as they are inside the installed app. The repository is private, so Ali's read-only code is needed. */
+   those stay as they are inside the installed app. The version before
+   the last update is kept, to go back to; the one inside the APK is always there. */
 function updates(){
   const S=window.AppShell,REPO='https://raw.githubusercontent.com/alseyin98/quran-app/live/',go=$('u-go'),now=$('u-now');
   const nums=v=>v.split('.').map(Number),older=(a,b)=>{a=nums(a);b=nums(b);for(let i=0;i<3;i++)if(a[i]!==b[i])return a[i]<b[i];return false};
@@ -473,7 +588,7 @@ function updates(){
       go.textContent=next?'تحديث الآن':'التحقق من وجود تحديث';go.classList.toggle('main',!!next);
       const apk=next&&older(S.native,j.min);
       say(next?(j.v===S.bad?'لم يعمل الإصدار '+j.v+' من قبل، فعاد التطبيق إلى '+S.v+'. يمكنك المحاولة مرة أخرى.':'يوجد إصدار جديد: '+j.v)+(apk?'. هذا الإصدار يحتاج تثبيت ملف جديد فوق التطبيق، وتبقى علاماتك كما هي.':''):'لديك آخر إصدار: '+S.v);
-      $('u-new').textContent=next?'يوجد إصدار جديد: '+j.v:'';$('u-bar').hidden=!next||j.v===S.bad||byHand===true;
+      $('u-new').textContent=next?'يوجد إصدار جديد: '+j.v:'';$('u-bar').hidden=!next||j.v===S.bad||j.v===localStorage.getItem('update-skip')||byHand===true;
     }catch(e){if(byHand)failed(e)}busy=false}
   async function install(){
     if(!next||busy)return;
@@ -482,9 +597,24 @@ function updates(){
     try{
       const html=await file('app.html'),h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(html));
       if([...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')!==next.sum)throw Error('sum');
-      S.save(next.v,html);location.reload();return
+      try{const now=localStorage.getItem('app-update');if(S.v!==S.native&&now)localStorage.setItem('app-prev',now);else localStorage.removeItem('app-prev')}catch{}
+      localStorage.removeItem('update-skip');S.save(next.v,html);location.reload();return
     }catch(e){failed(e);toast($('u-msg').textContent)}
     busy=go.disabled=now.disabled=false;now.textContent='تحديث'}
+  function before(){
+    if(S.v===S.native)return null;let p;try{p=JSON.parse(localStorage.getItem('app-prev'))}catch{}
+    return p&&p.html&&older(S.native,p.v)&&older(p.v,S.v)?p:{v:S.native};
+  }
+  const old=before(),back=$('u-back');
+  if(old){
+    const label='الرجوع إلى النسخة السابقة '+old.v;back.hidden=false;back.textContent=label;let sure=0;
+    back.onclick=()=>{
+      if(!sure){back.textContent='اضغط مرة ثانية للرجوع إلى '+old.v;sure=setTimeout(()=>{sure=0;back.textContent=label},4000);return}
+      localStorage.setItem('update-skip',S.v);localStorage.removeItem('app-prev');
+      if(old.html)S.save(old.v,old.html);else localStorage.removeItem('app-update');location.reload();
+    };
+  }
+  $('u-skip').onclick=()=>{if(next)localStorage.setItem('update-skip',next.v);$('u-bar').hidden=true;toast('تجده دائمًا في الإعدادات، قسم التحديثات')};
   $('upd').hidden=false;go.onclick=()=>next?install():check(true);now.onclick=install;$('u-later').onclick=()=>{$('u-bar').hidden=true};
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
   localStorage.removeItem('update-key'); // the read code that versions before 0.6.1 needed
@@ -498,7 +628,7 @@ async function load(){
   const f=await document.fonts.load('100px Hafs','بسم');if(!f.length)throw Error('font');
   ctx.direction='rtl';ctx.font='100px Hafs';
   for(let i=0;i<604;i++)book.append(el('section','leaf'));
-  at=saved();$('wait').hidden=true;settings();render(A[at].n===1);here(at,false);window.AppShell?.ok();
+  at=saved();$('wait').hidden=true;settings();chip();render(A[at].n===1);here(at,false);awake();window.AppShell?.ok();
   let box=()=>(view==='page'?book:vs),bw=box().clientWidth,bh=box().clientHeight;
   new ResizeObserver(()=>{const b=box(),w=b.clientWidth,h=b.clientHeight;if(w&&(bw!==w||flip&&bh!==h)){bw=w;bh=h;render()}}).observe(document.body);
   sync().catch(()=>{});

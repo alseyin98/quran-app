@@ -55,6 +55,10 @@ try {
   offer = 'broken'; stop(); start(); await until(BAR, false); await click('u-now'); await until(V, '9.0.2'); await wait(3000);
   stop(); start(); await wait(8000); stop(); start(); await until(READY, true); await until(V, '9.0.0'); await until(MARK, 1); log('PASS an update that does not start is dropped');
   offer = 'good'; stop(); start(); await until(BAR, false); await click('u-now'); await until(V, '9.0.1'); await until(READY, true);
+  await until("document.getElementById('u-back').hidden", false); await click('b-set'); await ev("document.getElementById('u-back').scrollIntoView();1"); await wait(700); shot('4b-go-back');
+  await click('u-back'); await click('u-back'); await until(V, '9.0.0'); await until(READY, true); await until(MARK, 1);
+  stop(); start(); await until(READY, true); await until(V, '9.0.0'); await wait(5000); if (!await ev(BAR)) throw Error('the version that was left is offered again'); log('PASS goes back to the version before, bookmark kept, no notice again');
+  await until("document.getElementById('u-msg').textContent.includes('9.0.1')", true); await click('u-go'); await until(V, '9.0.1'); await until(READY, true); log('PASS and forward again by hand');
   stop(); sh('adb install -r new.apk'); start(); await until(READY, true, 120); await until(V, '9.1.0'); await until(MARK, 1); await wait(1500); shot('5-new-apk'); log('PASS a new APK installs over the old one, bookmark kept');
   await click('b-set'); await wait(700); shot('6-settings'); sh('adb shell input keyevent 4');
   await ev(`document.querySelector('#s-font [data-v=qcf]').click();document.querySelector('#s-paper [data-v=night]').click();1`); await wait(4000); shot('7-printed-night');
@@ -65,6 +69,12 @@ try {
   await ev("document.querySelector('#s-paper [data-v=auto]').click();1"); await wait(2000); bars('automatic, dark phone', '13181b');
   sh('adb shell cmd uimode night no'); await wait(4000); bars('automatic, light phone', 'ffffff');
   await ev("document.querySelector('#s-paper [data-v=night]').click();1"); sh('adb shell settings put system accelerometer_rotation 0'); sh('adb shell settings put system user_rotation 1'); await wait(5000); shot('10-turned'); bars('night colour, phone turned', '13181b');
+  // the screen: on while reading; the control with the setting off shows that this phone would sleep
+  sh('adb shell settings put system user_rotation 0'); sh('adb shell svc power stayon false'); sh('adb shell settings put system screen_off_timeout 15000'); await ev("document.querySelector('#s-wake [data-v=\"1\"]').click();1");
+  const awake = () => /mWakefulness=Awake/.test(sh('adb shell dumpsys power'));
+  await wait(2000); sh('adb shell input swipe 500 1500 500 900 300'); await wait(45000); const kept = awake(); shot('11-bar-hidden');
+  await ev("document.querySelector('#s-wake [data-v=\"0\"]').click();1"); sh('adb shell input swipe 500 1500 500 1300 300'); await wait(45000); const slept = !awake();
+  if (slept && !kept) throw Error('the screen went off while reading'); log(slept ? 'PASS the screen stays on while reading, and sleeps with the setting off' : 'NOTE this phone never sleeps, the screen setting could not be tested');
   log('ALL PASSED');
 } catch (e) { log('FAIL ' + e.message); try { shot('fail'); } catch {} process.exitCode = 1; }
 fs.writeFileSync('shots/result.txt', lines.join('\n') + '\n'); fs.writeFileSync('shots/logcat.txt', sh('adb logcat -d | grep -iE "com.ali.quran|AndroidRuntime|dying proc" | tail -200 || true')); process.exit();
