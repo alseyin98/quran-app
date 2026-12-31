@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.3 (2026-12-31)
+- Home screen with the sizes and spaces of Dala'il: tall title that gives way to a slim bar, slimmer cards, progress in pieces
+
 ## 0.9.2 (2026-12-31)
 - About page: "@alseyin98" in light grey beside the name
 

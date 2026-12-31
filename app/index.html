@@ -178,10 +178,18 @@ progress{accent-color:var(--gold)}#kb progress,.c progress{width:100%;height:8px
 .tg[aria-checked=true]::after{background:radial-gradient(circle at 13.5px 50%,var(--on) 10px,transparent 10.8px) var(--acc)}
 .rd{width:44px;height:44px;border:1.5px solid var(--acc);border-radius:50%;display:grid;place-items:center;color:var(--acc);flex:none}
 .rd:disabled{opacity:.4}#n-fs{min-width:28px;text-align:center}
-.big{display:block;width:100%;max-width:620px;margin:0 auto 12px;background:var(--acc);color:var(--on);border-radius:14px;padding:12px 16px;text-align:start;line-height:1.6}
-.big b{display:block;font-size:20px;font-weight:600}.big small{font-size:13.5px}
-.find{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:12px;padding:0 16px;min-height:48px;background:var(--card);border:1px solid var(--edge);border-radius:99px;color:var(--soft)}.find svg{color:var(--acc)}
-.gold{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:12px;padding:0 14px;min-height:52px;background:var(--keep);border-inline-start:5px solid #e6b85c;border-radius:14px;text-align:start}.gold svg,.gold b{color:var(--gold)}.gold span{flex:1}
+/* home: the sizes and spaces are those of Dala'il's home page. The tall title scrolls away and a slim bar takes its place */
+#v-home .bd{padding:0 calc(18px + var(--sr)) calc(var(--bh) + 16px) calc(18px + var(--sl))}
+.hero{max-width:none!important;margin:0 calc(-18px - var(--sr)) 20px calc(-18px - var(--sl));padding:calc(14px + var(--st)) 16px 18px;height:calc(108px + var(--st));background:var(--bar);color:#fff;text-align:center}
+.hero h1{margin:0;font-size:30px;font-weight:600;line-height:53px}.hero p{margin:4px 0 0;font-size:14px;line-height:19px}
+#h-bar{position:absolute;inset:0 0 auto;z-index:1;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}.slim #h-bar{opacity:1;visibility:visible}#v-home:has(~#d-nav[open]) #h-bar{opacity:1;visibility:visible}
+.big{display:block;width:100%;height:65px;margin:0 auto 10px;background:var(--acc);color:var(--on);border-radius:12px;padding:7px 17px;text-align:start}
+.big small{display:block;font-size:13px;line-height:19px}.big b{display:block;font-size:20px;font-weight:600;line-height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.find{display:flex;align-items:center;gap:12px;width:100%;height:50px;margin-bottom:14px;padding:0 16px;background:var(--card);border:1px solid var(--edge);border-radius:24px;color:var(--soft);font-size:17px}.find svg{color:var(--acc)}
+.gold{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:65px;margin:12px auto 20px;background:var(--keep);border-inline-start:5px solid #e6b85c;border-radius:12px;color:var(--acc);font-size:20px}.gold b{color:var(--gold);font-weight:600}
+#h-kh{border-radius:12px;padding:10px 17px 12px;margin-bottom:0}#h-kh .rw{padding:2px 0}.kt{display:flex;align-items:center;font-size:19px;line-height:30px;font-weight:600;color:var(--acc)}.kt b{flex:1;font-weight:600}.kt span{font-size:15px;color:var(--gold)}
+.ks{display:flex;gap:4px;margin:6px 0 8px}.ks i{flex:1;height:8px;border-radius:4px;background:linear-gradient(to left,var(--gold) var(--w),var(--edge) 0)}#h-kh small{font-size:14px}#h-kh .two2{padding:10px 0 0}
+#v-home .hh{font-size:20px;text-align:center;margin:26px auto 12px;padding:0}#v-home .ti button{min-height:52px;background:var(--card);border:1px solid var(--edge)}
 .ti{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ti button{background:var(--tint);color:var(--acc);font-weight:600;border-radius:12px;font-size:15px}
 #h-s .it{border-radius:0;padding-inline:0;min-height:50px}#h-s .it+.it{border-top:1px solid var(--edge)}
 .ab-t{text-align:center;margin:6px auto 18px}.ab-t b{display:block;font-size:24px;font-weight:600;color:var(--acc)}.ab-t small{color:var(--soft);font-size:14px}
@@ -198,9 +206,10 @@ progress{accent-color:var(--gold)}#kb progress,.c progress{width:100%;height:8px
 <div id="u-bar" role="status" hidden><p id="u-new"></p><div><button class="btn main" id="u-now">تحديث</button><button class="btn" id="u-later">لاحقًا</button></div><button class="lnk" id="u-skip">لا تُظهر مرة أخرى</button></div>
 <button id="back" hidden></button>
 
-<section class="scr" id="v-home" aria-label="الرئيسية" hidden><header class="hd th"><span></span><h1>القرآن الكريم</h1><span></span></header><div class="bd">
+<section class="scr" id="v-home" aria-label="الرئيسية" hidden><div class="hd th" id="h-bar" aria-hidden="true"><span></span><h1>القرآن الكريم</h1><span></span></div><div class="bd">
+<header class="hero"><h1>القرآن الكريم</h1><p><bdi>Al-Qur'an al-Karim</bdi></p></header>
 <button class="find" data-go="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>ابحث في المصحف</button>
-<button class="big" id="h-go"><small>تابع القراءة</small><b></b><small></small></button>
+<button class="big" id="h-go"><small></small><b></b></button>
 <div class="c" id="h-kh"></div>
 <button class="gold" data-go="saved"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h11V20.5L12 16.3 6.5 20.5z"/></svg><span>المحفوظات</span><b id="h-n"></b></button>
 <div class="hh">الانتقال إلى</div><div class="ti"><button data-nav="s">السورة</button><button data-nav="a">الآية</button><button data-nav="j">الجزء</button><button data-nav="p">الصفحة</button></div>
@@ -228,7 +237,7 @@ progress{accent-color:var(--gold)}#kb progress,.c progress{width:100%;height:8px
 <div class="hh">عن التطبيق</div><div class="c"><button class="rw row" data-go="about"><span>المصادر والحقوق</span><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button></div></div></section>
 
 <section class="scr" id="v-about" aria-label="عن التطبيق" hidden><header class="hd th"><button class="bk"></button><h1>عن التطبيق</h1><span></span></header><div class="bd">
-<div class="ab-t"><b>القرآن الكريم</b><small id="ver">الإصدار 0.9.2 · آخر تحديث 31 ديسمبر 2026</small></div>
+<div class="ab-t"><b>القرآن الكريم</b><small id="ver">الإصدار 0.9.3 · آخر تحديث 31 ديسمبر 2026</small></div>
 <div class="hh">نبذة</div><div class="c"><div class="rw">تطبيق غير ربحي لقراءة القرآن الكريم، مستقل وغير تابع لمجمع الملك فهد لطباعة المصحف الشريف.</div></div>
 <div class="hh">المصادر والحقوق</div><div class="c"><div class="rw"><b>نص القرآن الكريم</b><br>برواية حفص، من الملف الرسمي «خط حفص، الإصدار 3.0» الصادر عن مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة، دون أي تعديل. الصفحات والأسطر كما في الملف نفسه.</div>
 <div class="rw"><b>خط حفص</b><br>حقوق الخط محفوظة لمجمع الملك فهد لطباعة المصحف الشريف © 2010. تسمح رخصته باستعماله ونسخه وتوزيعه مجانًا، ولا تسمح ببيعه ولا تعديله.</div>
@@ -651,24 +660,27 @@ function goBack(){
 const fresh=()=>({home,saved:marks,kh:khatma})[cur]?.();
 const count1=()=>Object.entries(store).filter(([k,o])=>/^[pa]\d+$/.test(k)&&o.v).length;
 function home(){
-  const i=saved(),a=A[i],k=plan(),[,b,s]=$('h-go').children,out=[];
-  b.textContent='سورة '+name(a.s)+'، الآية '+ar(a.n);s.textContent='صفحة '+ar(a.p+1)+' · الجزء '+ar(a.j);
+  const i=saved(),a=A[i],k=plan(),[s,b]=$('h-go').children,out=[];
+  b.textContent='سورة '+name(a.s)+'، الآية '+ar(a.n);s.textContent='تابع القراءة · صفحة '+ar(a.p+1)+' · الجزء '+ar(a.j);
   $('h-go').onclick=()=>go(saved(),A[saved()].n===1,false,mode,true);
   $('h-n').textContent=ar(count1());
   if(k&&!k.over){
-    const r=el('div','row'),t=el('b','',k.fin?'أتممت ورد اليوم ✓':'ورد اليوم'),d=el('span','','اليوم '+ar(Math.min(k.d,k.n))+' من '+ar(k.n)),p=el('progress'),w=el('div','two2'),x=el('button','btn main',k.fin?'اقرأ الورد التالي':'اقرأ الورد');
+    const r=el('div','kt'),p=el('div','ks'),w=el('div','two2'),x=el('button','btn main',k.fin?'اقرأ الورد التالي':'اقرأ الورد');
     const pos=val('kpos',-1),mid=A[pos]&&A[pos].p>=k.done&&A[pos].p<k.to;
-    r.style.minHeight='40px';t.style.cssText='flex:1;font-weight:600;color:var(--acc);font-size:17px';d.style.cssText='flex:none;font-weight:600;color:var(--gold)';p.max=604;p.value=k.done;p.setAttribute('aria-label','ما قُرئ من الختمة');
+    r.append(el('b','',k.fin?'أتممت ورد اليوم ✓':'ورد اليوم'),el('span','','اليوم '+ar(Math.min(k.d,k.n))+' من '+ar(k.n)));
+    // ten pieces, filled with the pages read in this khatma
+    p.setAttribute('role','img');p.setAttribute('aria-label','قرأت '+ar(k.done)+' من ٦٠٤ صفحات');for(let n=0;n<10;n++){const c=el('i');c.style.setProperty('--w',Math.max(0,Math.min(100,k.done/604*1000-n*100))+'%');p.append(c)}
     x.onclick=()=>mid?go(pos,false,false,'all',true):go(PA[k.done],S.some(z=>z.p===k.done&&z.li===0),false,'all',true);w.append(x);
     if(!k.fin){const f=el('button','btn','أتممت ورد اليوم');f.onclick=finish;w.append(f)}
     else{const f=el('button','btn','تفاصيل الختمة');f.onclick=()=>open('kh');w.append(f)}
-    r.append(t,d);out.push(r,el('div','',(k.fin?'التالي: ':'')+(k.to===k.done+1?'صفحة '+ar(k.to):'من صفحة '+ar(k.done+1)+' إلى '+ar(k.to))),p,el('small','','قرأت '+ar(k.done)+' من ٦٠٤ صفحات'),w);
+    out.push(r,p,el('small','',(k.fin?'التالي: ':'')+(k.to===k.done+1?'صفحة '+ar(k.to):'من صفحة '+ar(k.done+1)+' إلى '+ar(k.to))+' · قرأت '+ar(k.done)+' من ٦٠٤ صفحات'),w);
   }else{
     const r=el('button','rw row'),t=el('span','',k?'أتممت الختمة ✓':'الختمة والورد');t.append(el('small','',k?'ابدأ ختمة جديدة متى شئت.':'قسّم المصحف على الأيام، واقرأ كل يوم وردك.'));r.append(t,icon('m14.5 6-6 6 6 6'));r.onclick=()=>open('kh');out.push(r);
   }
   $('h-kh').replaceChildren(...out);
   if(!$('h-s').firstChild)$('h-s').append(...S.map((s,n)=>item(ar(n+1),name(n+1),ar(s.n)+' آية · ص '+ar(s.p+1),false,()=>go(s.a,true,false,'s'))));
 }
+const hb=$('v-home').querySelector('.bd');hb.addEventListener('scroll',()=>$('v-home').classList.toggle('slim',hb.scrollTop>40),{passive:true});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-nav]');if(b)b.dataset.go?open(b.dataset.go):openNav(b.dataset.nav)});
 $('b-kh').onclick=()=>open('kh');$('bb-home').onclick=()=>open('home');$('bb-saved').onclick=()=>open('saved');
 

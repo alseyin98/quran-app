@@ -153,6 +153,9 @@ with sync_playwright() as p:
     menu = lambda: g.evaluate("document.getElementById('side').getBoundingClientRect().left") < 390
     st = lambda k: g.evaluate(f"JSON.parse(localStorage.mushaf||'{{}}')['{k}']?.v")
     check("the app opens on home, with 114 surahs", seen() == "v-home" and g.locator("#h-s .it").count() == 114)
+    size = g.evaluate("['.hero','.find','.big','.gold'].map(q=>Math.round(document.querySelector('#v-home '+q).getBoundingClientRect().height)).join()"); check("home has the sizes of Dala'il's", size == "108,50,65,65", size)
+    slim = lambda: g.evaluate("getComputedStyle(document.getElementById('h-bar')).visibility"); a1 = slim(); g.evaluate("document.querySelector('#v-home .bd').scrollTop=300"); g.wait_for_timeout(400); a2 = slim(); g.evaluate("document.querySelector('#v-home .bd').scrollTop=0"); g.wait_for_timeout(400)
+    check("the slim bar takes the place of the tall title", (a1, a2, slim()) == ("hidden", "visible", "hidden"), (a1, a2, slim()))
     back(); check("back on home warns first", g.evaluate("L.length") == 0 and "مرة ثانية" in g.inner_text("#toast")); back(); check("a second press leaves", g.evaluate("L.join()") == "exit")
     s = c.new_cdp_session(g)
     def swipe(x0, x1, y0=400, y1=400):

@@ -1,6 +1,6 @@
 # Quran App (مصحف المدينة)
 
-Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.9.2**. Reply to Ali in the language he writes in (mostly Arabic). The app's interface is in Arabic, right to left.
+Ali's personal Quran reader: Uthmani script, Hafs. Current version: **0.9.3**. Reply to Ali in the language he writes in (mostly Arabic). The app's interface is in Arabic, right to left.
 
 ## Rules that never bend
 1. **The Quran text is sacred. Never type, edit, "fix", normalise or regenerate it.** It comes only from `source/hafs-3.0.zip` (King Fahd Complex, KFGQPC Hafs v3.0, sent by Ali), through `app/data/pages.json`. No other site, package or AI output may supply Quran text.
@@ -43,6 +43,7 @@ Tests do not see everything: also look at screenshots of the pages you changed, 
 - One tap = light highlight, tap again removes it. Long press (or right click) = bookmark / copy
 - Navigation panel under the top bar with four tabs: surah, ayah, juz, page. Ali likes it: never remove it
 - Since 0.9.0 (Ali, 2026-12-31): the same look and way of use as his other apps (Dala'il, Ali'm), which stay separate apps. Navy #1E3560 and gold #E6B85C for bars, buttons and titles, a lighter navy at night; the three page colours stay as they are. Bottom bar: menu right, home middle, saved left, sizes and icons from Dala'il. The app opens on home (`screen()`, `open()`, `home()`); both bars hide while reading down. The menu follows the finger, left opens and right closes, never in sideways flip
+- Home follows the sizes and spaces of Dala'il's home page (Ali, 2026-12-31): tall title 108 that scrolls away under a slim bar, search 50, cards 65, side margins 18
 - Back button: closes what is open, then the screen before, then home, then leaves with a second press
 - Settings in this order: appearance, font size, reading, backup, updates, about
 - Backup: one file with bookmarks, khatma, place and settings. Restoring deletes nothing, adds what is missing, and asks "mine or the file's" where khatma, place or settings differ
