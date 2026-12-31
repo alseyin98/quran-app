@@ -22,7 +22,7 @@ jobs:
           keytool -genkeypair -keystore t.keystore -storetype PKCS12 -storepass android -keypass android -alias androiddebugkey -keyalg RSA -validity 100 -dname CN=test
           sed -i "s#https://raw.githubusercontent.com/alseyin98/quran-app/live/#http://localhost:8099/#" app/index.html
           grep -c "localhost:8099" app/index.html
-          V() { sed -i -E "s/(id="ver">الإصدار )[0-9.]+[0-9]/\1$1/" app/index.html; node tools/build-android.mjs; }
+          V() { sed -i -E "s/(id=.ver.>الإصدار )[0-9.]+[0-9]/\1$1/" app/index.html; node tools/build-android.mjs; }
           export TEST_BUILD=1; mkdir updates
           V 9.0.1; cp -r live updates/good
           V 9.0.2; sed -i 's/window.AppShell?.ok()/window.AppShell.broken()/' live/app.html
