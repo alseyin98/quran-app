@@ -12,7 +12,7 @@
 
 [الإصدارات السابقة](https://github.com/alseyin98/quran-app/releases) · [سجل التغييرات](CHANGELOG.md) · [English](#english)
 
-<img src="docs/screenshots/page-white.png" width="200" alt="صفحة باللون الأبيض"> <img src="docs/screenshots/page-night.png" width="200" alt="صفحة باللون الليلي وخط المصحف المطبوع"> <img src="docs/screenshots/navigation.png" width="200" alt="لوحة التنقل"> <img src="docs/screenshots/settings.png" width="200" alt="الإعدادات">
+<img src="docs/screenshots/home.png" width="200" alt="الرئيسية"> <img src="docs/screenshots/menu.png" width="200" alt="القائمة"> <img src="docs/screenshots/page-white.png" width="200" alt="صفحة باللون الأبيض"> <img src="docs/screenshots/page-night.png" width="200" alt="صفحة باللون الليلي وخط المصحف المطبوع"> <img src="docs/screenshots/navigation.png" width="200" alt="لوحة التنقل"> <img src="docs/screenshots/settings.png" width="200" alt="الإعدادات">
 
 </div>
 
@@ -25,17 +25,18 @@
 - **الانتقال** إلى السورة أو الآية أو الجزء أو الصفحة
 - **نطاق العرض:** المصحف كاملًا، أو سورة، أو جزء، أو صفحة
 - **البحث** بالإملاء المعتاد دون تشكيل، أو برقم الآية مثل <bdi>`2:255`</bdi>
-- **علامات** للآيات والصفحات، ونسخ الآية، وحفظ آخر موضع
+- **محفوظات** للآيات والصفحات، ونسخ الآية، ومتابعة القراءة من آخر موضع
 - **الختمة والورد:** توزيع الصفحات على الأيام التي تختارها، مع زر الإتمام والتراجع
 - **خطّان:** خط حفص، وخط المصحف المطبوع
-- **ألوان الصفحة:** أبيض وورقي وليلي، وتلقائي حسب الجهاز
+- **ألوان الصفحة:** أبيض وسيبيا وليلي، وتلقائي حسب الجهاز
+- **النسخ الاحتياطي:** المحفوظات والختمة والإعدادات في ملف، مع استعادتها
 - **يعمل دون إنترنت**، والتحديث من داخل التطبيق مع إمكانية الرجوع إلى النسخة السابقة
 
 ## التثبيت
 
 1. نزّل ملف التطبيق من [هذا الرابط](https://github.com/alseyin98/quran-app/releases/latest/download/quran-app.apk)، وفيه آخر إصدار دائمًا.
 2. افتح الملف، واسمح بالتثبيت من هذا المصدر إذا طلب الهاتف ذلك.
-3. الإصدارات الجديدة تُثبَّت فوق القديمة، وتبقى العلامات.
+3. الإصدارات الجديدة تُثبَّت فوق القديمة، وتبقى المحفوظات.
 
 ## الحقوق والمصادر
 
@@ -68,9 +69,9 @@ The Quran text and the Hafs font come unmodified from the official KFGQPC Hafs v
 
 | Path | Contents |
 |---|---|
-| `app/` | The app: one HTML page, search, and the data files (text and fonts) |
+| `app/` | The app: one HTML page, search, the interface font, and the data files (text and fonts) |
 | `source/` | The official file the text and the Hafs font come from |
-| `native/` | Android parts: icon and system bar colours |
+| `native/` | Android parts: icon, system bar colours, saving the backup file |
 | `tools/` | Version bump and Android build |
 | `tests/` | Text check against the official file, browser test, Android emulator test |
 | `docs/` | Pictures used on this page |

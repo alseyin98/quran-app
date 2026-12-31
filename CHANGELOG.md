@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 (2026-12-31)
+- Same look and way of use as Ali's other apps: navy and gold, home screen, bottom bar (menu, home, saved) and a side menu that follows the finger
+- Settings as one page in the agreed order; both bars hide together while reading
+- Backup of bookmarks, khatma, place and settings to a file; restoring only adds, and asks where something differs
+- Back button: closes what is open, then home, then leaves with a second press
+- Interface font inside the app, also in the web page; icon on navy
+- Android: a new APK is needed for this version
+
 ## 0.8.1 (2026-12-31)
 - A surah, juz or page is always read by scrolling down and the scrolling ends with it, as on quran.com; sideways flip is for the whole mushaf
 

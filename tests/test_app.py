@@ -39,11 +39,15 @@ with sync_playwright() as p:
     def new(**k):
         c = b.new_context(**k); g = c.new_page(); g.errs = []
         g.on("pageerror", lambda e: g.errs.append(str(e)))
-        g.goto(URL); g.wait_for_selector("#wait", state="hidden"); return g
+        g.goto(URL); g.wait_for_selector("#wait", state="hidden"); g.click("#h-go"); return g
     # the top bar slides away while reading down; a reader brings it back by scrolling up a little
     def bar(g): g.wait_for_timeout(250); g.evaluate("document.documentElement.classList.remove('nobar')"); g.wait_for_timeout(300)
     def setting(g, box, v):
-        bar(g); g.click("#b-set"); g.click(f"#{box} [data-v='{v}']"); g.click("#d-set .x"); g.wait_for_timeout(300)
+        bar(g); go(g, "set")
+        if box in ("s-hide", "s-wake"): (g.get_attribute(f"#{box}", "aria-checked") == "true") != (v == "1") and g.click(f"#{box}")
+        else: g.click(f"#{box} [data-v='{v}']")
+        g.click("#v-set .bk"); g.wait_for_timeout(300)
+    def go(g, to): g.click("#bb-menu"); g.click(f"#side [data-go={to}]"); g.wait_for_timeout(50)
     def page(g, n, whole=True):
         bar(g); g.click("#b-nav"); g.click("#tabs [data-t=p]"); g.fill("#f1", str(n)); g.press("#f1", "Enter"); g.wait_for_timeout(300)
         if whole: setting(g, "s-mode", "all")  # choosing in the panel narrows the pages to what was chosen
@@ -81,13 +85,13 @@ with sync_playwright() as p:
     g.locator(q).first.click(); check("a tap highlights, with no menu", on() and not opened())
     r = g.locator(q).first.bounding_box(); g.mouse.move(r["x"] + r["width"] / 2, r["y"] + r["height"] / 2)
     g.mouse.down(); g.wait_for_timeout(650); g.mouse.up(); g.wait_for_timeout(150)
-    check("a long press opens the menu", opened()); g.click("#a-mark"); g.click("#b-marks")
-    check("the ayah is in the bookmarks", "البقرة" in g.inner_text("#ml")); g.click("#d-marks .x")
-    g.click("#b-search"); g.fill("#q", "وسع كرسيه"); g.wait_for_timeout(500)
+    check("a long press opens the menu", opened()); g.click("#a-mark"); g.click("#bb-saved")
+    check("the ayah is in the bookmarks", "البقرة" in g.inner_text("#ml")); g.click("#v-saved .bk")
+    go(g, "search"); g.fill("#q", "وسع كرسيه"); g.wait_for_timeout(500)
     check("search finds 2:255", "البقرة ٢٥٥" in g.inner_text("#qr")); check("no script errors", not g.errs, g.errs)
-    g.click("#d-search .x"); marked = lambda: g.locator("#book .a.mk").count() > 0
+    g.click("#v-search .bk"); marked = lambda: g.locator("#book .a.mk").count() > 0
     page(g, 2); check("a bookmarked ayah stays coloured on the page", marked())
-    g.click("#b-marks"); g.click("#ml .del"); g.click("#d-marks .x"); check("and loses the colour with its bookmark", not marked())
+    g.click("#bb-saved"); g.click("#ml .del"); g.click("#v-saved .bk"); check("and loses the colour with its bookmark", not marked())
 
     # the range shown: whole mushaf, surah, juz or page
     text = lambda g: "".join(nz(x) for x in g.evaluate("""async()=>{const b=document.getElementById('book'),o=[];for(const L of [...b.children].filter(e=>e.className.includes('leaf')&&!e.hidden)){b.scrollTop=L.offsetTop;for(let k=0;k<300&&!L.firstChild;k++)await new Promise(r=>setTimeout(r,10));o.push(...[...L.querySelectorAll('.l.t')].map(l=>l.textContent))}return o}"""))
@@ -96,7 +100,7 @@ with sync_playwright() as p:
     for s in (1, 2, 36, 113, 114):
         bar(g); g.click("#b-nav"); g.click("#tabs [data-t=s]"); g.fill("#f1", str(s)); g.press("#f1", "Enter"); g.wait_for_timeout(300); parts.append(text(g))
     check("a chosen surah shows that surah only", allt.startswith(parts[0] + parts[1]) and allt.endswith(parts[3] + parts[4]) and parts[2] in allt and all(parts), [len(x) for x in parts])
-    g.locator("#ends button").first.click(); g.wait_for_timeout(300); check("the button leads to the surah before", "١١٣" in g.inner_text("#t-sura"), g.inner_text("#t-sura"))
+    g.locator("#ends button").first.click(); g.wait_for_timeout(300); check("the button leads to the surah before", "الفلق" in g.inner_text("#t-sura"), g.inner_text("#t-sura"))
     page(g, 50, False); one = text(g); check("a chosen page shows that page only", one == "".join(nz(l[1]) for l in PAGES[49] if l[0] == "t"))
     setting(g, "s-mode", "all"); check("whole mushaf again", g.evaluate("[...document.querySelectorAll('#book .leaf')].every(e=>!e.hidden)&&!document.getElementById('ends')"))
     setting(g, "s-move", "flip"); bar(g); g.click("#b-nav"); g.click("#tabs [data-t=j]"); g.fill("#f1", "12"); g.press("#f1", "Enter"); g.wait_for_timeout(400)
@@ -110,32 +114,82 @@ with sync_playwright() as p:
 
     # the bar, the khatma and the way back
     c = b.new_context(viewport={"width": 390, "height": 800}, has_touch=True); c.clock.install(time="2027-01-10T09:00:00"); g = c.new_page(); g.errs = []
-    g.on("pageerror", lambda e: g.errs.append(str(e))); g.goto(URL); g.wait_for_selector("#wait", state="hidden")
+    g.on("pageerror", lambda e: g.errs.append(str(e))); g.goto(URL); g.wait_for_selector("#wait", state="hidden"); g.click("#h-go")
     y = lambda: g.evaluate("document.getElementById('bar').getBoundingClientRect().bottom"); wait = lambda s=1: g.clock.run_for(int(s * 1000))
     st = lambda k: g.evaluate(f"JSON.parse(localStorage.mushaf)['{k}']?.v")
     def wheel(d):
         g.mouse.move(200, 500); g.mouse.wheel(0, d); g.wait_for_timeout(250); wait(); g.wait_for_timeout(350)
-    wheel(600); check("the bar hides while reading down", y() <= 0, y()); wheel(-80); check("and returns on scrolling up", y() > 50, y())
+    low = lambda: g.evaluate("document.getElementById('bb').getBoundingClientRect().top")
+    wheel(600); check("both bars hide while reading down", y() <= 0 and low() >= 800, (y(), low())); wheel(-80); check("and return on scrolling up", y() > 50 and low() < 750, (y(), low()))
     check("the page starts below the bar", g.evaluate("(document.getElementById('book').scrollTop=0,document.querySelector('#book .l').getBoundingClientRect().top>=document.getElementById('bar').offsetHeight)"))
     chip = lambda: g.inner_text("#b-kh")
-    g.click("#b-kh"); g.click("#kb .btn.main"); check("30 days: about 20 pages a day", "١ إلى ٢٠" in g.inner_text("#kb") and chip() == "الورد ١–٢٠", chip())
+    check("no khatma, no chip in the bar", not g.is_visible("#b-kh"))
+    go(g, "kh"); g.click("#kb .btn.main"); check("30 days: about 20 pages a day", "١ إلى ٢٠" in g.inner_text("#kb") and chip() == "الورد ١–٢٠", chip())
     g.click("#kb .btn.main"); page(g, 20); check("the last page of the day offers the button", g.locator("#book .pn button").count() == 1)
     g.locator("#book .pn button").click(); check("done for today", chip() == "الورد ✓" and st("kpage") == 20 and not g.locator("#book .pn button").count(), chip())
     g.click("#b-kh"); g.click("#kb >> text=تراجع عن آخر"); check("undo", st("kpage") == 0 and chip() == "الورد ١–٢٠", chip())
-    g.click("#kb >> text=أتممت ورد اليوم"); g.click("#d-kh .x"); g.clock.fast_forward("24:00:00"); g.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    g.click("#kb >> text=أتممت ورد اليوم"); g.click("#v-kh .bk"); g.clock.fast_forward("24:00:00"); g.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
     check("the next day has the next pages", chip() == "الورد ٢١–٤٠", chip())
     g.clock.fast_forward("48:00:00"); g.click("#b-kh"); check("missed days are added", "٢١ إلى ٨١" in g.inner_text("#kb"), g.inner_text("#kb"))
-    g.click("#kb >> text=عُد إلى المقدار"); check("and can be spread out again", chip() == "الورد ٢١–٤٠", chip()); g.click("#d-kh .x")
+    g.click("#kb >> text=عُد إلى المقدار"); check("and can be spread out again", chip() == "الورد ٢١–٤٠", chip()); g.click("#v-kh .bk")
     tot = g.evaluate("""()=>{const B=t=>[...document.querySelectorAll('#kb button')].find(b=>b.textContent.startsWith(t));document.getElementById('b-kh').click();let n=0;
       for(;n<99;n++){const b=B('أتممت');if(!b)break;b.click()}const s=JSON.parse(localStorage.mushaf);return [n,s.kpage.v,s.kcount.v]}""")
-    check("the khatma ends at page 604 and is counted once", tot[1:] == [604, 1] and tot[0] == 29, tot); g.click("#d-kh .x")
+    check("the khatma ends at page 604 and is counted once", tot[1:] == [604, 1] and tot[0] == 29, tot); g.click("#v-kh .bk")
 
     page(g, 100); wait(20); g.evaluate("document.getElementById('book').scrollTop+=60"); g.wait_for_timeout(200); wait(20); here = st("pos")
     page(g, 400, False); check("a jump offers the way back", g.is_visible("#back") and "١٠٠" in g.inner_text("#back"), g.inner_text("#back"))
     wait(5); check("a short look does not replace the place", st("pos") == here == 99, (st("pos"), here))
     g.click("#back"); check("and the range is the whole mushaf again", st("set-scope") == "all", st("set-scope")); check("the way back works", "١٠٠" in g.inner_text("#t-page"), g.inner_text("#t-page"))
     page(g, 400); wait(16); check("after 15 seconds the new place is kept", st("pos") == 399, st("pos"))
-    g.click("#view [data-v=verse]"); wheel(700); check("ayah view: the bar hides too", y() <= 0, y()); bar(g); setting(g, "s-hide", "0"); wheel(700); check("a fixed bar stays", y() > 50, y())
+    g.click("#view"); wheel(700); check("ayah view: the bar hides too", y() <= 0, y()); bar(g); setting(g, "s-hide", "0"); wheel(700); check("a fixed bar stays", y() > 50, y())
     check("no script errors in the new parts", not g.errs, g.errs)
+
+    # home, menu, back button, backup
+    c = b.new_context(viewport={"width": 390, "height": 800}, has_touch=True, accept_downloads=True); g = c.new_page(); g.errs = []
+    g.on("pageerror", lambda e: g.errs.append(str(e)))
+    g.add_init_script("window.L=[];window.Capacitor={Plugins:{App:{addListener:(n,f)=>{window.back=f},exitApp:()=>L.push('exit')}}}")
+    g.goto(URL); g.wait_for_selector("#wait", state="hidden")
+    seen = lambda: g.evaluate("[...document.querySelectorAll('.scr')].filter(e=>!e.hidden).map(e=>e.id).join()"); back = lambda: (g.evaluate("back()"), g.wait_for_timeout(350))
+    menu = lambda: g.evaluate("document.getElementById('side').getBoundingClientRect().left") < 390
+    st = lambda k: g.evaluate(f"JSON.parse(localStorage.mushaf||'{{}}')['{k}']?.v")
+    check("the app opens on home, with 114 surahs", seen() == "v-home" and g.locator("#h-s .it").count() == 114)
+    back(); check("back on home warns first", g.evaluate("L.length") == 0 and "مرة ثانية" in g.inner_text("#toast")); back(); check("a second press leaves", g.evaluate("L.join()") == "exit")
+    s = c.new_cdp_session(g)
+    def swipe(x0, x1, y0=400, y1=400):
+        s.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x0, "y": y0}]})
+        for k in range(1, 9): s.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x0 + (x1 - x0) * k / 8, "y": y0 + (y1 - y0) * k / 8}]}); g.wait_for_timeout(16)
+        s.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}); g.wait_for_timeout(500)
+    swipe(330, 90); check("a swipe to the left opens the menu", menu()); swipe(120, 360); check("a swipe to the right closes it", not menu())
+    swipe(90, 330); check("the wrong direction opens nothing", not menu()); g.click("#h-go"); check("continue reading, one tap", seen() == "")
+    swipe(330, 90); check("the menu opens over the page too", menu()); back(); check("back closes the menu", not menu() and seen() == "")
+    swipe(300, 250, 600, 200); check("a slanted scroll does not open it", not menu())
+    setting(g, "s-move", "flip"); swipe(330, 90); check("sideways flip keeps its own swipe", not menu()); setting(g, "s-move", "scroll")
+    go(g, "set"); g.click("#v-set [data-go=about]"); back(); a1 = seen(); back(); a2 = seen(); back(); check("back: about, settings, reader, home", (a1, a2, seen()) == ("v-set", "", "v-home"), (a1, a2, seen()))
+    g.click("#v-home [data-nav=j]"); check("the panel opens from home at the juz", g.is_visible("#d-nav") and g.get_attribute("#tabs [data-t=j]", "aria-pressed") == "true"); back(); check("back closes the panel", not g.is_visible("#d-nav") and seen() == "v-home")
+    order = g.evaluate("[...document.querySelectorAll('#v-set .hh')].map(e=>e.textContent)"); check("settings in the agreed order", order == ["المظهر", "حجم الخط", "القراءة", "النسخ الاحتياطي", "التحديثات", "عن التطبيق"], order)
+    dark = lambda: g.evaluate("getComputedStyle(document.documentElement).colorScheme")
+    g.click("#bb-menu"); g.click("#m-night"); d1 = dark(); g.click("#m-night"); check("night switch in the menu, and back", (d1, dark()) == ("dark", "light") and st("set-paper") == "auto", (d1, dark(), st("set-paper"))); g.click("#m-x"); g.wait_for_timeout(350)
+    check("the interface font comes from the app", g.evaluate("[...document.fonts].filter(f=>f.family.includes('Plex')&&f.status==='loaded').length>0&&performance.getEntriesByType('resource').every(r=>r.name.startsWith(location.origin))"))
+    put = lambda o: g.evaluate("""o=>{const m=JSON.parse(localStorage.mushaf||'{}');for(const k in o)m[k]={v:o[k],at:1000};localStorage.mushaf=JSON.stringify(m)}""", o)
+    fresh = lambda: (g.reload(), g.wait_for_selector("#wait", state="hidden"))
+    put({"p9": 1, "a261": 1, "a0": 1, "pos": 41, "apos": 261, "kplan": 30, "kdays": 30, "kstart": 20000, "kbase": 0, "kpage": 40, "kprev": -1, "kpos": -1, "kfin": 0, "kcount": 1, "set-paper": "sepia", "set-fs": 40}); fresh()
+    go(g, "set")
+    with g.expect_download() as d: g.click("#b-save")
+    f = d.value.path(); j = json.loads(Path(f).read_text(encoding="utf-8")); check("a backup file is saved", d.value.suggested_filename.startswith("quran-backup-") and {"p9", "a261", "kpage", "pos", "set-fs"} <= set(j["data"]) and "لم تُحفظ" not in g.inner_text("#b-last"), j)
+    check("it holds no Quran text", not any(chr(0x6dd) in str(v) for v in j["data"].values()))
+    def load(text): g.set_input_files("#b-file", {"name": "b.json", "mimeType": "application/json", "buffer": text.encode()}); g.wait_for_timeout(300)
+    text = json.dumps(j); load("{}"); check("a strange file is refused", not g.is_visible("#d-res") and "ليس نسخة" in g.inner_text("#toast"))
+    g.evaluate("localStorage.clear()"); fresh(); go(g, "set"); load(text); check("on an empty phone nothing is asked", g.locator("#r-body .seg").count() == 0, g.inner_text("#r-body")); g.click("#r-ok")
+    check("everything comes back", [st(k) for k in ("p9", "a261", "a0", "kpage", "kcount", "set-fs")] == [1, 1, 1, 40, 1, 40] and dark() == "light" and g.evaluate("document.documentElement.dataset.paper") == "sepia")
+    g.evaluate("localStorage.clear()"); put({"p100": 1, "a0": 0, "pos": 300, "apos": -1, "kplan": 60, "kdays": 60, "kstart": 20001, "kbase": 0, "kpage": 10, "kprev": -1, "kpos": -1, "set-paper": "day"}); fresh(); go(g, "set"); load(text)
+    check("khatma, place and settings are asked about", g.locator("#r-body .seg").count() == 3, g.inner_text("#r-body")); g.click("#r-ok")
+    check("mine stay unless chosen, bookmarks are added", [st(k) for k in ("p100", "p9", "a0", "a261", "kpage", "pos", "set-paper")] == [1, 1, 1, 1, 10, 300, "day"], [st(k) for k in ("p100", "p9", "a0", "a261", "kpage", "pos", "set-paper")])
+    g.click("#b-undo"); check("undo takes the added ones away again", [st(k) or 0 for k in ("p100", "p9", "a0", "a261")] == [1, 0, 0, 0])
+    load(text); g.locator("#r-body .seg").first.locator("button").last.click(); g.locator("#r-body .seg").nth(1).locator("button").last.click(); g.click("#r-ok")
+    check("chosen from the file: khatma and place", [st(k) for k in ("kpage", "kplan", "pos", "apos", "set-paper")] == [40, 30, 41, 261, "day"]); g.click("#b-undo")
+    check("and back again", [st(k) for k in ("kpage", "kplan", "pos", "set-paper")] == [10, 60, 300, "day"])
+    bad = json.loads(text); bad["data"].update({"p700": {"v": 1, "at": 1}, "a5": {"v": "<b>", "at": 1}, "kpage": {"v": 9999, "at": 1}, "__proto__x": {"v": 1, "at": 1}, "set-fs": {"v": 999, "at": 1}}); load(json.dumps(bad)); g.click("#r-ok")
+    check("wrong values in a file are left out", st("p700") is None and st("a5") is None and st("kpage") == 10 and st("p9") == 1)
+    check("no script errors in the new screens", not g.errs, g.errs)
     b.close()
 print("\nALL PASSED" if not fails else f"\n{len(fails)} FAILED"); sys.exit(bool(fails))

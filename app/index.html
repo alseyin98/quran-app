@@ -3,22 +3,28 @@
 <head>
 <meta charset="utf-8">
 <title>Quran App</title>
-<meta name="claude:search" content="قارئ للقرآن الكريم بالرسم العثماني برواية حفص: 604 صفحات سطرًا بسطر بتمرير متصل أو تقليب، بخط حفص أو بخط المصحف المطبوع، وعرض آية آية بخط مكبّر. لوحة تنقل بالسورة والآية والجزء والصفحة، وبحث وعلامات وحفظ آخر موضع ووضع ليلي. Quran reader app, mushaf view and verse by verse, Uthmani script, Hafs, clean white layout.">
+<meta name="claude:search" content="قارئ للقرآن الكريم بالرسم العثماني برواية حفص: 604 صفحات سطرًا بسطر، بخط حفص أو بخط المصحف المطبوع، وعرض آية آية بخط مكبّر. صفحة رئيسية فيها متابعة القراءة وورد اليوم، وقائمة جانبية، ولوحة تنقل بالسورة والآية والجزء والصفحة، وبحث ومحفوظات وختمة ونسخ احتياطي ووضع ليلي. Quran reader app, mushaf view and verse by verse, Uthmani script, Hafs, navy and gold.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
 <style>
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-200B,U+2013-203A,U+2044,U+2122}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;src:url(fonts/ibm-plex-sans-arabic-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+2000-200B,U+2013-203A,U+2044,U+2122}
 @font-face{font-family:Hafs;src:url(data/kfgqpc-hafs-v30.ttf);font-display:block}
-/* written out twice, not with light-dark(): older phone browsers do not know it and show see-through panels */
-:root{color-scheme:light;--bg:#fff;--panel:#f1f5f6;--ink:#10242b;--soft:#56686e;--line:#e1e8ea;--acc:#0b6477;--on:#fff;--sel:#f6dfa6;--keep:#fbf0d3;--gold:#80600f;--mark:#c2185b}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light],[data-paper=day],[data-paper=sepia]){color-scheme:dark;--bg:#13181b;--panel:#273136;--ink:#e9ecea;--soft:#9dabb0;--line:#2c363b;--acc:#74c6d5;--on:#0c1a1e;--sel:#5b4719;--keep:#352c17;--gold:#e6b85c;--mark:#ff7aa8}}
-:root[data-theme=dark]:not([data-paper=day],[data-paper=sepia]),:root[data-paper=night]{color-scheme:dark;--bg:#13181b;--panel:#273136;--ink:#e9ecea;--soft:#9dabb0;--line:#2c363b;--acc:#74c6d5;--on:#0c1a1e;--sel:#5b4719;--keep:#352c17;--gold:#e6b85c;--mark:#ff7aa8}
-:root[data-paper=sepia]{--bg:#f9f0df;--panel:#f0e4cb;--ink:#2b2017;--soft:#6d5846;--line:#e2d2b3;--acc:#7a4f2c;--sel:#eac47c;--keep:#f3ddb0;--gold:#76500f}
+/* --bg --ink --panel --line --sel --keep belong to the mushaf page and its three colours: leave them.
+   --bar --acc --tint --card --pg --bb belong to bars, menus and buttons (navy #1E3560 and gold #E6B85C, the same in Ali's apps).
+   written out twice, not with light-dark(): older phone browsers do not know it and show see-through panels */
+:root{color-scheme:light;--bg:#fff;--panel:#f1f5f6;--ink:#10242b;--soft:#56686e;--line:#e1e8ea;--sel:#f6dfa6;--keep:#fbf0d3;--gold:#80600f;--mark:#c2185b;--bar:#1e3560;--acc:#1e3560;--on:#fff;--tint:#eef1f7;--edge:#dfe4ee;--card:#fff;--pg:#f7f8fb;--bb:#fff;--off:#8b93a5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light],[data-paper=day],[data-paper=sepia]){color-scheme:dark;--bg:#13181b;--panel:#273136;--ink:#e9ecea;--soft:#9dabb0;--line:#2c363b;--sel:#5b4719;--keep:#352c17;--gold:#e6b85c;--mark:#ff7aa8;--bar:#1a2c4e;--acc:#a9c1f0;--on:#0f1b33;--tint:#273136;--edge:#2c363b;--card:#1b2226;--pg:#13181b;--bb:#1b2226;--off:#66737b}}
+:root[data-theme=dark]:not([data-paper=day],[data-paper=sepia]),:root[data-paper=night]{color-scheme:dark;--bg:#13181b;--panel:#273136;--ink:#e9ecea;--soft:#9dabb0;--line:#2c363b;--sel:#5b4719;--keep:#352c17;--gold:#e6b85c;--mark:#ff7aa8;--bar:#1a2c4e;--acc:#a9c1f0;--on:#0f1b33;--tint:#273136;--edge:#2c363b;--card:#1b2226;--pg:#13181b;--bb:#1b2226;--off:#66737b}
+:root[data-paper=sepia]{--bg:#f9f0df;--panel:#f0e4cb;--ink:#2b2017;--soft:#6d5846;--line:#e2d2b3;--sel:#eac47c;--keep:#f3ddb0;--gold:#76500f;--tint:#f0e4cb;--edge:#e2d2b3;--card:#fdf8ec;--pg:#f9f0df;--bb:#f9f0df;--off:#9a8b77}
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif;display:flex;flex-direction:column;overflow:hidden;padding:0 var(--sr) calc(56px + var(--sb)) var(--sl)}
 button,input{font:inherit;color:inherit}
-button{min-height:44px;border:0;background:none;cursor:pointer;padding:0}
-svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+button{min-height:44px;border:0;background:none;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -26,38 +32,46 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 </head>
 <body>
 <style>
-#bar{position:relative;border-bottom:1px solid var(--line)}
-.r{display:flex;align-items:center;justify-content:space-between;max-width:900px;margin:auto;padding:0 12px}
-.r1{color:var(--soft);font-size:14px}
-#mark{display:flex;align-items:center;gap:6px;min-height:36px}
-#mark svg{width:18px;height:18px}
-#mark.on{color:var(--mark)}#mark.on svg{fill:currentColor}
-#b-nav{display:flex;align-items:center;gap:6px;font-weight:600;font-size:17px;white-space:nowrap}
+/* top bar of every screen: 56 points under the phone's own bar */
+.hd{height:calc(56px + var(--st));padding:var(--st) 4px 0;background:var(--bar);color:#fff;flex:none}
+.hd :focus-visible{outline-color:#fff}
+#bar{position:relative;display:grid;grid-template-columns:112px 1fr 112px;align-items:center;margin-inline:calc(-1*var(--sr)) calc(-1*var(--sl));z-index:2}
+#mark{display:flex;align-items:center;gap:7px;min-height:52px;padding-inline:8px 4px;font-size:12.5px;line-height:1.4;text-align:start}
+#mark b{display:block;font-weight:400;white-space:nowrap}
+#mark.on{color:#e6b85c}#mark.on svg{fill:currentColor}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#b-nav{display:flex;align-items:center;gap:5px;font-weight:600;font-size:17px;line-height:1.3;min-height:44px;padding:0 8px;white-space:nowrap}
+.mid:has(#b-kh:not([hidden])) #b-nav{min-height:31px}
 #b-nav svg{width:16px;height:16px;transition:transform .2s}#b-nav[aria-expanded=true] svg{transform:rotate(180deg)}
-.tools{display:flex;align-items:center}
-.ic{width:42px;display:grid;place-items:center;color:var(--acc)}
-.seg{display:flex;background:var(--panel);border-radius:99px;padding:3px}
-.seg button{border-radius:99px;flex:1;color:var(--soft);min-height:40px;padding:0 10px}
-.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 3px #0003}
-#view{margin-inline-end:4px}#view button{width:44px;min-height:36px;padding:0;display:grid;place-items:center}#view button[aria-pressed=true]{color:var(--acc)}
-#b-kh{min-height:36px;color:var(--gold);font-weight:600;padding:0 10px;white-space:nowrap}
-.over #bar{position:absolute;top:var(--st);left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px);z-index:2;background:var(--bg);transition:transform .22s ease-out}
-.over.nobar #bar{transform:translateY(calc(-100% - var(--st) - 4px))}
-#prog{position:absolute;bottom:-2px;inset-inline-start:0;height:3px;background:var(--acc);width:0}
+#b-kh{min-height:24px;color:#e6b85c;font-weight:600;font-size:12.5px;line-height:1.3;padding:0 14px 4px;white-space:nowrap}
+#view{justify-self:end;width:52px;height:52px;display:grid;place-items:center}#view svg{width:24px;height:24px}
+.over{--room:0px}.over body{padding-bottom:var(--sb)}
+.over #bar{position:absolute;top:0;left:0;right:0;margin:0;transition:transform .22s ease-out}
+.over.nobar #bar{transform:translateY(calc(-100% - 4px))}
+#prog{position:absolute;bottom:0;inset-inline-start:0;height:3px;background:#e6b85c;width:0}
+/* bottom bar: the same place, height and signs as in Dala'il */
+#bb{position:fixed;inset:auto 0 0;z-index:20;background:var(--bb);border-top:1px solid var(--edge);box-shadow:0 -2px 10px #14234612;padding-bottom:var(--sb);transition:transform .22s ease,visibility .22s}
+#bb div{display:grid;grid-template-columns:repeat(3,1fr);max-width:560px;height:56px;margin:auto}
+#bb button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--acc);font-size:12px;line-height:1.3}
+#bb svg{width:25px;height:25px}
+#bb [aria-current]{font-weight:600;box-shadow:inset 0 3px var(--acc)}#bb [aria-current] svg{fill:var(--tint)}
+#bb button:active{background:var(--tint)}
+.over.nobar #bb{transform:translateY(110%);visibility:hidden}
+.seg{display:flex;background:var(--tint);border-radius:99px;padding:3px}
+.seg button{border-radius:99px;flex:1;color:var(--soft);min-height:40px;padding:0 6px}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--on);font-weight:600}
 </style>
-<header id="bar">
-<div class="r r1"><button id="mark" aria-pressed="false" aria-label="علّم الصفحة"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg><span id="t-page">صفحة ١</span></button><button id="b-kh" aria-haspopup="dialog">الختمة</button><span id="t-juz">الجزء ١</span></div>
-<div class="r"><button id="b-nav" aria-haspopup="dialog" aria-expanded="false"><span id="t-sura">الفاتحة</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
-<div class="tools"><div class="seg" id="view"><button data-v="page" aria-label="عرض صفحات المصحف" title="المصحف"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/></svg></button><button data-v="verse" aria-label="عرض آية آية" title="آية آية"><svg viewBox="0 0 24 24"><path d="M4 6h16M8 10h12M4 15h16M8 19h12"/></svg></button></div>
-<button class="ic" id="b-search" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button>
-<button class="ic" id="b-marks" aria-label="علاماتي"><svg viewBox="0 0 24 24"><path d="M4 7h10v14l-5-4-5 4zM8 3h12v14"/></svg></button>
-<button class="ic" id="b-set" aria-label="إعدادات العرض"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div></div>
+<header id="bar" class="hd">
+<button id="mark" aria-pressed="false" aria-label="احفظ الصفحة"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h11V20.5L12 16.3 6.5 20.5z"/></svg><span><b id="t-page">صفحة ١</b><b id="t-juz">الجزء ١</b></span></button>
+<div class="mid"><button id="b-nav" aria-haspopup="dialog" aria-expanded="false"><span id="t-sura">الفاتحة</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><button id="b-kh" hidden></button></div>
+<button id="view"></button>
 <div id="prog"></div>
 </header>
 <style>
-#book,#verses{flex:1;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;outline:0;position:relative}
+#book,#verses{flex:1;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;outline:0;position:relative;touch-action:pan-y pinch-zoom}
+.over #book{padding-bottom:64px}
 #book{scrollbar-gutter:stable}
-#book.h{scrollbar-gutter:auto;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#book.h{touch-action:auto;scrollbar-gutter:auto;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 #book.h::-webkit-scrollbar{display:none}
 .leaf{contain:strict}
 .h .leaf{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always}
@@ -83,12 +97,12 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .pn{display:flex;align-items:center;gap:14px;color:var(--soft);font-size:15px;height:44px;margin:auto}
 .pn button{color:var(--gold);font-weight:600;min-height:40px;padding:0 14px;border-radius:99px;background:var(--keep)}
 .pn::before,.pn::after{content:"";flex:1;border-top:1px solid var(--line)}
-#wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:var(--bg);gap:12px;padding:24px}
+#wait{position:fixed;inset:0;z-index:40;display:grid;place-content:center;text-align:center;background:var(--bg);gap:12px;padding:24px}
 #wait progress{width:220px;accent-color:var(--acc)}
 </style>
 <main id="book" tabindex="0" aria-label="صفحات المصحف"></main>
 <style>
-#verses{padding:12px 14px 40px}
+#verses{padding:12px 14px 40px}.over #verses{padding-bottom:104px}
 #verses>*{max-width:760px;margin-inline:auto}
 .card{background:var(--panel);border-radius:18px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .card b{font:400 32px/1.8 Hafs}.card span{color:var(--soft);font-size:15px;text-align:left}
@@ -100,88 +114,143 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .vh span{background:var(--panel);border-radius:99px;padding:2px 12px;margin-inline-end:auto}
 .vh{min-height:36px}.vh svg{width:20px;height:20px;color:var(--mark);fill:currentColor}
 .end{display:flex;gap:10px;padding-top:24px}
-.btn{flex:1;border-radius:99px;background:var(--panel);padding:0 16px}
+.btn{flex:1;border-radius:99px;background:var(--tint);color:var(--acc);font-weight:600;padding:0 16px}
 .btn.main{background:var(--acc);color:var(--on);font-weight:600}
 #ends{flex:none;width:calc(100% - 20px);max-width:640px;margin:0 auto;padding:8px 0 28px}
 </style>
 <main id="verses" tabindex="0" aria-label="آيات السورة" hidden></main>
-<div id="wait" role="status"><b>مصحف المدينة</b><span id="msg">جارٍ تحميل المصحف…</span><progress id="load" max="100" value="0"></progress></div>
+<div id="wait" role="status"><b>القرآن الكريم</b><span id="msg">جارٍ تحميل المصحف…</span><progress id="load" max="100" value="0"></progress></div>
 <style>
-dialog{border:0;padding:0;background:var(--bg);color:var(--ink);max-width:none;max-height:none}
-dialog::backdrop{background:#0008}
-.side{margin-block:0;margin-inline:0 auto;width:min(92%,420px);height:100%}
-#scrim{position:fixed;inset:var(--top) 0 0;z-index:4}
-#d-nav{position:fixed;inset:var(--top) 0 0 auto;height:auto;margin:0;z-index:5;border-inline-end:1px solid var(--line);animation:drop .18s ease-out}
+dialog{border:0;padding:0;background:var(--pg);color:var(--ink);max-width:none;max-height:none}
+dialog::backdrop{background:#0b142873}
+#scrim{position:fixed;inset:var(--top) 0 var(--bh);z-index:24;background:#0b142840}
+#d-nav{position:fixed;inset:var(--top) 0 var(--bh) auto;height:auto;margin:0;width:min(92%,420px);z-index:25;border-inline-end:1px solid var(--edge);animation:drop .18s ease-out}
+:root{--top:calc(56px + var(--st));--bh:calc(56px + var(--sb))}
+/* the phone's keyboard needs the room of the bottom bar */
+.kbd{--bh:0px}.kbd #bb{display:none}
 @keyframes drop{from{opacity:0;transform:translateY(-8px)}}
-#tabs{padding:4px}
-#tabs button{position:relative;padding:0;min-height:40px;font-weight:400;font-size:16px}
-#tabs button+button::before{content:"";position:absolute;inset-inline-start:0;top:12px;bottom:12px;border-inline-start:1px solid color-mix(in srgb,var(--soft) 45%,transparent)}
-#tabs button[aria-pressed=true]::before,#tabs button[aria-pressed=true]+button::before{display:none}
-#d-nav .it{border-radius:14px}#d-nav .it[aria-current]{background:var(--panel)}
-.sheet{margin:auto auto 0;width:100%;max-width:620px;border-radius:20px 20px 0 0}
+#tabs button{font-size:16px}
+#d-nav .it{border-radius:14px}#d-nav .it[aria-current]{background:var(--tint);color:var(--acc)}
+.sheet{margin:auto auto 0;width:100%;max-width:620px;max-height:90%;overflow-y:auto;border-radius:20px 20px 0 0}
 .in{height:100%;display:flex;flex-direction:column;padding:12px 14px 14px;gap:10px}
+.sheet .in{height:auto;padding-bottom:calc(16px + var(--sb))}
 .in header{display:flex;align-items:center;gap:6px}
 .in header .seg{flex:1}
 h2{margin:0;font-size:19px;flex:1}
 .x{width:44px;display:grid;place-items:center;flex:none}
-input[type=text],input[type=search]{width:100%;height:46px;border:1px solid transparent;border-radius:14px;background:var(--panel);padding:0 14px}
+input[type=text],input[type=search]{width:100%;height:46px;border:1px solid var(--edge);border-radius:14px;background:var(--card);padding:0 14px}
 input::placeholder{color:var(--soft);opacity:1}
-input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 .cols{flex:1;display:grid;grid-template-columns:1fr;gap:10px;min-height:0}
 .cols.two{grid-template-columns:3fr 2fr}
 .col{display:flex;flex-direction:column;gap:8px;min-height:0}
 .list{flex:1;overflow-y:auto;scrollbar-width:thin}
 .it{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border-radius:12px;padding:8px 12px;min-height:46px}
-.it:hover{background:var(--panel)}.it[aria-current]{background:var(--sel);font-weight:600}
+.it:hover{background:var(--tint)}.it[aria-current]{background:var(--sel);font-weight:600}
 .it i{font-style:normal;min-width:28px}.it span{flex:1}.it small{color:var(--soft);font-size:13px;font-weight:400}
 .two .it i{min-width:22px}
-.q{display:block;border-bottom:1px solid var(--line);border-radius:0;padding:10px 4px}.q span{display:block;font:23px/1.9 Hafs}
-.bm{display:flex;align-items:center}.del{color:var(--mark);padding:0 12px}
+.q{display:block;border-bottom:1px solid var(--edge);border-radius:0;padding:10px 4px}.q span{display:block;font:23px/1.9 Hafs}
+.bm{display:flex;align-items:center}.bm+.bm{border-top:1px solid var(--edge)}.del{color:var(--mark);padding:0 12px}
 .note{color:var(--soft);margin:0;font-size:14px}
 .set{display:grid;gap:8px}.set b{font-weight:600}
 #prev{font-family:Hafs;text-align:center;line-height:1.9;margin:0;white-space:nowrap;overflow:hidden}
-#toast{border:0;position:fixed;inset:auto 0 calc(28px + var(--sb));margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 20px}
-#back{position:fixed;inset:auto 0 calc(20px + var(--sb));z-index:3;margin:auto;width:max-content;max-width:90%;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:0 20px;box-shadow:0 4px 18px #0003;font-weight:600}
-#kb{display:grid;gap:16px;align-content:start}#kb .btn{flex:none;min-height:48px}#kb h3{margin:0;font-size:22px;font-weight:600}#kb .w{background:var(--keep);border-radius:18px;padding:16px 18px;display:grid;gap:4px}
-#kb progress{width:100%;height:8px;accent-color:var(--gold)}#kb .seg button{padding:0 4px}#kb input{text-align:center}
+#toast{border:0;position:fixed;inset:auto 0 calc(72px + var(--sb));margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 20px}
+#back{position:fixed;inset:auto 0 calc(72px + var(--sb));z-index:3;margin:auto;width:max-content;max-width:90%;background:var(--card);color:var(--acc);border:1px solid var(--edge);border-radius:99px;padding:0 20px;box-shadow:0 4px 18px #0003;font-weight:600}
+#kb{display:grid;gap:16px;align-content:start}#kb .btn{flex:none;min-height:48px}#kb h3{margin:0;font-size:22px;font-weight:600}#kb .w{background:var(--keep);border-radius:14px;padding:16px 18px;display:grid;gap:4px}
+progress{accent-color:var(--gold)}#kb progress,.c progress{width:100%;height:8px}#kb .seg button{padding:0 4px}#kb input{text-align:center}
 .lnk{color:var(--soft);text-decoration:underline;text-underline-offset:4px}
-/* room for the phone's own bars; zero in a browser */
-:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
-body{padding:var(--st) env(safe-area-inset-right,0px) var(--sb) env(safe-area-inset-left,0px)}
-.side:not(#d-nav) .in{padding-top:calc(12px + var(--st))}.in{padding-bottom:calc(14px + var(--sb))}
-#u-bar{position:fixed;inset:auto 12px calc(16px + var(--sb));z-index:3;max-width:480px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 4px 18px #0003}
+#u-bar{position:fixed;inset:auto 12px calc(72px + var(--sb));z-index:22;max-width:480px;margin:auto;background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:12px 14px;box-shadow:0 4px 18px #0003}
 #u-bar p{margin:0 0 8px}#u-bar div{display:flex;gap:10px}
-#u-bar .btn:not(.main){background:var(--bg)}
 .btn:disabled{opacity:.6}
+/* screens lie over the reader, which keeps its place under them */
+.scr{position:fixed;inset:0;z-index:10;background:var(--pg);display:flex;flex-direction:column}
+.th{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;padding-inline:calc(4px + var(--sr)) calc(4px + var(--sl))}
+.th h1{margin:0;font-size:18px;font-weight:600;text-align:center}.th button{width:52px;height:52px;display:grid;place-items:center}
+.bd{flex:1;overflow-y:auto;scrollbar-width:thin;padding:14px calc(16px + var(--sr)) calc(var(--bh) + 16px) calc(16px + var(--sl))}
+.bd>*{max-width:620px;margin-inline:auto}
+.hd,.bd,#bb,#side,#shade{touch-action:pan-y pinch-zoom}
+.hh{color:var(--acc);font-weight:600;font-size:15px;line-height:1.5;margin:18px auto 8px;padding-inline:4px}.bd>.hh:first-child{margin-top:0}
+.c{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:4px 14px;margin-bottom:12px}
+.c small{display:block;color:var(--soft);font-size:13px;line-height:1.5}
+.rw{display:block;width:100%;text-align:start;padding:10px 0}.rw+.rw{border-top:1px solid var(--edge)}.rw>.seg{margin:6px 0 4px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}.row>span:first-child{flex:1}.row>svg{color:var(--acc)}
+.two2{display:flex;gap:10px;padding:8px 0 10px}
+.tg::after{content:"";flex:none;width:46px;height:27px;border-radius:99px;background:radial-gradient(circle at calc(100% - 13.5px) 50%,#fff 10px,#fff0 10.8px) var(--off);transition:background-color .15s}
+.tg[aria-checked=true]::after{background:radial-gradient(circle at 13.5px 50%,var(--on) 10px,transparent 10.8px) var(--acc)}
+.rd{width:44px;height:44px;border:1.5px solid var(--acc);border-radius:50%;display:grid;place-items:center;color:var(--acc);flex:none}
+.rd:disabled{opacity:.4}#n-fs{min-width:28px;text-align:center}
+.big{display:block;width:100%;max-width:620px;margin:0 auto 12px;background:var(--acc);color:var(--on);border-radius:14px;padding:12px 16px;text-align:start;line-height:1.6}
+.big b{display:block;font-size:20px;font-weight:600}.big small{font-size:13.5px}
+.find{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:12px;padding:0 16px;min-height:48px;background:var(--card);border:1px solid var(--edge);border-radius:99px;color:var(--soft)}.find svg{color:var(--acc)}
+.gold{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:12px;padding:0 14px;min-height:52px;background:var(--keep);border-inline-start:5px solid #e6b85c;border-radius:14px;text-align:start}.gold svg,.gold b{color:var(--gold)}.gold span{flex:1}
+.ti{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ti button{background:var(--tint);color:var(--acc);font-weight:600;border-radius:12px;font-size:15px}
+#h-s .it{border-radius:0;padding-inline:0;min-height:50px}#h-s .it+.it{border-top:1px solid var(--edge)}
+/* side menu */
+#shade{position:fixed;inset:0;z-index:30;background:#0b1428;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#side{position:fixed;inset:0 0 0 auto;width:min(310px,84vw);z-index:31;background:var(--pg);overflow-y:auto;overscroll-behavior:contain;transform:translate3d(100%,0,0);visibility:hidden;transition:transform .3s cubic-bezier(.22,.8,.24,1),visibility .3s;padding-bottom:calc(12px + var(--sb));font-size:17px}
+.menu #side{transform:none;visibility:visible}.menu #shade{opacity:.45;visibility:visible}
+#side .hd{display:flex;align-items:center;justify-content:space-between;padding-inline:16px 4px;position:sticky;top:0;font-weight:600;font-size:18px}
+.lk{display:flex;align-items:center;gap:12px;width:100%;padding:0 16px;min-height:50px;text-align:start}.lk svg{width:23px;height:23px;color:var(--acc)}.lk:active,.lk:hover{background:var(--tint)}
+.gp{color:var(--soft);font-size:13px;padding:12px 16px 4px;border-top:1px solid var(--edge)}#side .ti{padding:6px 16px 14px}
+#side .row{width:100%;padding:0 16px;text-align:start;border-top:1px solid var(--edge)}#side .row+.lk{border-top:1px solid var(--edge)}
 </style>
-<div id="u-bar" role="status" hidden><p id="u-new"></p><div><button class="btn main" id="u-now">تحديث</button><button class="btn" id="u-later">لاحقًا</button></div><button class="lnk" id="u-skip">لا تُظهر هذا الإصدار مرة أخرى</button></div>
+<div id="u-bar" role="status" hidden><p id="u-new"></p><div><button class="btn main" id="u-now">تحديث</button><button class="btn" id="u-later">لاحقًا</button></div><button class="lnk" id="u-skip">لا تُظهر مرة أخرى</button></div>
 <button id="back" hidden></button>
+
+<section class="scr" id="v-home" aria-label="الرئيسية" hidden><header class="hd th"><span></span><h1>القرآن الكريم</h1><span></span></header><div class="bd">
+<button class="find" data-go="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>ابحث في المصحف</button>
+<button class="big" id="h-go"><small>تابع القراءة</small><b></b><small></small></button>
+<div class="c" id="h-kh"></div>
+<button class="gold" data-go="saved"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h11V20.5L12 16.3 6.5 20.5z"/></svg><span>المحفوظات</span><b id="h-n"></b></button>
+<div class="hh">الانتقال إلى</div><div class="ti"><button data-nav="s">السورة</button><button data-nav="a">الآية</button><button data-nav="j">الجزء</button><button data-nav="p">الصفحة</button></div>
+<div class="hh">السور</div><div class="c" id="h-s"></div></div></section>
+
+<section class="scr" id="v-search" aria-label="البحث" hidden><header class="hd th"><button class="bk"></button><h1>البحث</h1><span></span></header><div class="bd">
+<input id="q" type="search" placeholder="كلمة من آية، أو 2:255" aria-label="نص البحث" autocomplete="off"><p class="note" id="qn" role="status" style="padding:10px 4px">اكتب بالإملاء المعتاد، دون تشكيل.</p><div id="qr"></div></div></section>
+
+<section class="scr" id="v-saved" aria-label="المحفوظات" hidden><header class="hd th"><button class="bk"></button><h1>المحفوظات</h1><span></span></header><div class="bd"><div id="ml"></div><p class="note" id="sync" style="padding:0 4px"></p></div></section>
+
+<section class="scr" id="v-kh" aria-label="الختمة والورد" hidden><header class="hd th"><button class="bk"></button><h1>الختمة والورد</h1><span></span></header><div class="bd"><div id="kb"></div></div></section>
+
+<section class="scr" id="v-set" aria-label="الإعدادات" hidden><header class="hd th"><button class="bk"></button><h1>الإعدادات</h1><span></span></header><div class="bd">
+<div class="hh">المظهر</div><div class="c">
+<div class="rw">لون الصفحة<div class="seg" id="s-paper"><button data-v="auto">تلقائي</button><button data-v="day">أبيض</button><button data-v="sepia">سيبيا</button><button data-v="night">ليلي</button></div></div>
+<div class="rw">خط صفحات المصحف<div class="seg" id="s-font"><button data-v="hafs">خط حفص</button><button data-v="qcf">المصحف المطبوع</button></div><small id="n-font"></small></div></div>
+<div class="hh">حجم الخط</div><div class="c"><div class="row" id="s-fs"><span>في عرض «آية آية»</span><button class="rd" data-d="2" aria-label="تكبير الخط"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><b id="n-fs" role="status"></b><button class="rd" data-d="-2" aria-label="تصغير الخط"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div><p id="prev"></p></div>
+<div class="hh">القراءة</div><div class="c">
+<div class="rw">نطاق صفحات المصحف<div class="seg" id="s-mode"><button data-v="all">كامل</button><button data-v="s">سورة</button><button data-v="j">جزء</button><button data-v="p">صفحة</button></div><small>الاختيار من لوحة التنقل يغيّر النطاق تلقائيًا. «كامل» يتابع إلى السورة التالية دون توقف.</small></div>
+<div class="rw">حركة صفحات المصحف<div class="seg" id="s-move"><button data-v="scroll">تمرير لأسفل</button><button data-v="flip">تقليب جانبي</button></div><small>التقليب الجانبي للمصحف الكامل. السورة والجزء والصفحة تُقرأ دائمًا بالتمرير لأسفل.</small></div>
+<button class="rw row tg" role="switch" id="s-hide"><span>إخفاء الشريطين أثناء القراءة<small>يختفيان عند النزول ويعودان عند التمرير للأعلى قليلًا. في التقليب الجانبي يبقيان.</small></span></button>
+<button class="rw row tg" role="switch" id="s-wake"><span>إبقاء الشاشة مضاءة<small>تنام الشاشة كالمعتاد بعد ١٠ دقائق دون لمس.</small></span></button></div>
+<div class="hh">النسخ الاحتياطي</div><div class="c"><div class="rw">المحفوظات والختمة وموضع القراءة والإعدادات في ملف واحد.<small id="b-last"></small></div><div class="two2"><button class="btn main" id="b-save">حفظ نسخة</button><button class="btn" id="b-load">استعادة</button></div><button class="btn" id="b-undo" style="width:100%;margin-bottom:10px" hidden>تراجع عن الاستعادة</button><input type="file" id="b-file" aria-label="ملف النسخة الاحتياطية" hidden></div>
+<div class="hh">التحديثات</div><div class="c" id="upd"><div class="rw" id="u-msg" role="status"></div><div class="two2" id="u-btns" hidden><button class="btn" id="u-go">التحقق من وجود تحديث</button></div><button class="btn" id="u-back" style="width:100%;margin-bottom:10px" hidden></button></div>
+<div class="hh">عن التطبيق</div><div class="c"><button class="rw row" data-go="about"><span>المصادر والحقوق</span><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button></div></div></section>
+
+<section class="scr" id="v-about" aria-label="عن التطبيق" hidden><header class="hd th"><button class="bk"></button><h1>عن التطبيق</h1><span></span></header><div class="bd">
+<div class="c"><div class="rw">تطبيق غير ربحي لقراءة القرآن الكريم، مستقل وغير تابع لمجمع الملك فهد لطباعة المصحف الشريف.</div><div class="rw" id="ver">الإصدار التجريبي للتطبيق 0.9.0.</div></div>
+<div class="hh">نص القرآن الكريم</div><div class="c"><div class="rw">برواية حفص، من الملف الرسمي «خط حفص، الإصدار 3.0» الصادر عن مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة، دون أي تعديل. الصفحات والأسطر كما في الملف نفسه.</div></div>
+<div class="hh">خط حفص</div><div class="c"><div class="rw">حقوق الخط محفوظة لمجمع الملك فهد لطباعة المصحف الشريف © 2010. تسمح رخصته باستعماله ونسخه وتوزيعه مجانًا، ولا تسمح ببيعه ولا تعديله.</div></div>
+<div class="hh">خط المصحف المطبوع</div><div class="c" id="ab-qcf"><div class="rw">خطوط صفحات مصحف المدينة ١٤٤١هـ (QCF V4). جميع حقوقها محفوظة لمجمع الملك فهد لطباعة المصحف الشريف، بخط الخطاط عثمان طه. جهّز ملفات الخط <bdi>Ahmad ElGharib</bdi>، من حزمة <bdi>quran-qcf4</bdi>.</div></div>
+<div class="hh">خط الواجهة</div><div class="c"><div class="rw">IBM Plex Sans Arabic، حقوقه لشركة IBM © 2019، برخصة SIL Open Font License 1.1.</div></div></div></section>
+
+<nav id="bb" aria-label="الشريط السفلي"><div><button id="bb-menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>القائمة</button><button id="bb-home"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg>الرئيسية</button><button id="bb-saved"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h11V20.5L12 16.3 6.5 20.5z"/></svg>المحفوظات</button></div></nav>
+
 <div id="scrim" hidden></div>
-<dialog id="d-nav" class="side" aria-label="التنقل"><div class="in"><header><div class="seg" id="tabs"><button data-t="s">السورة</button><button data-t="a">الآية</button><button data-t="j">الجزء</button><button data-t="p">الصفحة</button></div><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+<dialog id="d-nav" aria-label="التنقل"><div class="in"><header><div class="seg" id="tabs"><button data-t="s">السورة</button><button data-t="a">الآية</button><button data-t="j">الجزء</button><button data-t="p">الصفحة</button></div><button class="x"></button></header>
 <div class="cols" id="cols"><div class="col"><input type="text" id="f1" autocomplete="off"><div class="list" id="l1"></div></div><div class="col" id="c2"><input type="text" id="f2" inputmode="numeric" autocomplete="off" aria-label="رقم الآية"><div class="list" id="l2"></div></div></div></div></dialog>
-<dialog id="d-search" class="side" aria-labelledby="h2"><div class="in"><header><h2 id="h2">بحث في المصحف</h2><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
-<input id="q" type="search" placeholder="كلمة من آية، أو 2:255" aria-label="نص البحث" autocomplete="off"><p class="note" id="qn" role="status">اكتب بالإملاء المعتاد، دون تشكيل.</p><div class="list" id="qr"></div></div></dialog>
-<dialog id="d-marks" class="side" aria-labelledby="h3"><div class="in"><header><h2 id="h3">علاماتي</h2><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="list" id="ml"></div><p class="note" id="sync"></p></div></dialog>
-<dialog id="d-kh" class="side" aria-labelledby="h7"><div class="in" style="overflow-y:auto"><header><h2 id="h7">الختمة والورد</h2><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div id="kb"></div></div></dialog>
-<dialog id="d-set" class="side" aria-labelledby="h4"><div class="in" style="gap:20px;overflow-y:auto"><header><h2 id="h4">إعدادات العرض</h2><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
-<div class="set"><b>لون الصفحة</b><div class="seg" id="s-paper"><button data-v="auto">تلقائي</button><button data-v="day">أبيض</button><button data-v="sepia">ورقي</button><button data-v="night">ليلي</button></div></div>
-<div class="set"><b>خط صفحات المصحف</b><div class="seg" id="s-font"><button data-v="hafs">خط حفص</button><button data-v="qcf">المصحف المطبوع</button></div><p class="note" id="n-font"></p></div>
-<div class="set"><b>نطاق صفحات المصحف</b><div class="seg" id="s-mode"><button data-v="all">كامل</button><button data-v="s">سورة</button><button data-v="j">جزء</button><button data-v="p">صفحة</button></div><p class="note">الاختيار من قائمة التنقل يغيّر النطاق تلقائيًا. «كامل» يتابع إلى السورة التالية دون توقف.</p></div>
-<div class="set"><b>حركة صفحات المصحف</b><div class="seg" id="s-move"><button data-v="scroll">تمرير لأسفل</button><button data-v="flip">تقليب جانبي</button></div><p class="note">التقليب الجانبي للمصحف الكامل. السورة والجزء والصفحة تُقرأ دائمًا بالتمرير لأسفل.</p></div>
-<div class="set"><b>الشريط العلوي أثناء القراءة</b><div class="seg" id="s-hide"><button data-v="1">يختفي</button><button data-v="0">ثابت</button></div><p class="note">يختفي عند النزول، ويعود عند التمرير للأعلى قليلًا. في التقليب الجانبي يبقى ثابتًا.</p></div>
-<div class="set"><b>إبقاء الشاشة مضاءة</b><div class="seg" id="s-wake"><button data-v="1">نعم</button><button data-v="0">لا</button></div><p class="note">تنام الشاشة كالمعتاد بعد ١٠ دقائق دون لمس.</p></div>
-<div class="set"><label for="fs"><b>حجم الخط في عرض «آية آية»</b></label><p id="prev"></p><input id="fs" type="range" min="22" max="48" step="2"></div>
-<div class="set" id="upd" hidden><b>التحديثات</b><p class="note" id="u-msg" role="status"></p>
-<button class="btn" id="u-go">التحقق من وجود تحديث</button>
-<button class="btn" id="u-back" hidden></button></div>
-<button class="btn" id="b-about" style="flex:none">حول التطبيق والحقوق</button></div></dialog>
-<dialog id="d-about" class="side" aria-labelledby="h6"><div class="in" style="gap:20px;overflow-y:auto"><header><h2 id="h6">حول التطبيق</h2><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
-<div class="set"><p class="note">تطبيق غير ربحي لقراءة القرآن الكريم، مستقل وغير تابع لمجمع الملك فهد لطباعة المصحف الشريف.</p><p class="note">الإصدار التجريبي للتطبيق 0.8.1.</p></div>
-<div class="set"><b>نص القرآن الكريم</b><p class="note">برواية حفص، من الملف الرسمي «خط حفص، الإصدار 3.0» الصادر عن مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة، دون أي تعديل. الصفحات والأسطر كما في الملف نفسه.</p></div>
-<div class="set"><b>خط حفص</b><p class="note">حقوق الخط محفوظة لمجمع الملك فهد لطباعة المصحف الشريف © 2010. تسمح رخصته باستعماله ونسخه وتوزيعه مجانًا، ولا تسمح ببيعه ولا تعديله.</p></div>
-<div class="set" id="ab-qcf"><b>خط المصحف المطبوع</b><p class="note">خطوط صفحات مصحف المدينة ١٤٤١هـ (QCF V4). جميع حقوقها محفوظة لمجمع الملك فهد لطباعة المصحف الشريف، بخط الخطاط عثمان طه. جهّز ملفات الخط <bdi>Ahmad ElGharib</bdi>، من حزمة <bdi>quran-qcf4</bdi>.</p></div>
-<div class="set"><b>خط الواجهة</b><p class="note">IBM Plex Sans Arabic، حقوقه لشركة IBM © 2019، برخصة SIL Open Font License 1.1.</p></div></div></dialog>
-<dialog id="d-aya" class="sheet" aria-labelledby="h5"><div class="in"><header><h2 id="h5"></h2><button class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="end" style="padding:0"><button class="btn main" id="a-mark"></button><button class="btn" id="a-copy">نسخ الآية</button></div></div></dialog>
+
+<div id="shade"></div>
+<aside id="side" aria-label="القائمة"><div class="hd"><span>القرآن الكريم</span><button class="x" id="m-x"></button></div>
+<button class="lk" data-go="home"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg>الرئيسية</button>
+<button class="lk" data-go="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>البحث</button>
+<button class="lk" data-go="saved"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h11V20.5L12 16.3 6.5 20.5z"/></svg>المحفوظات</button>
+<button class="lk" data-go="kh"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>الختمة والورد</button>
+<div class="gp">الانتقال إلى</div><div class="ti"><button data-nav="s">السورة</button><button data-nav="a">الآية</button><button data-nav="j">الجزء</button><button data-nav="p">الصفحة</button></div>
+<button class="row tg" role="switch" id="m-night"><span>الوضع الليلي</span></button><button class="row tg" role="switch" id="m-verse"><span>عرض آية آية</span></button>
+<button class="lk" data-go="set"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>الإعدادات</button>
+<button class="lk" data-go="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/></svg>عن التطبيق</button></aside>
+
+<dialog id="d-aya" class="sheet" aria-labelledby="h5"><div class="in"><header><h2 id="h5"></h2><button class="x"></button></header><div class="end" style="padding:0"><button class="btn main" id="a-mark"></button><button class="btn" id="a-copy">نسخ الآية</button></div></div></dialog>
+<dialog id="d-res" class="sheet" aria-labelledby="h8"><div class="in"><header><h2 id="h8">استعادة نسخة</h2><button class="x"></button></header><div id="r-body" class="set"></div><p class="note">لا يُحذف شيء مما عندك.</p><div class="end" style="padding:0"><button class="btn main" id="r-ok">استعادة</button><button class="btn" id="r-no">إلغاء</button></div></div></dialog>
 <div id="toast" role="status" popover="manual" hidden></div>
 <script src="search.js"></script>
 <script>
@@ -191,20 +260,20 @@ const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const en=t=>t.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const JUZ=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
-const I={mark:'M6 3h12v18l-6-5-6 5z',copy:'M9 9h11v12H9zM15 9V3H4v12h5'};
+const I={mark:'M6.5 3.5h11V20.5L12 16.3 6.5 20.5z',x:'m6 6 12 12M18 6 6 18',back:'m9.5 6 6 6-6 6',page:'M6 3.5h12v17H6zM9 8h6M9 12h6M9 16h6',verse:'M4 6h16M8 10h12M4 15h16M8 19h12'};
 const icon=d=>{const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),p=document.createElementNS(n,'path');s.setAttribute('viewBox','0 0 24 24');p.setAttribute('d',d);s.append(p);return s};
 
 // store: every key holds {v,at}; the newest wins, here and in the synced copy.
-// pos = page index, apos = ayah index, p# / a# = bookmarks, k* = khatma, set-* = this device only
+// pos = page index, apos = ayah index, p# / a# = bookmarks, k* = khatma, set-* = this device only (set-bak: day of the last backup)
 let store={};try{store=JSON.parse(localStorage.getItem('mushaf')||'{}')}catch{}
 let remote=null;const timers={};
 const keep=()=>{try{localStorage.setItem('mushaf',JSON.stringify(store))}catch{}};
 const val=(k,d)=>store[k]?store[k].v:d;
 function put(k,v,wait=0){store[k]={v,at:Date.now()};keep();if(remote&&!k.startsWith('set-')){clearTimeout(timers[k]);timers[k]=setTimeout(()=>push(k),wait)}}
-const push=k=>remote.doc(k).set(store[k]).catch(()=>{$('sync').textContent='تعذّرت المزامنة الآن. علاماتك محفوظة على هذا الجهاز.'});
+const push=k=>remote.doc(k).set(store[k]).catch(()=>{$('sync').textContent='تعذّرت المزامنة الآن. محفوظاتك باقية على هذا الجهاز.'});
 
 let P=[],A=[],S=[],PA=[],W=new Map,at=0,idx=0,sel=-1,moved=false;
-let view=val('set-view','page')==='page'?'page':'verse',side=val('set-move','scroll')==='flip',flip=side&&val('set-scope','all')==='all',qcf=val('set-font','hafs')==='qcf',fs=val('set-fs',30),shown=0;
+let view=val('set-view','page')==='page'?'page':'verse',side=val('set-move','scroll')==='flip',flip=side&&val('set-scope','all')==='all',qcf=val('set-font','hafs')==='qcf',fs=val('set-fs',30),shown=0,cur='';
 const cls=(c,i)=>c+(i===sel?' on':'')+(val('a'+i,0)?' mk':'');
 const ctx=document.createElement('canvas').getContext('2d');
 const width=t=>{if(!W.has(t))W.set(t,ctx.measureText(t).width/100);return W.get(t)};
@@ -371,18 +440,18 @@ vs.addEventListener('scroll',()=>{
 },{passive:true});
 
 /* ---- shared ---- */
-// The top bar lies over the page and slides away while reading down; a little scrolling up brings it back.
-// Not in sideways flip, where the page is fitted to the room under the bar.
+// The two bars lie over the page and slide away while reading down; a little scrolling up brings them back.
+// Not in sideways flip, where the page is fitted to the room between them.
 let lastY=0,run=0;
-function bar(on){root.classList.toggle('nobar',!on);run=0}
+function bar(on){run=0;if(root.classList.contains('nobar')===on){root.classList.toggle('nobar',!on);bars()}}
 function slide(box){
-  const y=box.scrollTop,d=y-lastY;lastY=y;if(!barH||Math.abs(y-quiet)<4)return;
-  run=d*run<0?d:run+d;if(y<barH||run<-24)bar(true);else if(run>48&&!$('d-nav').open)bar(false);
+  const y=box.scrollTop,d=y-lastY;lastY=y;if(!barH||cur||Math.abs(y-quiet)<4)return;
+  run=d*run<0?d:run+d;if(y<barH||run<-24)bar(true);else if(run>48&&!$('d-nav').open&&!menuOn())bar(false);
 }
 $('bar').addEventListener('focusin',()=>bar(true));
 function here(i,save=true){
   at=i;const a=A[i],s=S[a.s-1];
-  $('t-sura').textContent=ar(a.s)+'. '+name(a.s);$('t-page').textContent='صفحة '+ar(idx+1);$('t-juz').textContent='الجزء '+ar(a.j);
+  $('t-sura').textContent=name(a.s);$('t-page').textContent='صفحة '+ar(idx+1);$('t-juz').textContent='الجزء '+ar(a.j);
   $('prog').style.width=a.n/s.n*100+'%';pageMark();
   if(save)place();
 }
@@ -401,7 +470,7 @@ function offer(i){
 function pageMark(){const on=!!val('p'+idx,0);$('mark').classList.toggle('on',on);$('mark').setAttribute('aria-pressed',on)}
 function render(title){
   const v=view==='verse';book.hidden=v;vs.hidden=!v;
-  const over=!!val('set-hide',1)&&(v||!flip);root.classList.toggle('over',over);barH=over?$('bar').offsetHeight:0;bar(true);
+  const over=!!val('set-hide',1)&&(v||!flip);root.classList.toggle('over',over);barH=over?56:0;bar(true);
   if(v){ends.hidden=true;showVerse(at,title)}else{layout();showPage(at,title)}
   lastY=(v?vs:book).scrollTop;
 }
@@ -409,28 +478,28 @@ function go(i,title=false,hit=false,m=mode,home=false){
   $('back').hidden=true;if(home)jumped=0;
   if(!home&&Math.abs(A[i].p-A[at].p)>2){if(Date.now()-jumped>15e3||!jumped){put('pos',A[at].p);put('apos',at);was=mode}jumped=Date.now();const o=saved();if(o&&Math.abs(A[o].p-A[i].p)>2)offer(o)}
   if(m!==mode)setMode(m)
-  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());menu(false);screen('');
   sel=hit?i:-1;at=i;moved=true;render(title);here(i);
 }
 const goPage=(p,m)=>go(PA[p],S.some(s=>s.p===p&&s.li===0),false,m);
-function setView(v){if(v===view||!A.length)return;$('d-nav').close();view=v;put('set-view',v);sel=-1;settings();render(A[at].n===1);here(at)}
-$('view').onclick=e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)};
+function setView(v){if(v===view||!A.length)return;$('d-nav').close();view=v;put('set-view',v);sel=-1;settings();render(A[at].n===1);here(at,!cur)}
+$('view').onclick=()=>setView(view==='page'?'verse':'page');
 addEventListener('keydown',e=>{
-  if(!A.length||view!=='page'||document.querySelector('dialog[open]'))return;
+  if(!A.length||view!=='page'||cur||menuOn()||document.querySelector('dialog[open]'))return;
   const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0,p=idx+d;if(!d)return;
   if(p<sc.p0||p>sc.p1){if(mode==='p'){e.preventDefault();step(d)}return}e.preventDefault();
   if(flip){draw(p);book.scrollTo({left:-(p-sc.p0)*g.cw,behavior:'smooth'})}else go(within(PA[p]),p===sc.p0||S.some(s=>s.p===p&&s.li===0));
 });
 
 let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;try{t.hidePopover();t.showPopover()}catch{}clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},1800)};
-function toggle(i){const on=!val('a'+i,0);put('a'+i,on?1:0);hl();toast(on?'عُلّمت الآية':'أزيلت العلامة')}
+function toggle(i){const on=!val('a'+i,0);put('a'+i,on?1:0);hl();toast(on?'حُفظت الآية':'أزيلت من المحفوظات')}
 async function copy(a){try{await navigator.clipboard.writeText('﴿'+a.t.trim()+'﴾ ['+ref(a)+']');toast('نُسخت الآية')}catch{toast('تعذّر النسخ')}}
-$('mark').onclick=()=>{if(!A.length)return;const on=!val('p'+idx,0);put('p'+idx,on?1:0);pageMark();toast(on?'عُلّمت الصفحة':'أزيلت العلامة')};
+$('mark').onclick=()=>{if(!A.length)return;const on=!val('p'+idx,0);put('p'+idx,on?1:0);pageMark();toast(on?'حُفظت الصفحة':'أزيلت من المحفوظات')};
 const hl=()=>{for(const s of [...book.querySelectorAll('.a'),...vs.querySelectorAll('.v')]){const i=+s.dataset.i;s.classList.toggle('on',i===sel);s.classList.toggle('mk',!!val('a'+i,0))}};
 let hold=0,held=false,px=0,py=0,before=-1;
 function options(i){
   if($('d-aya').open)return;held=true;before=sel;sel=i;hl();try{navigator.vibrate?.(15)}catch{}
-  const a=A[i];$('h5').textContent='سورة '+name(a.s)+'، الآية '+ar(a.n);$('a-mark').textContent=val('a'+i,0)?'إزالة العلامة':'علّم الآية';$('d-aya').showModal();
+  const a=A[i];$('h5').textContent='سورة '+name(a.s)+'، الآية '+ar(a.n);$('a-mark').textContent=val('a'+i,0)?'إزالة من المحفوظات':'حفظ الآية';$('d-aya').showModal();
 }
 for(const [box,q] of [[book,'.a'],[vs,'.v']]){
   const stop=()=>clearTimeout(hold);
@@ -442,7 +511,7 @@ for(const [box,q] of [[book,'.a'],[vs,'.v']]){
   box.addEventListener('click',e=>{
     if(held){held=false;return}const s=e.target.closest(q);if(!s)return;
     const i=+s.dataset.i;sel=sel===i?-1:i;hl();
-    if(!val('set-hint',0)){put('set-hint',1);toast('للتعليم أو النسخ: اضغط مطوّلًا على الآية')}
+    if(!val('set-hint',0)){put('set-hint',1);toast('للحفظ أو النسخ: اضغط مطوّلًا على الآية')}
   });
 }
 // the click that ends a long press must not press a button in the sheet that just opened
@@ -470,12 +539,12 @@ function start(days,base){
 function finish(){
   const k=plan();if(!k||k.over)return;
   put('kprev',k.done);put('kpage',k.to);put('kfin',today());if(k.to===604)put('kcount',val('kcount',0)+1);
-  chip();if($('d-kh').open)khatma();toast(k.to===604?'الحمد لله، أتممت الختمة':k.fin?'أتممت الورد التالي أيضًا':'أتممت ورد اليوم');
+  chip();if(cur==='kh')khatma();if(cur==='home')home();toast(k.to===604?'الحمد لله، أتممت الختمة':k.fin?'أتممت الورد التالي أيضًا':'أتممت ورد اليوم');
 }
 function undo(){if(val('kpage',0)===604)put('kcount',Math.max(0,val('kcount',0)-1));put('kpage',val('kprev',0));put('kprev',-1);chip();khatma()}
 function spread(){const p=val('kpage',0);put('kdays',Math.max(1,Math.round((604-p)/(604/val('kplan',30)))));put('kstart',today());put('kbase',p);put('kprev',-1);chip();khatma()}
 function chip(){
-  const k=plan();$('b-kh').textContent=!k?'الختمة':k.over?'الختمة ✓':k.fin?'الورد ✓':'الورد '+ar(k.done+1)+(k.to>k.done+1?'–'+ar(k.to):'');
+  const k=plan();$('b-kh').hidden=!k;$('b-kh').textContent=!k?'':k.over?'الختمة ✓':k.fin?'الورد ✓':'الورد '+ar(k.done+1)+(k.to>k.done+1?'–'+ar(k.to):'');
   if(view==='page')for(const p of drawn)book.children[p].lastChild?.replaceWith(foot(p));
 }
 let days=30,from=0;
@@ -516,7 +585,7 @@ async function awake(){
   asking=true;try{const l=await navigator.wakeLock.request('screen');lock=l;l.addEventListener('release',()=>{if(lock===l)lock=null});if(!val('set-wake',1))dim()}catch{}asking=false;
 }
 for(const n of ['pointerdown','keydown','wheel'])addEventListener(n,awake,{capture:true,passive:true});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&A.length){awake();chip()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&A.length){awake();chip();fresh()}});
 
 /* ---- navigation panel ---- */
 let tab='s',pick=1;
@@ -540,17 +609,106 @@ function ayahs(){
 $('tabs').onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;$('f1').value=$('f2').value='';nav()}};
 $('f1').oninput=nav;$('f2').oninput=ayahs;
 const first=(f,l)=>$(f).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$(l).querySelector('.it')?.click()}};first('f1','l1');first('f2','l2');
-const show=(b,d,f)=>$(b).onclick=()=>{if(!A.length)return;$('d-nav').close();$(d).showModal();f?.()};
-// the panel opens under the top bar, so the bar stays in view and in use
+// the panel opens between the two bars, over the reader or any screen
 const shut=()=>$('d-nav').close();
-$('b-nav').onclick=()=>{
-  if(!A.length)return;if($('d-nav').open)return shut();
-  root.style.setProperty('--top',$('bar').getBoundingClientRect().bottom+'px');$('d-nav').show();$('scrim').hidden=false;$('b-nav').setAttribute('aria-expanded','true');
+function openNav(t){
+  if(!A.length)return;menu(false);$('back').hidden=true;if(t)tab=t;$('d-nav').show();$('scrim').hidden=false;$('b-nav').setAttribute('aria-expanded','true');
   pick=A[at].s;$('f1').value=$('f2').value='';nav();$('tabs').querySelector('[aria-pressed=true]').focus();
-};
+}
+$('b-nav').onclick=()=>$('d-nav').open?shut():openNav();
 $('d-nav').addEventListener('close',()=>{$('scrim').hidden=true;$('b-nav').setAttribute('aria-expanded','false')});
 $('scrim').onclick=shut;
-addEventListener('keydown',e=>{if(e.key==='Escape'&&$('d-nav').open){shut();$('b-nav').focus()}});
+/* ---- screens over the reader, the bottom bar and the side menu: the same way of use as in Ali's other apps ---- */
+let trail=[],leave=0;
+const SCR=['home','search','saved','kh','set','about'],menuOn=()=>root.classList.contains('menu');
+// n = '' shows the reader
+function screen(n){
+  cur=n;for(const s of SCR)$('v-'+s).hidden=s!==n;for(const e of [book,vs,$('bar')])e.inert=!!n;
+  const now=(id,on)=>{if(on)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current')};
+  now('bb-home',n==='home');now('bb-saved',n==='saved');now('bb-menu',!!n&&n!=='home'&&n!=='saved');
+  if(!n)trail=[];bar(true);bars();
+}
+function open(n,back=false){
+  if(!A.length)return;menu(false);shut();$('back').hidden=true;
+  if(n==='home')trail=[];else if(!back&&n!==cur)trail=[...trail.filter(x=>x!==n),cur];
+  const same=n===cur;screen(n);({home,saved:marks,kh:khatma,set:settings})[n]?.();
+  if(!same&&!back)$('v-'+n).querySelector('.bd').scrollTop=0;if(n==='search'&&!back)$('q').focus();
+}
+// the phone's back button: close what is open, then the screen before, then home, then leave with a second press
+function goBack(){
+  const d=[...document.querySelectorAll('dialog[open]')].pop();
+  if(menuOn())menu(false);else if(d)d.close();
+  else if(cur==='home'){if(!native?.App)return;if(Date.now()-leave<2500)native.App.exitApp();else{leave=Date.now();toast('اضغط مرة ثانية للخروج')}}
+  else if(cur&&trail.length){const n=trail.pop();n?open(n,true):screen('')}
+  else open('home');
+}
+// show again what a screen says after something changed under it
+const fresh=()=>({home,saved:marks,kh:khatma})[cur]?.();
+const count1=()=>Object.entries(store).filter(([k,o])=>/^[pa]\d+$/.test(k)&&o.v).length;
+function home(){
+  const i=saved(),a=A[i],k=plan(),[,b,s]=$('h-go').children,out=[];
+  b.textContent='سورة '+name(a.s)+'، الآية '+ar(a.n);s.textContent='صفحة '+ar(a.p+1)+' · الجزء '+ar(a.j);
+  $('h-go').onclick=()=>go(saved(),A[saved()].n===1,false,mode,true);
+  $('h-n').textContent=ar(count1());
+  if(k&&!k.over){
+    const r=el('div','row'),t=el('b','',k.fin?'أتممت ورد اليوم ✓':'ورد اليوم'),d=el('span','','اليوم '+ar(Math.min(k.d,k.n))+' من '+ar(k.n)),p=el('progress'),w=el('div','two2'),x=el('button','btn main',k.fin?'اقرأ الورد التالي':'اقرأ الورد');
+    const pos=val('kpos',-1),mid=A[pos]&&A[pos].p>=k.done&&A[pos].p<k.to;
+    r.style.minHeight='40px';t.style.cssText='flex:1;font-weight:600;color:var(--acc);font-size:17px';d.style.cssText='flex:none;font-weight:600;color:var(--gold)';p.max=604;p.value=k.done;p.setAttribute('aria-label','ما قُرئ من الختمة');
+    x.onclick=()=>mid?go(pos,false,false,'all',true):go(PA[k.done],S.some(z=>z.p===k.done&&z.li===0),false,'all',true);w.append(x);
+    if(!k.fin){const f=el('button','btn','أتممت ورد اليوم');f.onclick=finish;w.append(f)}
+    else{const f=el('button','btn','تفاصيل الختمة');f.onclick=()=>open('kh');w.append(f)}
+    r.append(t,d);out.push(r,el('div','',(k.fin?'التالي: ':'')+(k.to===k.done+1?'صفحة '+ar(k.to):'من صفحة '+ar(k.done+1)+' إلى '+ar(k.to))),p,el('small','','قرأت '+ar(k.done)+' من ٦٠٤ صفحات'),w);
+  }else{
+    const r=el('button','rw row'),t=el('span','',k?'أتممت الختمة ✓':'الختمة والورد');t.append(el('small','',k?'ابدأ ختمة جديدة متى شئت.':'قسّم المصحف على الأيام، واقرأ كل يوم وردك.'));r.append(t,icon('m14.5 6-6 6 6 6'));r.onclick=()=>open('kh');out.push(r);
+  }
+  $('h-kh').replaceChildren(...out);
+  if(!$('h-s').firstChild)$('h-s').append(...S.map((s,n)=>item(ar(n+1),name(n+1),ar(s.n)+' آية · ص '+ar(s.p+1),false,()=>go(s.a,true,false,'s'))));
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-nav]');if(b)b.dataset.go?open(b.dataset.go):openNav(b.dataset.nav)});
+$('b-kh').onclick=()=>open('kh');$('bb-home').onclick=()=>open('home');$('bb-saved').onclick=()=>open('saved');
+
+// the bottom bar makes room for the phone's keyboard, seen by the height that it takes
+let vw=0,vh=0;const vp=window.visualViewport;
+const keys=()=>{if(vp.width!==vw){vw=vp.width;vh=0}vh=Math.max(vh,vp.height);root.classList.toggle('kbd',vh-vp.height>120&&document.activeElement?.tagName==='INPUT')};
+if(vp){keys();vp.addEventListener('resize',keys)}
+
+/* side menu: a swipe to the left opens it, to the right closes it, and it follows the finger.
+   Not in sideways flip (the same move turns the page), nor while a panel or sheet is open */
+const side1=$('side'),shade=$('shade'),EASE='cubic-bezier(.22,.8,.24,1)';let sw1=null,frame=0,clean=0;
+function menu(on){
+  if(on===menuOn())return;if(on){shut();side1.scrollTop=0;settings()}
+  root.classList.toggle('menu',on);$('bb-menu').setAttribute('aria-expanded',on);
+}
+$('bb-menu').onclick=()=>{menu(true);$('m-x').focus({preventScroll:true})};$('m-x').onclick=shade.onclick=()=>menu(false);
+const bareStyles=()=>{clearTimeout(clean);for(const e of [side1,shade])e.style.transition=e.style.transform=e.style.opacity=e.style.visibility=''};
+const pull=o=>{side1.style.transform=`translate3d(${o}px,0,0)`;shade.style.opacity=.45*(1-o/sw1.w)};
+addEventListener('touchstart',e=>{
+  if(e.touches.length!==1){if(sw1?.on)drop(sw1.open,0);sw1=null;return}
+  if(!A.length||document.querySelector('dialog[open]')||e.target.closest('input')||!menuOn()&&!cur&&view==='page'&&flip){sw1=null;return}
+  const p=e.touches[0];sw1={x:p.clientX,y:p.clientY,open:menuOn(),on:false,w:side1.offsetWidth,q:[[e.timeStamp,p.clientX]]};
+},{passive:true});
+addEventListener('touchmove',e=>{
+  if(!sw1||e.touches.length!==1)return;const p=e.touches[0],dx=p.clientX-sw1.x,ax=Math.abs(dx),ay=Math.abs(p.clientY-sw1.y);
+  if(!sw1.on){
+    if(ax<10&&ay<10)return;if(ax<ay*1.5||(sw1.open?dx<0:dx>0)||held){sw1=null;return}
+    clearTimeout(hold);sw1.on=true;sw1.x=p.clientX;sw1.from=sw1.open?0:sw1.w;bareStyles();if(!sw1.open){side1.scrollTop=0;settings()}
+    for(const n of [side1,shade]){n.style.transition='none';n.style.visibility='visible'}
+  }
+  sw1.o=Math.min(sw1.w,Math.max(0,sw1.from+p.clientX-sw1.x));sw1.q.push([e.timeStamp,p.clientX]);if(sw1.q.length>6)sw1.q.shift();
+  if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(sw1?.on)pull(sw1.o)});
+},{passive:true});
+// the move ends at the finger's own speed
+function drop(on,v){
+  cancelAnimationFrame(frame);frame=0;const left=on?sw1.o:sw1.w-sw1.o,d=Math.round(Math.max(140,Math.min(320,Math.abs(v)>.2?left/Math.abs(v)*1.6:left/sw1.w*320)));
+  pull(sw1.o);side1.getBoundingClientRect();side1.style.transition=`transform ${d}ms ${EASE},visibility ${d}ms`;shade.style.transition=`opacity ${d}ms ${EASE},visibility ${d}ms`;
+  side1.style.transform=side1.style.visibility=shade.style.opacity=shade.style.visibility='';root.classList.toggle('menu',on);$('bb-menu').setAttribute('aria-expanded',on);clearTimeout(clean);clean=setTimeout(bareStyles,d+30);
+}
+for(const n of ['touchend','touchcancel'])addEventListener(n,e=>{
+  if(!sw1)return;if(sw1.on){const a=sw1.q[0],z=sw1.q.at(-1),v=e.timeStamp-z[0]>90||z[0]===a[0]?0:(z[1]-a[1])/(z[0]-a[0]),seen=1-sw1.o/sw1.w;
+    drop(n==='touchcancel'?sw1.open:Math.abs(v)>.25?v<0:sw1.open?seen>.7:seen>.3,v)}sw1=null;
+},{passive:true});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('d-nav').open){shut();if(!cur)$('b-nav').focus()}else if(menuOn()){menu(false);$('bb-menu').focus()}else if(cur&&cur!=='home'&&!document.querySelector('dialog[open]'))goBack()});
+
 
 /* ---- search, bookmarks, settings ---- */
 const quote=a=>{const e=el('button','it q');e.append(el('span','',a.t),el('small','',ref(a)+' · ص '+ar(a.p+1)));e.onclick=()=>go(a.i,false,true,'all');return e};
@@ -559,49 +717,120 @@ function find(){
   if(m)r=A.filter(a=>a.s===+m[1]&&a.n===+m[2]);
   else{const re=MushafSearch.pattern(raw);if(!re){$('qr').replaceChildren();$('qn').textContent='اكتب بالإملاء المعتاد، دون تشكيل.';return}r=A.filter(a=>re.test(a.key))}
   $('qn').textContent=r.length?'عدد الآيات: '+ar(r.length)+(r.length>100?'، المعروض أول ١٠٠':''):'لا نتائج. جرّب كلمة أقصر.';
-  $('qr').replaceChildren(...r.slice(0,100).map(quote));$('qr').scrollTop=0;
+  $('qr').replaceChildren(...r.slice(0,100).map(quote));$('qr').parentNode.scrollTop=0;
 }
-let ft;$('q').oninput=()=>{clearTimeout(ft);ft=setTimeout(find,150)};show('b-search','d-search',()=>$('q').focus());
+let ft;$('q').oninput=()=>{clearTimeout(ft);ft=setTimeout(find,150)};
 function marks(){
   const r=Object.entries(store).filter(([k,o])=>/^[pa]\d+$/.test(k)&&o.v).sort((a,b)=>b[1].at-a[1].at);
-  $('ml').replaceChildren(...(r.length?r.map(([k])=>{const n=+k.slice(1),y=k[0]==='a',a=y?A[n]:A[PA[n]],w=el('div','bm'),d=el('button','del','حذف');
-    d.onclick=()=>{put(k,0);marks();pageMark();hl();if(view==='verse')render()};
-    w.append(item(y?'آية':'صفحة',y?ref(a):ar(n+1),y?'ص '+ar(a.p+1):name(a.s),false,()=>y?go(n,false,true,'all'):goPage(n,'all')),d);return w}):[el('p','note','لا علامات بعد. اضغط رقم الصفحة في الأعلى لتعليمها، أو اضغط مطوّلًا على آية.')]));
+  $('ml').replaceChildren(...(r.length?r.map(([k])=>{const n=+k.slice(1),y=k[0]==='a',a=y?A[n]:A[PA[n]],w=el('div','bm'),d=el('button','del','إزالة');
+    d.setAttribute('aria-label','إزالة من المحفوظات');d.onclick=()=>{put(k,0);marks();pageMark();hl();if(view==='verse')render()};
+    w.append(item(y?'آية':'صفحة',y?ref(a):ar(n+1),y?'ص '+ar(a.p+1):name(a.s),false,()=>y?go(n,false,true,'all'):goPage(n,'all')),d);return w}):[el('p','note','لا محفوظات بعد. اضغط رقم الصفحة في أعلى شاشة القراءة لحفظها، أو اضغط مطوّلًا على آية.')]));
+  $('ml').className=r.length?'c':'';
 }
-show('b-marks','d-marks',marks);show('b-kh','d-kh',khatma);
-// Android: the phone's top and bottom bars take the page colour
+// Android: the phone's own bars continue the colours of the app's bars, or of the page while those are hidden
+const night=()=>getComputedStyle(root).colorScheme==='dark';
 function bars(){
-  const P=window.Capacitor?.Plugins,p=val('set-paper','auto');
-  P?.SystemBars?.setStyle({style:p==='auto'?'DEFAULT':p==='night'?'DARK':'LIGHT'}).catch(()=>{});
-  P?.BarColor?.set({color:getComputedStyle(root).getPropertyValue('--bg').trim().replace(/^#(.)(.)(.)$/,'#$1$1$2$2$3$3')}).catch(()=>{});
+  const P=window.Capacitor?.Plugins;if(!P)return;
+  const d=night(),bare=!cur&&root.classList.contains('over')&&root.classList.contains('nobar'),col=v=>getComputedStyle(root).getPropertyValue(v).trim().replace(/^#(.)(.)(.)$/,'#$1$1$2$2$3$3');
+  P.SystemBars?.setStyle({bar:'StatusBar',style:bare&&!d?'LIGHT':'DARK'}).catch(()=>{});P.SystemBars?.setStyle({bar:'NavigationBar',style:d?'DARK':'LIGHT'}).catch(()=>{});
+  P.BarColor?.set({top:col(bare?'--bg':'--bar'),bottom:col(bare?'--bg':'--bb')}).catch(()=>{});
 }
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',bars);
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>settings());
 function settings(){
   const p=val('set-paper','auto');if(p==='auto')delete root.dataset.paper;else root.dataset.paper=p;
   bars();
-  const on=(id,v)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v)};
-  on('s-paper',p);on('s-font',qcf?'qcf':'hafs');$('n-font').textContent=qcf?'كلمات مرسومة كما في المصحف المطبوع. تُحمَّل خطوطها عند الحاجة، وتبقى الأسطر والصفحات كما هي.':'خط حفص الرقمي من مجمع الملك فهد، الإصدار 3.0: حروف واضحة ومسافات أوسع بين الكلمات.';on('s-move',side?'flip':'scroll');on('s-mode',mode);on('s-hide',String(val('set-hide',1)));on('s-wake',String(val('set-wake',1)));on('view',view);$('fs').value=fs;
+  const sw=(id,v)=>$(id).setAttribute('aria-checked',!!v),on=(id,v)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v)};
+  on('s-paper',p);on('s-font',qcf?'qcf':'hafs');$('n-font').textContent=qcf?'كلمات مرسومة كما في المصحف المطبوع. تُحمَّل خطوطها عند الحاجة، وتبقى الأسطر والصفحات كما هي.':'خط حفص الرقمي من مجمع الملك فهد، الإصدار 3.0: حروف واضحة ومسافات أوسع بين الكلمات.';on('s-move',side?'flip':'scroll');on('s-mode',mode);sw('s-hide',val('set-hide',1));sw('s-wake',val('set-wake',1));sw('m-night',night());sw('m-verse',view==='verse');
+  $('view').replaceChildren(icon(view==='page'?I.verse:I.page));$('view').setAttribute('aria-label',view==='page'?'عرض آية آية':'عرض صفحات المصحف');
+  $('n-fs').textContent=ar(fs);for(const b of $('s-fs').querySelectorAll('button'))b.disabled=fs+ +b.dataset.d<22||fs+ +b.dataset.d>48;
+  const l=val('set-bak',0);$('b-last').textContent='آخر نسخة: '+(l?new Date(l).toLocaleDateString('ar-u-nu-arab-ca-gregory',{dateStyle:'long'}):'لم تُحفظ بعد');
   if(S.length){$('prev').textContent=S[1].b;$('prev').style.fontSize=fs+'px'}
 }
 $('s-paper').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-paper',v);settings()}};
 $('s-font').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-font',v);qcf=v==='qcf';settings();if(view==='page')render(A[at]?.n===1&&sel<0)}};
 $('s-mode').onclick=e=>{const v=e.target.dataset.v;if(v){setMode(v);settings();if(view==='page')render(A[at]?.n===1&&sel<0)}};
 $('s-move').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-move',v);side=v==='flip';setMode(side?'all':mode);settings();if(view==='page')render(A[at]?.n===1&&sel<0)}};
-$('s-hide').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-hide',+v);settings();if(A.length)render(A[at].n===1&&sel<0)}};
-$('s-wake').onclick=e=>{const v=e.target.dataset.v;if(v){put('set-wake',+v);settings();+v?awake():dim()}};
-$('fs').oninput=e=>{fs=+e.target.value;put('set-fs',fs);settings();if(view==='verse')render()};
-show('b-set','d-set',settings);settings();$('b-about').onclick=()=>$('d-about').showModal();
+$('s-hide').onclick=()=>{put('set-hide',val('set-hide',1)?0:1);settings();if(A.length)render(A[at].n===1&&sel<0)};
+$('s-wake').onclick=()=>{const v=val('set-wake',1)?0:1;put('set-wake',v);settings();v?awake():dim()};
+// night from the menu; switching it off returns to the page colour used before
+$('m-night').onclick=()=>{if(night())put('set-paper',val('set-lite','day'));else{const p=val('set-paper','auto');put('set-lite',p==='night'?'day':p);put('set-paper','night')}settings()};
+$('m-verse').onclick=()=>setView(view==='page'?'verse':'page');
+$('s-fs').onclick=e=>{const b=e.target.closest('button');if(!b)return;fs+=+b.dataset.d;put('set-fs',fs);settings();if(view==='verse')render()};
+settings();
+for(const b of document.querySelectorAll('.x')){b.append(icon(I.x));b.setAttribute('aria-label','إغلاق')}
+for(const b of document.querySelectorAll('.bk')){b.append(icon(I.back));b.setAttribute('aria-label','رجوع');b.onclick=goBack}
 document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.x').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})});
 
 const saved=()=>{const p=val('pos',0),i=val('apos',-1);return A[i]&&A[i].p===p?i:PA[p]??0};
+/* ---- backup: bookmarks, khatma, place and settings in one file. Bringing it back only adds: nothing is deleted,
+   and where the khatma, the place or the settings differ, Ali is asked which to keep ---- */
+const KH=['kplan','kdays','kstart','kbase','kpage','kprev','kfin','kcount','kpos'],PLACE=['pos','apos'],SETS={'set-view':['page','verse'],'set-move':['scroll','flip'],'set-font':['hafs','qcf'],'set-paper':['auto','day','sepia','night'],'set-scope':['all','s','j','p'],'set-hide':[0,1],'set-wake':[0,1],'set-fs':[22,24,26,28,30,32,34,36,38,40,42,44,46,48]};
+const MAX={kplan:604,kdays:604,kstart:1e5,kbase:604,kpage:604,kprev:604,kfin:1e5,kcount:1e5,kpos:6235,pos:603,apos:6235};
+function fits(k,o){
+  if(!o||!Number.isInteger(o.at)||o.at<0)return false;const v=o.v,m=/^([pa])(\d+)$/.exec(k);
+  if(m)return v===1&&String(+m[2])===m[2]&&+m[2]<(m[1]==='p'?604:6236);
+  if(k in MAX)return Number.isInteger(v)&&v>=(k==='kprev'||k==='kpos'?-1:0)&&v<=MAX[k];
+  return Object.hasOwn(SETS,k)&&SETS[k].includes(v);
+}
+const files=Promise.resolve(window.claude?.use?.('downloads')).catch(()=>null);
+$('b-save').onclick=async()=>{
+  if(!A.length)return;const data={},day=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),name='quran-backup-'+day+'.json';
+  for(const k in store)if(fits(k,store[k]))data[k]=store[k];
+  const text=JSON.stringify({app:'quran-app',format:1,version:$('ver').textContent.match(/\d+\.\d+\.\d+/)[0],date:Date.now(),data},null,1),P=window.Capacitor?.Plugins;
+  try{
+    if(P?.Files){if(!(await P.Files.save({name,text})).saved)return}
+    else if(window.claude?.use){const d=await Promise.race([files,new Promise(r=>setTimeout(r,8e3,null))]);if(!d){toast('حفظ الملفات غير متاح في هذه الصفحة الآن');return}await d.save({filename:name,data:text})}
+    else{const a=el('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+    put('set-bak',Date.now());settings();toast('حُفظت النسخة');
+  }catch{toast('لم تُحفظ النسخة')}
+};
+$('b-load').onclick=()=>{$('b-file').value='';$('b-file').click()};
+let undone=null;
+$('b-file').onchange=async()=>{
+  const f=$('b-file').files[0];if(!f)return;let j;
+  try{if(f.size>5e6)throw 0;j=JSON.parse(await f.text());if(j.app!=='quran-app'||j.format!==1||typeof j.data!=='object'||!j.data)throw 0}catch{toast('هذا الملف ليس نسخة احتياطية من هذا التطبيق');return}
+  const D={};for(const k of Object.keys(j.data))if(fits(k,j.data[k]))D[k]={v:j.data[k].v,at:Math.min(j.data[k].at,Date.now())};
+  const all=Object.keys(D).filter(k=>/^[pa]\d+$/.test(k)),fresh=all.filter(k=>!val(k,0)),body=$('r-body'),take={},parts=[];
+  const about=(keys,f)=>{const g=(k,d)=>f&&k in D?D[k].v:f?d:val(k,d);return keys===KH?(g('kdays',0)?'قرأت '+ar(g('kpage',0))+' صفحة، على '+ar(g('kplan',0))+' يومًا':'لا ختمة جارية'):keys===PLACE?(()=>{const p=g('pos',0),i=g('apos',-1);return ref(A[A[i]?.p===p?i:PA[p]])+'، ص '+ar(p+1)})():''};
+  for(const [n,t,keys] of [['kh','الختمة',KH],['place','موضع القراءة',PLACE],['set','الإعدادات',Object.keys(SETS)]]){
+    const have=keys.filter(k=>k in D),differ=have.some(k=>!store[k]||store[k].v!==D[k].v);if(!have.length||!differ)continue;
+    if(!keys.some(k=>store[k])){take[n]=keys;continue}
+    const w=el('div','set'),s=el('div','seg'),m=[about(keys,false),about(keys,true)];w.append(el('b','',t+': أيهما تُبقي؟'),s);
+    for(const [v,x] of [['','ما عندي'],['f','من الملف']]){const b=el('button','',x);b.setAttribute('aria-pressed',!v);b.onclick=()=>{for(const c of s.children)c.setAttribute('aria-pressed',c===b);if(v)take[n]=keys;else delete take[n]};s.append(b)}
+    if(m[0])w.append(el('p','note','عندك: '+m[0]+'. في الملف: '+m[1]+'.'));parts.push(w);
+  }
+  const when=Number.isInteger(j.date)&&j.date>0&&j.date<864e13?new Date(j.date).toLocaleDateString('ar-u-nu-arab-ca-gregory',{dateStyle:'long'}):'';
+  body.replaceChildren(el('p','note',(when?'نسخة '+when+'. ':'')+'المحفوظات في الملف: '+ar(all.length)+'، وستُضاف الجديدة: '+ar(fresh.length)+'.'),...parts);
+  $('r-ok').onclick=()=>{
+    const old={},set=(k,o)=>{old[k]=store[k];store[k]=o;keep();if(remote&&!k.startsWith('set-'))push(k)};
+    // a bookmark removed here earlier needs a newer time, or the removal would win again
+    for(const k of fresh)set(k,store[k]?{v:1,at:Date.now()}:D[k]);
+    for(const keys of Object.values(take)){
+      for(const k of keys)if(k in D)set(k,{v:D[k].v,at:Date.now()});
+      if(keys===KH)for(const k of KH)if(!(k in D)&&store[k])set(k,{v:k==='kprev'||k==='kpos'?-1:0,at:Date.now()});
+    }
+    undone=old;$('b-undo').hidden=!Object.keys(old).length;$('d-res').close();again();toast('استُعيدت النسخة');
+  };
+  $('d-res').showModal();
+};
+$('r-no').onclick=()=>$('d-res').close();
+$('b-undo').onclick=()=>{
+  for(const k in undone){const o=undone[k];if(o)put(k,o.v);else if(k.startsWith('set-')){delete store[k];keep()}else put(k,k==='kprev'||k==='kpos'||k==='apos'?-1:0)}
+  undone=null;$('b-undo').hidden=true;again();toast('تم التراجع');
+};
+// read everything again from the store
+function again(){
+  clearTimeout(settle);jumped=0;view=val('set-view','page')==='page'?'page':'verse';side=val('set-move','scroll')==='flip';mode=val('set-scope','all');flip=side&&mode==='all';qcf=val('set-font','hafs')==='qcf';fs=val('set-fs',30);
+  sel=-1;at=saved();settings();render(A[at].n===1);here(at,false);chip();hl();val('set-wake',1)?awake():dim();
+}
 async function sync(){
   const [db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);if(!db||!user)return;
   const id=await user.id();if(!id)return;
   const c=db.collection('data/users/'+id),q=await c.get();if(q.metadata?.fromCache)return;
   const seen={};q.docs.forEach(s=>{const o=s.data();if(!/^(a?pos|[pa]\d+|k(plan|days|start|base|page|prev|fin|count|pos))$/.test(s.id)||!Number.isInteger(o.v))return;seen[s.id]=o.at;if(!store[s.id]||o.at>store[s.id].at){if(/pos$/.test(s.id)&&moved)return;store[s.id]={v:o.v,at:o.at}}});
   keep();remote=c;for(const k in store)if(!k.startsWith('set-')&&store[k].at>(seen[k]||0))push(k);
-  $('sync').textContent='العلامات وآخر موضع محفوظة في حسابك على Claude.';
-  if(!moved&&saved()!==at){at=saved();render(A[at].n===1);here(at,false)}pageMark();hl();chip();
+  $('sync').textContent='المحفوظات وآخر موضع محفوظة في حسابك على Claude.';
+  if(!moved&&saved()!==at){at=saved();render(A[at].n===1);here(at,false)}pageMark();hl();chip();fresh();
 }
 /* Updates, in the Android app only (tools/shell.html sets AppShell). They bring new code, never the Quran text or fonts:
    those stay as they are inside the installed app. The version before
@@ -619,9 +848,9 @@ function updates(){
     try{
       const j=JSON.parse(await file('latest.json'));
       next=/^\d+\.\d+\.\d+$/.test(j.v)&&older(S.v,j.v)?j:null;
-      go.textContent=next?'تحديث الآن':'التحقق من وجود تحديث';go.classList.toggle('main',!!next);
+      go.textContent=next?'تحديث':'التحقق من وجود تحديث';go.classList.toggle('main',!!next);
       const apk=next&&older(S.native,j.min);
-      say(next?(j.v===S.bad?'لم يعمل الإصدار '+j.v+' من قبل، فعاد التطبيق إلى '+S.v+'. يمكنك المحاولة مرة أخرى.':'يوجد إصدار جديد: '+j.v)+(apk?'. هذا الإصدار يحتاج تثبيت ملف جديد فوق التطبيق، وتبقى علاماتك كما هي.':''):'لديك آخر إصدار: '+S.v);
+      say(next?(j.v===S.bad?'لم يعمل الإصدار '+j.v+' من قبل، فعاد التطبيق إلى '+S.v+'. يمكنك المحاولة مرة أخرى.':'يوجد إصدار جديد: '+j.v)+(apk?'. هذا الإصدار يحتاج تثبيت ملف جديد فوق التطبيق، وتبقى محفوظاتك كما هي.':''):'لديك آخر إصدار: '+S.v);
       $('u-new').textContent=next?'يوجد إصدار جديد: '+j.v:'';$('u-bar').hidden=!next||j.v===S.bad||j.v===localStorage.getItem('update-skip')||byHand===true;
     }catch(e){if(byHand)failed(e)}busy=false}
   async function install(){
@@ -649,7 +878,7 @@ function updates(){
     };
   }
   $('u-skip').onclick=()=>{if(next)localStorage.setItem('update-skip',next.v);$('u-bar').hidden=true;toast('تجده دائمًا في الإعدادات، قسم التحديثات')};
-  $('upd').hidden=false;go.onclick=()=>next?install():check(true);now.onclick=install;$('u-later').onclick=()=>{$('u-bar').hidden=true};
+  $('u-btns').hidden=false;go.onclick=()=>next?install():check(true);now.onclick=install;$('u-later').onclick=()=>{$('u-bar').hidden=true};
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
   localStorage.removeItem('update-key'); // the read code that versions before 0.6.1 needed
   say('الإصدار '+S.v);check();
@@ -662,14 +891,14 @@ async function load(){
   const f=await document.fonts.load('100px Hafs','بسم');if(!f.length)throw Error('font');
   ctx.direction='rtl';ctx.font='100px Hafs';
   for(let i=0;i<604;i++)book.append(el('section','leaf'));
-  at=saved();$('wait').hidden=true;settings();chip();render(A[at].n===1);here(at,false);awake();window.AppShell?.ok();
+  at=saved();settings();chip();render(A[at].n===1);here(at,false);open('home');$('wait').hidden=true;$('u-msg').textContent='الإصدار '+$('ver').textContent.match(/\d+\.\d+\.\d+/)[0]+(window.AppShell?'':'. هذه الصفحة تعمل دائمًا بآخر إصدار منشور لها.');awake();window.AppShell?.ok();
   let box=()=>(view==='page'?book:vs),bw=box().clientWidth,bh=box().clientHeight;
   new ResizeObserver(()=>{const b=box(),w=b.clientWidth,h=b.clientHeight;if(w&&(bw!==w||flip&&bh!==h)){bw=w;bh=h;render()}}).observe(document.body);
   sync().catch(()=>{});
   if(window.AppShell)setTimeout(updates,1500);
 }
 const native=window.Capacitor?.Plugins;
-native?.App?.addListener('backButton',()=>{const d=[...document.querySelectorAll('dialog[open]')].pop();d?d.close():native.App.minimizeApp()});
+native?.App?.addListener('backButton',goBack);
 load().catch(()=>{$('load').hidden=true;$('msg').textContent='تعذّر تحميل المصحف. تحقق من الاتصال ثم أعد فتح الصفحة.'});
 }
 </script>
