@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.2 (2026-12-31)
+- About page: "@alseyin98" in light grey beside the name
+
 ## 0.9.1 (2026-12-31)
 - The page "عن التطبيق" says who made the app, with links to GitHub, and has a privacy note. Same format as in Ali's other apps
 
