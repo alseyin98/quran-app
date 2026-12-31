@@ -1,0 +1,27 @@
+PASS the page keeps clear of the phone's clock: first start
+PASS starts, browser 133
+PASS the page keeps clear of the phone's clock: after a reload
+PASS back closes the menu and screens, then goes home
+PASS leaves with two presses, not one
+PASS new version offered
+PASS updated inside the app, bookmark kept
+PASS stays after a restart
+PASS works offline
+PASS an update that does not start is dropped
+PASS goes back to the version before, bookmark kept, no notice again
+PASS and forward again by hand
+PASS a new APK installs over the old one, bookmark kept
+PASS the page keeps clear of the phone's clock: new APK
+PASS backup saved to a file and brought back
+PASS the phone's bars: night, light phone
+PASS the phone's bars: sepia
+PASS the phone's bars: sepia, dark phone
+PASS the phone's bars: white, dark phone
+PASS the phone's bars: automatic, dark phone
+PASS the phone's bars: automatic, light phone
+PASS the page keeps clear of the phone's clock: after the theme changed
+PASS the phone's bars: night, phone turned
+PASS the page keeps clear of the phone's clock: after turning the phone back
+PASS the phone's bars: hidden while reading: page colour
+PASS the screen stays on while reading, and sleeps with the setting off
+ALL PASSED
